@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+acc_std_designer,Construction standard read by a designer,kitchen.construction.standard,pc_kitchen_catalog.group_kitchen_designer,r,
+acc_std_production,Construction standard read by production,kitchen.construction.standard,pc_kitchen_catalog.group_kitchen_production,r,
+acc_std_manager,Construction standard managed,kitchen.construction.standard,pc_kitchen_catalog.group_kitchen_manager,crud,

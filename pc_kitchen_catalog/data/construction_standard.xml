@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The house standard, written down. Not noupdate: a correction to how
+         this shop builds a carcass should arrive with a module upgrade, the
+         same way a correction to a cabinet type does. -->
+    <record id="standard_house_18mm" model="kitchen.construction.standard">
+        <field name="name">18 mm house standard</field>
+        <field name="board_thickness">18.0</field>
+        <field name="back_thickness">8.0</field>
+        <field name="back_groove_depth">8.0</field>
+        <field name="back_groove_setback">12.0</field>
+        <field name="carcass_method">dowel</field>
+        <field name="system_hole_pitch">32.0</field>
+        <field name="system_hole_offset">37.0</field>
+        <field name="toe_kick_height">100.0</field>
+        <field name="toe_kick_setback">50.0</field>
+        <field name="door_reveal">3.0</field>
+        <field name="drawer_gap">3.0</field>
+        <field name="shelf_clearance">1.0</field>
+        <field name="shelf_depth_setback">20.0</field>
+        <field name="saw_kerf">4.0</field>
+        <field name="labour_rate">0.0</field>
+        <field name="overhead_pct">0.0</field>
+    </record>
+
+</odoo>
