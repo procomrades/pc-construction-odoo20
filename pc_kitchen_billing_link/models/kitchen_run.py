@@ -21,6 +21,13 @@ class KitchenRun(models.Model):
     contract_id = fields.Many2one(
         related='boq_line_id.contract_id', string="Contract", store=True)
 
+    _one_run_per_boq_line = models.UniqueIndex(
+        "(boq_line_id) WHERE boq_line_id IS NOT NULL",
+        "A bill of quantities item prices one kitchen. Two runs on one "
+        "item means the second push overwrites the first's rate and the "
+        "contract under-bills by a whole kitchen. Give the second kitchen "
+        "its own item.")
+
     @api.constrains('order_id', 'boq_line_id')
     def _check_one_commercial_document(self):
         """A run is quoted once, on one document.

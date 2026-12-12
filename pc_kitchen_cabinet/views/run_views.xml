@@ -51,10 +51,10 @@
                                     <field name="height"/>
                                     <field name="depth"/>
                                     <field name="quantity"/>
-                                    <field name="carcass_board_id" optional="show"/>
-                                    <field name="front_board_id" optional="show"/>
-                                    <field name="back_board_id" optional="hide"/>
-                                    <field name="edge_band_id" optional="hide"/>
+                                    <field name="carcass_board_id" optional="show" domain="[('kitchen_material_type', '=', 'board')]"/>
+                                    <field name="front_board_id" optional="show" domain="[('kitchen_material_type', '=', 'board')]"/>
+                                    <field name="back_board_id" optional="show" domain="[('kitchen_material_type', '=', 'board')]"/>
+                                    <field name="edge_band_id" optional="show" domain="[('kitchen_material_type', '=', 'edge_band')]"/>
                                     <field name="price_unit" optional="show"/>
                                     <field name="price_subtotal" sum="Price"/>
                                     <field name="state"/>

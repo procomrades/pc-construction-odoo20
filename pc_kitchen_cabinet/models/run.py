@@ -39,9 +39,10 @@ class KitchenRun(models.Model):
     cabinet_ids = fields.One2many('kitchen.cabinet', 'run_id',
                                   string="Cabinets")
     margin_pct = fields.Float(
-        string="Margin %", digits=(5, 2),
-        help="Applied over cost when the run is priced. A cabinet type may "
-             "carry its own margin, which wins over this one.")
+        string="Margin %", digits=(16, 4),
+        help="Applied over cost when the run is priced, as a fraction: "
+             "0.125 is twelve and a half per cent. Leave it at zero to use "
+             "each cabinet type's own margin instead.")
     state = fields.Selection(
         [('draft', "Draft"), ('configured', "Configured"),
          ('confirmed', "Confirmed"), ('produced', "Produced")],
@@ -126,13 +127,23 @@ class KitchenRun(models.Model):
     def _compute_blocker_html(self):
         """The banner above the run's sheet. Non-stored, own method."""
         for run in self:
-            blockers = run._confirm_blockers()
+            blockers = run._blocker_sentences()
             if blockers:
                 items = ''.join(f'<li>{escape(sentence)}</li>'
                                 for sentence in blockers)
                 run.blocker_html = Markup(f'<ul>{items}</ul>')
             else:
                 run.blocker_html = False
+
+    def _blocker_sentences(self):
+        """Everything the banner says, so a module that adds a refusal of
+        its own adds it here rather than re-implementing the banner.
+
+        The confirm blockers are the base set; `pc_kitchen_quotation`
+        appends the reasons a push to the quotation would be refused.
+        """
+        self.ensure_one()
+        return self._confirm_blockers()
 
     def _confirm_blockers(self):
         """Plain sentences saying why this run is not ready to be confirmed."""
@@ -174,9 +185,16 @@ class KitchenRun(models.Model):
                     'partner_id': run.partner_id.id,
                     'company_id': run.company_id.id,
                 })
-            run.cabinet_ids.filtered(
-                lambda cabinet: cabinet.state == 'configured'
-            ).state = 'confirmed'
+            for cabinet in run.cabinet_ids.filtered(
+                    lambda cabinet: cabinet.state == 'configured'):
+                # Freeze the margin with the rest. Until now it was
+                # live, because repricing a quotation before it goes
+                # out is deliberate work; from now on a catalogue edit
+                # must not reach a kitchen the customer has signed for.
+                cabinet.write({
+                    'margin_pct_snapshot': cabinet._margin(),
+                    'state': 'confirmed',
+                })
             run.state = 'confirmed'
         return True
 

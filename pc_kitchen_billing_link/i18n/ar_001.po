@@ -39,6 +39,11 @@ msgid "%(run)s is priced on quotation %(order)s and on BoQ item %(item)s. A kitc
 msgstr "%(run)s مُسعّر على عرض السعر %(order)s وعلى بند جدول الكميات %(item)s. المطبخ يُسعّر مرة واحدة على مستند واحد: والصف الموجود على الاثنين يُفوتر مرتين، مرة بأمر البيع ومرة بشهادة الدفع، وكل مستند صحيح بمعاييره فلا ينتبه أحد لاحقاً. امسح أحدهما أولاً."
 
 #. module: pc_kitchen_billing_link
+#: model:ir.model.constraint,message:pc_kitchen_billing_link.constraint_kitchen_run_one_run_per_boq_line
+msgid "A bill of quantities item prices one kitchen. Two runs on one item means the second push overwrites the first's rate and the contract under-bills by a whole kitchen. Give the second kitchen its own item."
+msgstr "بند جدول الكميات يسعّر مطبخاً واحداً. وجود مطبخين على بند واحد يعني أن الدفع الثاني يطمس سعر الأول فتنقص مطالبة العقد بقيمة مطبخ كامل. أعط المطبخ الثاني بنداً خاصاً به."
+
+#. module: pc_kitchen_billing_link
 #: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__boq_line_id
 msgid "BoQ item"
 msgstr "بند جدول الكميات"

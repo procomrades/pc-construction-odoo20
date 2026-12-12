@@ -57,6 +57,10 @@ class KitchenCabinetPart(models.Model):
     # quotation.
     rate_per_m2 = fields.Monetary(string="Board rate / m²", readonly=True)
     edge_rate_per_m = fields.Monetary(string="Edge rate / m", readonly=True)
+    edge_cost = fields.Monetary(
+        string="Edge band cost", readonly=True,
+        help="Priced edge by edge at the band this cabinet was configured "
+             "with, each against its own length.")
 
     @api.depends('qty', 'length_mm', 'width_mm',
                  'edge_l1_id', 'edge_l2_id', 'edge_w1_id', 'edge_w2_id')

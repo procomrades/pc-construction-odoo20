@@ -1,3 +1,4 @@
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import float_compare
 
@@ -85,3 +86,47 @@ class TestKitchenQuotation(KitchenCabinetCommon):
         line = self._plain_line(price=5.500)
         self.assertEqual(float_compare(line.price_unit, 5.500,
                                        precision_digits=3), 0)
+
+    def test_pushing_to_a_confirmed_order_is_refused(self):
+        """A posted document is never re-valued.
+
+        Without this, the normal revision flow - order confirmed, kitchen
+        in the shop, one cabinet revised - reached `unlink()` on a line of
+        a confirmed order and came back with Odoo's own refusal about
+        order lines, which says nothing about this kitchen.
+        """
+        run = self._configured_run(cabinets=2, order=self.order)
+        run.action_push_to_order()
+        self.order.action_confirm()
+        with self.assertRaises(UserError):
+            run.action_push_to_order()
+
+    def test_the_run_says_why_before_the_button_is_pressed(self):
+        run = self._configured_run(cabinets=1, order=self.order)
+        run.action_push_to_order()
+        self.order.action_confirm()
+        self.assertTrue(run._push_blockers())
+        for sentence in run._push_blockers():
+            self.assertIn(sentence, run.blocker_html or '')
+
+    def test_a_deleted_cabinets_line_is_taken_off_the_order(self):
+        """A line whose cabinet is gone is a priced phantom.
+
+        `ondelete='set null'` leaves it on the order, priced, and
+        invisible to every later push because the search is scoped to the
+        run's surviving cabinets.
+        """
+        run = self._configured_run(cabinets=2, order=self.order)
+        run.action_push_to_order()
+        self.assertEqual(len(self.order.order_line), 2)
+        run.cabinet_ids[0].unlink()
+        run.action_push_to_order()
+        self.assertEqual(len(self.order.order_line), 1)
+
+    def test_a_line_that_is_not_ours_survives_the_cleanup(self):
+        plain = self._plain_line(price=5.500)
+        run = self._configured_run(cabinets=1, order=self.order)
+        run.action_push_to_order()
+        run.cabinet_ids[0].unlink()
+        run.action_push_to_order()
+        self.assertIn(plain, self.order.order_line)

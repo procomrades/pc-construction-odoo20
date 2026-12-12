@@ -17,6 +17,12 @@ msgstr ""
 #. module: pc_kitchen_quotation
 #. odoo-python
 #: code:addons/pc_kitchen_quotation/models/kitchen_run.py:0
+msgid "%(order)s has been confirmed, so its lines are what the customer agreed to and cannot be rewritten. Raise the change on the order itself; revising a cabinet keeps the panels straight but does not reprice a signed order."
+msgstr "%(order)s مؤكد، فسطوره هي ما وافق عليه العميل ولا يمكن إعادة كتابتها. اطرح التغيير على الأمر نفسه؛ مراجعة الوحدة تضبط الألواح لكنها لا تعيد تسعير أمر موقّع."
+
+#. module: pc_kitchen_quotation
+#. odoo-python
+#: code:addons/pc_kitchen_quotation/models/kitchen_run.py:0
 msgid "%(run)s is not on a quotation yet. Choose one in the Quotation field first."
 msgstr "%(run)s ليس على عرض سعر بعد. اختر عرضاً في حقل عرض السعر أولاً."
 
@@ -38,6 +44,11 @@ msgstr "الاسم المعروض"
 #: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__id
 msgid "ID"
 msgstr "المعرّف"
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__kitchen_run_id
+msgid "Kitchen"
+msgstr "مطبخ"
 
 #. module: pc_kitchen_quotation
 #: model:ir.module.module,shortdesc:base.module_pc_kitchen_quotation
@@ -89,6 +100,11 @@ msgstr "سطر أمر البيع"
 #: model:ir.model.fields,help:pc_kitchen_quotation.field_sale_order_line__kitchen_cabinet_id
 msgid "The configured cabinet this line was priced from."
 msgstr "الخزانة المُعدّة التي سُعّر منها هذا السطر."
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,help:pc_kitchen_quotation.field_sale_order_line__kitchen_run_id
+msgid "The kitchen this line belongs to. Kept beside the cabinet so a line whose cabinet was deleted is still recognisably ours and can be taken off the quotation."
+msgstr "المطبخ الذي ينتمي إليه هذا السطر. يُحفظ بجانب الوحدة حتى يبقى السطر الذي حُذفت وحدته معروفاً أنه منّا ويمكن رفعه من عرض السعر."
 
 #. module: pc_kitchen_quotation
 #: model:ir.model.fields,help:pc_kitchen_quotation.field_kitchen_run__order_id

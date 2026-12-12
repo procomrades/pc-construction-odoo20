@@ -87,18 +87,32 @@ class ProductTemplate(models.Model):
     def _kitchen_fits(self, length_mm, width_mm, grain):
         """Can this board yield a panel of this size, this way up.
 
-        A grained panel may not be rotated - the grain would run across a
-        visible face - so the swap is only tried when the panel has no grain.
+        Two things decide it, and both have to be read. The panel's own
+        grain says which of its dimensions must run along the sheet - a
+        front grained across its width lies the other way up from a side
+        grained along its length. The BOARD's grain says whether turning
+        the panel spoils anything at all: a plain white melamine sheet has
+        no grain to run the wrong way, so a row that asks for one is asking
+        for nothing and the panel may be turned.
+
         One function, so the configurator's refusal and any later nesting
         answer the same question the same way.
         """
         self.ensure_one()
         sheet_long = self.kitchen_sheet_length
         sheet_short = self.kitchen_sheet_width
-        if length_mm <= sheet_long and width_mm <= sheet_short:
+
+        def lies(along, across):
+            return along <= sheet_long and across <= sheet_short
+
+        if grain == 'width':
+            primary, turned = (width_mm, length_mm), (length_mm, width_mm)
+        else:
+            primary, turned = (length_mm, width_mm), (width_mm, length_mm)
+        if lies(*primary):
             return True
-        if grain == 'none':
-            return width_mm <= sheet_long and length_mm <= sheet_short
+        if grain == 'none' or not self.kitchen_has_grain:
+            return lies(*turned)
         return False
 
 

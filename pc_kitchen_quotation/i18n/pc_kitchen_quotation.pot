@@ -6,14 +6,23 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:50+0000\n"
-"PO-Revision-Date: 2026-12-12 18:50+0000\n"
+"POT-Creation-Date: 2026-12-12 19:26+0000\n"
+"PO-Revision-Date: 2026-12-12 19:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: pc_kitchen_quotation
+#. odoo-python
+#: code:addons/pc_kitchen_quotation/models/kitchen_run.py:0
+msgid ""
+"%(order)s has been confirmed, so its lines are what the customer agreed to "
+"and cannot be rewritten. Raise the change on the order itself; revising a "
+"cabinet keeps the panels straight but does not reprice a signed order."
+msgstr ""
 
 #. module: pc_kitchen_quotation
 #. odoo-python
@@ -39,6 +48,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order__id
 #: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__id
 msgid "ID"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__kitchen_run_id
+msgid "Kitchen"
 msgstr ""
 
 #. module: pc_kitchen_quotation
@@ -90,6 +104,14 @@ msgstr ""
 #. module: pc_kitchen_quotation
 #: model:ir.model.fields,help:pc_kitchen_quotation.field_sale_order_line__kitchen_cabinet_id
 msgid "The configured cabinet this line was priced from."
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,help:pc_kitchen_quotation.field_sale_order_line__kitchen_run_id
+msgid ""
+"The kitchen this line belongs to. Kept beside the cabinet so a line whose "
+"cabinet was deleted is still recognisably ours and can be taken off the "
+"quotation."
 msgstr ""
 
 #. module: pc_kitchen_quotation

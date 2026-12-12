@@ -26,3 +26,8 @@ acc_part_manager,Cabinet panel managed,kitchen.cabinet.part,pc_kitchen_catalog.g
 acc_hw_designer,Cabinet hardware managed by a designer,kitchen.cabinet.hardware,pc_kitchen_catalog.group_kitchen_designer,crud,
 acc_hw_production,Cabinet hardware read by production,kitchen.cabinet.hardware,pc_kitchen_catalog.group_kitchen_production,r,
 acc_hw_manager,Cabinet hardware managed,kitchen.cabinet.hardware,pc_kitchen_catalog.group_kitchen_manager,crud,
+access_company_kitchen_cabinet_type,عزل الشركات: Kitchen Cabinet Type,kitchen.cabinet.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_kitchen_run,عزل الشركات: Kitchen Run,kitchen.run,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_kitchen_cabinet,عزل الشركات: Configured Cabinet,kitchen.cabinet,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_kitchen_cabinet_part,عزل الشركات: Cabinet Panel,kitchen.cabinet.part,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_company_kitchen_cabinet_hardware,عزل الشركات: Cabinet Hardware,kitchen.cabinet.hardware,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

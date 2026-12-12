@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:50+0000\n"
-"PO-Revision-Date: 2026-12-12 18:50+0000\n"
+"POT-Creation-Date: 2026-12-12 19:26+0000\n"
+"PO-Revision-Date: 2026-12-12 19:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -47,6 +47,14 @@ msgid ""
 " is quoted once, on one document: a run on both is invoiced twice, once by "
 "the order and once by the payment certificate, and each document is correct "
 "on its own terms so nothing downstream notices. Clear one of them first."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.constraint,message:pc_kitchen_billing_link.constraint_kitchen_run_one_run_per_boq_line
+msgid ""
+"A bill of quantities item prices one kitchen. Two runs on one item means the"
+" second push overwrites the first's rate and the contract under-bills by a "
+"whole kitchen. Give the second kitchen its own item."
 msgstr ""
 
 #. module: pc_kitchen_billing_link

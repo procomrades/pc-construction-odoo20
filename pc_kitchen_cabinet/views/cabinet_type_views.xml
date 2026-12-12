@@ -55,18 +55,17 @@
                                     <field name="name"/>
                                     <field name="role"/>
                                     <field name="board_role"/>
-                                    <field name="board_id"
-                                           column_invisible="False"
+                                    <field name="board_id" domain="[('kitchen_material_type', '=', 'board')]"
                                            optional="hide"/>
                                     <field name="qty_expr"/>
                                     <field name="length_expr"/>
                                     <field name="width_expr"/>
                                     <field name="condition_expr"/>
                                     <field name="grain"/>
-                                    <field name="edge_l1_id" optional="show"/>
-                                    <field name="edge_l2_id" optional="hide"/>
-                                    <field name="edge_w1_id" optional="show"/>
-                                    <field name="edge_w2_id" optional="hide"/>
+                                    <field name="edge_l1_id" optional="show" domain="[('kitchen_material_type', '=', 'edge_band')]"/>
+                                    <field name="edge_l2_id" optional="hide" domain="[('kitchen_material_type', '=', 'edge_band')]"/>
+                                    <field name="edge_w1_id" optional="show" domain="[('kitchen_material_type', '=', 'edge_band')]"/>
+                                    <field name="edge_w2_id" optional="hide" domain="[('kitchen_material_type', '=', 'edge_band')]"/>
                                     <field name="drilling_pattern" optional="hide"/>
                                 </list>
                             </field>

@@ -5,7 +5,7 @@
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Manufacturing',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'depends': [
         'pc_kitchen_cabinet',
         'pc_construction_billing',

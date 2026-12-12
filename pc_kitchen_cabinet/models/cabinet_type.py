@@ -1,3 +1,5 @@
+import re
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -198,3 +200,32 @@ class KitchenCabinetTypeOption(models.Model):
         """
         self.mapped('type_id').part_template_ids._validate_expressions()
         self.mapped('type_id').hardware_template_ids._validate_expressions()
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_named_by_a_row(self):
+        """An option a row names cannot simply be deleted.
+
+        `@api.constrains` does not fire on unlink, so tidying a type by
+        deleting an option left every row saying `opt.<code>` intact - and
+        the type then failed to configure in front of the next customer.
+        """
+        for option in self:
+            if not option.code:
+                continue
+            pattern = re.compile(r'\bopt\.%s\b' % re.escape(option.code))
+            cab_type = option.type_id
+            expressions = [cab_type.labour_minutes_expr or '']
+            for row in cab_type.part_template_ids:
+                expressions += [row.qty_expr or '', row.length_expr or '',
+                                row.width_expr or '', row.condition_expr or '']
+            for row in cab_type.hardware_template_ids:
+                expressions += [row.qty_expr or '', row.condition_expr or '']
+            named = [text for text in expressions if pattern.search(text)]
+            if named:
+                raise ValidationError(_(
+                    "%(option)s cannot be deleted: %(count)s row(s) of "
+                    "%(type)s still work their sizes out from "
+                    "opt.%(code)s, and would stop configuring. Change "
+                    "those rows first.",
+                    option=option.name, count=len(named),
+                    type=cab_type.name, code=option.code))

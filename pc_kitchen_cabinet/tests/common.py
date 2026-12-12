@@ -145,7 +145,7 @@ class KitchenCabinetCommon(TransactionCase):
         return cabinet
 
     def _type(self, code, grain='none', length_expr='H', width_expr='D',
-              **overrides):
+              board_role='carcass', **overrides):
         """A one-panel type, for pinning a single rule down.
 
         The real twelve are seeded in Task 8; a test that wants to see one
@@ -164,7 +164,7 @@ class KitchenCabinetCommon(TransactionCase):
             'default_depth': 560.0, 'min_depth': 300.0, 'max_depth': 650.0,
             'part_template_ids': [
                 (0, 0, {'name': "Panel", 'role': 'side', 'sequence': 10,
-                        'board_role': 'carcass', 'qty_expr': '1',
+                        'board_role': board_role, 'qty_expr': '1',
                         'length_expr': length_expr, 'width_expr': width_expr,
                         'grain': grain}),
             ],
@@ -172,8 +172,8 @@ class KitchenCabinetCommon(TransactionCase):
         values.update(overrides)
         return self.env['kitchen.cabinet.type'].create(values)
 
-    def _configured(self, **kwargs):
-        cabinet = self._cabinet(**kwargs)
+    def _configured(self, cab_type=None, **kwargs):
+        cabinet = self._cabinet(cab_type, **kwargs)
         cabinet.action_configure()
         return cabinet
 

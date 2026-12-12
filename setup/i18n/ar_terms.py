@@ -3486,3 +3486,77 @@ KITCHEN_VIEW_HELP = {
         'معيار التصنيع وأنواع الخزائن\n                والأسعار هي ما يُشتق منه كل عرض سعر.\n                وتغييرها عمل مختلف عن استخدامها.',
 }
 TERMS.update(KITCHEN_VIEW_HELP)
+
+
+# ---------------------------------------------------------------------------
+# The sentences and labels the Phase 1 review fixes added: the refusals that
+# keep a confirmed cabinet frozen, the banding and board checks, the frozen
+# margin, and the one-kitchen-per-BoQ-item rule.
+# ---------------------------------------------------------------------------
+
+KITCHEN_FIXES = {
+    "Kitchen": "مطبخ",
+    "Band used": "الشريط المستخدم",
+    "board": "لوح",
+    "edge band": "شريط حرف",
+    "%(cabinet)s has been %(state)s, so %(fields)s cannot be changed: its "
+    "panels are the document it was priced from. Press Revise, which keeps "
+    "this one and starts a new revision.":
+        "%(cabinet)s حالته %(state)s، لذلك لا يمكن تغيير %(fields)s: ألواحه "
+        "هي المستند الذي سُعّر على أساسه. اضغط «مراجعة»، فتبقى هذه النسخة "
+        "وتبدأ نسخة جديدة.",
+    "%(cabinet)s has been confirmed, so %(option)s cannot be changed. Press "
+    "Revise on the cabinet instead.":
+        "%(cabinet)s مؤكد، لذلك لا يمكن تغيير %(option)s. اضغط «مراجعة» على "
+        "الوحدة بدلاً من ذلك.",
+    "%(option)s cannot be deleted: %(count)s row(s) of %(type)s still work "
+    "their sizes out from opt.%(code)s, and would stop configuring. Change "
+    "those rows first.":
+        "لا يمكن حذف %(option)s: ما زال %(count)s سطر في %(type)s يحسب "
+        "مقاساته من opt.%(code)s، وسيتوقف التكوين. عدّل تلك السطور أولاً.",
+    "%(order)s has been confirmed, so its lines are what the customer agreed "
+    "to and cannot be rewritten. Raise the change on the order itself; "
+    "revising a cabinet keeps the panels straight but does not reprice a "
+    "signed order.":
+        "%(order)s مؤكد، فسطوره هي ما وافق عليه العميل ولا يمكن إعادة "
+        "كتابتها. اطرح التغيير على الأمر نفسه؛ مراجعة الوحدة تضبط الألواح "
+        "لكنها لا تعيد تسعير أمر موقّع.",
+    "%(product)s is chosen as the %(slot)s, and it is not a kitchen "
+    "%(kind)s. Pick one from the kitchen materials, or a panel is costed at "
+    "nothing at all.":
+        "%(product)s مختار كـ %(slot)s، وهو ليس %(kind)s مطابخ. اختر واحداً "
+        "من مواد المطابخ، وإلا حُسبت كلفة اللوح صفراً.",
+    "%(type)s has panels that are edge banded, and no band is chosen here or "
+    "on %(standard)s. Pick one, or the banding is quoted at nothing.":
+        "%(type)s فيه ألواح محرّفة، ولا شريط مختار هنا ولا على %(standard)s. "
+        "اختر شريطاً، وإلا سُعّر التحريف صفراً.",
+    "A bill of quantities item prices one kitchen. Two runs on one item "
+    "means the second push overwrites the first's rate and the contract "
+    "under-bills by a whole kitchen. Give the second kitchen its own item.":
+        "بند جدول الكميات يسعّر مطبخاً واحداً. وجود مطبخين على بند واحد يعني "
+        "أن الدفع الثاني يطمس سعر الأول فتنقص مطالبة العقد بقيمة مطبخ كامل. "
+        "أعط المطبخ الثاني بنداً خاصاً به.",
+    "Applied over cost when the run is priced, as a fraction: 0.125 is "
+    "twelve and a half per cent. Leave it at zero to use each cabinet "
+    "type's own margin instead.":
+        "يُطبّق فوق الكلفة عند تسعير المطبخ، ككسر: 0.125 تعني اثنين عشر "
+        "ونصف في المئة. اتركه صفراً ليُستخدم هامش كل نوع وحدة بدلاً منه.",
+    "Priced edge by edge at the band this cabinet was configured with, each "
+    "against its own length.":
+        "يُسعّر حرفاً حرفاً بالشريط الذي كُوّنت به هذه الوحدة، كل حرف بطوله.",
+    "The band actually written onto this cabinet's panels, which is what the "
+    "shop applies and what the customer is charged.":
+        "الشريط المكتوب فعلاً على ألواح هذه الوحدة، وهو ما ينفّذه الورشة وما "
+        "يُحاسب عليه العميل.",
+    "The kitchen this line belongs to. Kept beside the cabinet so a line "
+    "whose cabinet was deleted is still recognisably ours and can be taken "
+    "off the quotation.":
+        "المطبخ الذي ينتمي إليه هذا السطر. يُحفظ بجانب الوحدة حتى يبقى السطر "
+        "الذي حُذفت وحدته معروفاً أنه منّا ويمكن رفعه من عرض السعر.",
+    "The margin as it stood when this cabinet was confirmed. Until then the "
+    "margin is live, because repricing a quotation before it goes out is "
+    "deliberate work.":
+        "الهامش كما كان عند تأكيد هذه الوحدة. قبل ذلك يكون الهامش حياً، لأن "
+        "إعادة تسعير عرض السعر قبل إرساله عمل مقصود.",
+}
+TERMS.update(KITCHEN_FIXES)

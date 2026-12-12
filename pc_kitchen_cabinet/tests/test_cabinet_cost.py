@@ -68,15 +68,19 @@ class TestCabinetCost(KitchenCabinetCommon):
             width=1300, depth=600)
         self.assertFalse(cab._configure_blockers())
         # The panel really is a rotation case: 1300 mm across a 1220 mm
-        # sheet only yields if the panel may be turned.
-        self.assertFalse(self.carcass._kitchen_fits(600, 1300, 'length'))
+        # sheet only yields if the panel may be turned, which the grained
+        # oak board refuses.
+        self.assertFalse(self.front._kitchen_fits(600, 1300, 'length'))
         cab.action_configure()
         self.assertEqual(cab.part_ids.width_mm, 1300)
 
     def test_the_same_panel_is_refused_when_its_grain_forbids_rotation(self):
         cab = self._cabinet(
+            # Cut from the front board, which is grained oak: a plain white
+            # carcass board has no grain to run the wrong way, so turning
+            # the panel would spoil nothing and be allowed.
             self._type('grain', grain='length', length_expr='D',
-                       width_expr='W'),
+                       width_expr='W', board_role='front'),
             width=1300, depth=600)
         self.assertTrue(cab._configure_blockers())
 

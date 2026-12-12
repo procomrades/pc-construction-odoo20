@@ -17,8 +17,20 @@ msgstr ""
 #. module: pc_kitchen_cabinet
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(cabinet)s has been %(state)s, so %(fields)s cannot be changed: its panels are the document it was priced from. Press Revise, which keeps this one and starts a new revision."
+msgstr "%(cabinet)s حالته %(state)s، لذلك لا يمكن تغيير %(fields)s: ألواحه هي المستند الذي سُعّر على أساسه. اضغط «مراجعة»، فتبقى هذه النسخة وتبدأ نسخة جديدة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "%(cabinet)s has been %(state)s, so its panels are the document it was priced from. Press Revise to change it: that keeps this one and starts a new revision."
 msgstr "%(cabinet)s حالتها %(state)s، وبانلاتها هي المستند الذي سُعّرت منه. اضغط مراجعة لتغييرها: فذلك يحفظ هذه ويبدأ مراجعة جديدة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_option_value.py:0
+msgid "%(cabinet)s has been confirmed, so %(option)s cannot be changed. Press Revise on the cabinet instead."
+msgstr "%(cabinet)s مؤكد، لذلك لا يمكن تغيير %(option)s. اضغط «مراجعة» على الوحدة بدلاً من ذلك."
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
@@ -80,6 +92,12 @@ msgstr "%(label)s: ناتج الكمية هو %(qty)s. والعدد السالب
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid "%(option)s cannot be deleted: %(count)s row(s) of %(type)s still work their sizes out from opt.%(code)s, and would stop configuring. Change those rows first."
+msgstr "لا يمكن حذف %(option)s: ما زال %(count)s سطر في %(type)s يحسب مقاساته من opt.%(code)s، وسيتوقف التكوين. عدّل تلك السطور أولاً."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "%(option)s is set to %(value)s, and %(type)s allows %(low)s to %(high)s. Change it before configuring."
 msgstr "%(option)s مضبوط على %(value)s، و%(type)s يسمح من %(low)s إلى %(high)s. عدّله قبل الإعداد."
@@ -116,6 +134,12 @@ msgstr "%(part)s: اختر اللوح الذي يُقطع منه، أو اضبط
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(product)s is chosen as the %(slot)s, and it is not a kitchen %(kind)s. Pick one from the kitchen materials, or a panel is costed at nothing at all."
+msgstr "%(product)s مختار كـ %(slot)s، وهو ليس %(kind)s مطابخ. اختر واحداً من مواد المطابخ، وإلا حُسبت كلفة اللوح صفراً."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/run.py:0
 msgid "%(run)s has already been confirmed. Revise the cabinet that has to change; that keeps what was signed."
 msgstr "%(run)s مؤكد بالفعل. راجع الخزانة التي يلزم تغييرها؛ فذلك يحفظ ما تم التوقيع عليه."
@@ -125,6 +149,12 @@ msgstr "%(run)s مؤكد بالفعل. راجع الخزانة التي يلزم
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "%(type)s has panels cut from the %(board)s, and none is chosen. Pick one before configuring."
 msgstr "%(type)s فيه بانلات تُقطع من %(board)s، ولم يُختر أي لوح. اختر واحداً قبل الإعداد."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(type)s has panels that are edge banded, and no band is chosen here or on %(standard)s. Pick one, or the banding is quoted at nothing."
+msgstr "%(type)s فيه ألواح محرّفة، ولا شريط مختار هنا ولا على %(standard)s. اختر شريطاً، وإلا سُعّر التحريف صفراً."
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
@@ -248,8 +278,8 @@ msgstr "لا يمكن ضبط الخيار إلا مرة واحدة على الخ
 
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__margin_pct
-msgid "Applied over cost when the run is priced. A cabinet type may carry its own margin, which wins over this one."
-msgstr "تُطبّق فوق التكلفة عند تسعير الصف. وقد يحمل نوع الخزانة هامشه الخاص، وهو الذي يُعتمد."
+msgid "Applied over cost when the run is priced, as a fraction: 0.125 is twelve and a half per cent. Leave it at zero to use each cabinet type's own margin instead."
+msgstr "يُطبّق فوق الكلفة عند تسعير المطبخ، ككسر: 0.125 تعني اثنين عشر ونصف في المئة. اتركه صفراً ليُستخدم هامش كل نوع وحدة بدلاً منه."
 
 #. module: pc_kitchen_cabinet
 #: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
@@ -289,6 +319,11 @@ msgstr "لوح الظهر"
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_l2_id
 msgid "Back edge"
 msgstr "الحرف الخلفي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_band_resolved_id
+msgid "Band used"
+msgstr "الشريط المستخدم"
 
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__base
@@ -630,6 +665,7 @@ msgstr "شريط الحرف (م)"
 
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_cost
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__edge_cost
 msgid "Edge band cost"
 msgstr "تكلفة أشرطة الحرف"
@@ -905,6 +941,7 @@ msgid "Length (mm)"
 msgstr "الطول (مم)"
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__margin_pct_snapshot
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__margin_pct
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__margin_pct
 msgid "Margin %"
@@ -1117,6 +1154,11 @@ msgid "Price"
 msgstr "السعر"
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_cost
+msgid "Priced edge by edge at the band this cabinet was configured with, each against its own length."
+msgstr "يُسعّر حرفاً حرفاً بالشريط الذي كُوّنت به هذه الوحدة، كل حرف بطوله."
+
+#. module: pc_kitchen_cabinet
 #: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
 msgid "Pricing"
 msgstr "التسعير"
@@ -1285,6 +1327,11 @@ msgid "The %(dimension)s is %(value)s mm, and %(type)s is built between %(low)s 
 msgstr "%(dimension)s يساوي %(value)s مم، و%(type)s يُصنع بين %(low)s و%(high)s مم. عدّل %(dimension)s، أو اختر نوعاً يبلغ هذا الحد."
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__edge_band_resolved_id
+msgid "The band actually written onto this cabinet's panels, which is what the shop applies and what the customer is charged."
+msgstr "الشريط المكتوب فعلاً على ألواح هذه الوحدة، وهو ما ينفّذه الورشة وما يُحاسب عليه العميل."
+
+#. module: pc_kitchen_cabinet
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__reference
 msgid "The code every cut panel's label carries."
 msgstr "الرمز الذي يحمله ملصق كل بانل مقطوع."
@@ -1294,6 +1341,11 @@ msgstr "الرمز الذي يحمله ملصق كل بانل مقطوع."
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__standard_id
 msgid "The house rules every cabinet in this run is built to."
 msgstr "القواعد المعتمدة التي تُبنى عليها كل خزانة في هذا الصف."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__margin_pct_snapshot
+msgid "The margin as it stood when this cabinet was confirmed. Until then the margin is live, because repricing a quotation before it goes out is deliberate work."
+msgstr "الهامش كما كان عند تأكيد هذه الوحدة. قبل ذلك يكون الهامش حياً، لأن إعادة تسعير عرض السعر قبل إرساله عمل مقصود."
 
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__code
@@ -1451,6 +1503,12 @@ msgstr "لوح الظهر"
 #. module: pc_kitchen_cabinet
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "board"
+msgstr "لوح"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "carcass board"
 msgstr "لوح الهيكل"
 
@@ -1480,6 +1538,12 @@ msgstr "مثال: شقة ٣، المطبخ"
 #: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
 msgid "e.g. base_1door"
 msgstr "مثال: base_1door"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "edge band"
+msgstr "شريط حرف"
 
 #. module: pc_kitchen_cabinet
 #. odoo-python

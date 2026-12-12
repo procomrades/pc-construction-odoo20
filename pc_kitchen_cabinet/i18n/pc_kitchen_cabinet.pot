@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:50+0000\n"
-"PO-Revision-Date: 2026-12-12 18:50+0000\n"
+"POT-Creation-Date: 2026-12-12 19:26+0000\n"
+"PO-Revision-Date: 2026-12-12 19:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,9 +19,26 @@ msgstr ""
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid ""
+"%(cabinet)s has been %(state)s, so %(fields)s cannot be changed: its panels "
+"are the document it was priced from. Press Revise, which keeps this one and "
+"starts a new revision."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid ""
 "%(cabinet)s has been %(state)s, so its panels are the document it was priced"
 " from. Press Revise to change it: that keeps this one and starts a new "
 "revision."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_option_value.py:0
+msgid ""
+"%(cabinet)s has been confirmed, so %(option)s cannot be changed. Press "
+"Revise on the cabinet instead."
 msgstr ""
 
 #. module: pc_kitchen_cabinet
@@ -92,6 +109,15 @@ msgstr ""
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid ""
+"%(option)s cannot be deleted: %(count)s row(s) of %(type)s still work their "
+"sizes out from opt.%(code)s, and would stop configuring. Change those rows "
+"first."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid ""
 "%(option)s is set to %(value)s, and %(type)s allows %(low)s to %(high)s. "
@@ -135,6 +161,14 @@ msgstr ""
 
 #. module: pc_kitchen_cabinet
 #. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid ""
+"%(product)s is chosen as the %(slot)s, and it is not a kitchen %(kind)s. "
+"Pick one from the kitchen materials, or a panel is costed at nothing at all."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/run.py:0
 msgid ""
 "%(run)s has already been confirmed. Revise the cabinet that has to change; "
@@ -147,6 +181,14 @@ msgstr ""
 msgid ""
 "%(type)s has panels cut from the %(board)s, and none is chosen. Pick one "
 "before configuring."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid ""
+"%(type)s has panels that are edge banded, and no band is chosen here or on "
+"%(standard)s. Pick one, or the banding is quoted at nothing."
 msgstr ""
 
 #. module: pc_kitchen_cabinet
@@ -268,8 +310,9 @@ msgstr ""
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__margin_pct
 msgid ""
-"Applied over cost when the run is priced. A cabinet type may carry its own "
-"margin, which wins over this one."
+"Applied over cost when the run is priced, as a fraction: 0.125 is twelve and"
+" a half per cent. Leave it at zero to use each cabinet type's own margin "
+"instead."
 msgstr ""
 
 #. module: pc_kitchen_cabinet
@@ -309,6 +352,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_l2_id
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_l2_id
 msgid "Back edge"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_band_resolved_id
+msgid "Band used"
 msgstr ""
 
 #. module: pc_kitchen_cabinet
@@ -655,6 +703,7 @@ msgstr ""
 
 #. module: pc_kitchen_cabinet
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_cost
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__edge_cost
 msgid "Edge band cost"
 msgstr ""
@@ -935,6 +984,7 @@ msgid "Length (mm)"
 msgstr ""
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__margin_pct_snapshot
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__margin_pct
 #: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__margin_pct
 msgid "Margin %"
@@ -1159,6 +1209,13 @@ msgid "Price"
 msgstr ""
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_cost
+msgid ""
+"Priced edge by edge at the band this cabinet was configured with, each "
+"against its own length."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
 #: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
 msgid "Pricing"
 msgstr ""
@@ -1335,6 +1392,13 @@ msgid ""
 msgstr ""
 
 #. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__edge_band_resolved_id
+msgid ""
+"The band actually written onto this cabinet's panels, which is what the shop"
+" applies and what the customer is charged."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__reference
 msgid "The code every cut panel's label carries."
 msgstr ""
@@ -1343,6 +1407,14 @@ msgstr ""
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__standard_id
 #: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__standard_id
 msgid "The house rules every cabinet in this run is built to."
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__margin_pct_snapshot
+msgid ""
+"The margin as it stood when this cabinet was confirmed. Until then the "
+"margin is live, because repricing a quotation before it goes out is "
+"deliberate work."
 msgstr ""
 
 #. module: pc_kitchen_cabinet
@@ -1510,6 +1582,18 @@ msgstr ""
 #. module: pc_kitchen_cabinet
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "back_board_id"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "board"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "carcass board"
 msgstr ""
 
@@ -1543,6 +1627,18 @@ msgstr ""
 #. module: pc_kitchen_cabinet
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "edge band"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "edge_band_id"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "either way up"
 msgstr ""
 
@@ -1556,6 +1652,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
 msgid "front board"
+msgstr ""
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "front_board_id"
 msgstr ""
 
 #. module: pc_kitchen_cabinet

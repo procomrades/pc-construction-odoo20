@@ -75,8 +75,17 @@ class TestBoardProduct(TransactionCase):
         self.assertTrue(board._kitchen_fits(1300, 600, 'none'))
 
     def test_a_grain_locked_panel_may_not_be_rotated(self):
-        board = self._board(price=12.300, length=2440.0, width=1220.0)
+        # Grained board: the row asks for the grain along the length, and
+        # turning the panel would run it across a visible face.
+        board = self._board(price=12.300, length=2440.0, width=1220.0,
+                            grain=True)
         self.assertFalse(board._kitchen_fits(600, 1300, 'length'))
+
+    def test_a_panel_on_a_board_with_no_grain_may_be_rotated(self):
+        # Same row, plain board. There is no grain to run the wrong way, so
+        # the row's request is asking for nothing and the panel yields.
+        board = self._board(price=12.300, length=2440.0, width=1220.0)
+        self.assertTrue(board._kitchen_fits(600, 1300, 'length'))
 
     def test_the_fit_check_answers_on_a_variant_too(self):
         # The cabinet's board_id is a product.product, and _inherits delegates

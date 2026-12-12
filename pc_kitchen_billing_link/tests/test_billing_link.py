@@ -81,3 +81,28 @@ class TestKitchenBillingLink(KitchenCabinetCommon):
     def test_the_contract_shows_its_runs(self):
         run = self._configured_run(cabinets=1, boq_line=self.boq_line)
         self.assertIn(run, self.boq_line.contract_id.kitchen_run_ids)
+
+    def test_two_runs_cannot_share_one_boq_item(self):
+        """A BoQ item prices one kitchen.
+
+        Both attached, the second push overwrites the first's rate and the
+        contract under-bills by a whole kitchen, with the contract's own
+        smart button cheerfully showing both runs.
+        """
+        self._configured_run(cabinets=1, boq_line=self.boq_line)
+        second = self._configured_run(cabinets=1)
+        with self.assertRaises(Exception):
+            second.boq_line_id = self.boq_line
+            second.flush_recordset()
+
+    def test_a_second_run_may_use_a_second_item(self):
+        self._configured_run(cabinets=1, boq_line=self.boq_line)
+        other = self.env['construction.contract.boq'].create({
+            'contract_id': self.contract.id,
+            'code': 'K-02',
+            'name': "Second kitchen",
+            'quantity': 1.0,
+            'rate': 0.0,
+        })
+        second = self._configured_run(cabinets=1, boq_line=other)
+        self.assertEqual(second.boq_line_id, other)

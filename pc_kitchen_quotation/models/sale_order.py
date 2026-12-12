@@ -50,3 +50,9 @@ class SaleOrderLine(models.Model):
         'kitchen.cabinet', string="Cabinet", ondelete='set null',
         copy=False, index='btree_not_null',
         help="The configured cabinet this line was priced from.")
+    kitchen_run_id = fields.Many2one(
+        'kitchen.run', string="Kitchen", ondelete='set null',
+        copy=False, index='btree_not_null',
+        help="The kitchen this line belongs to. Kept beside the cabinet "
+             "so a line whose cabinet was deleted is still recognisably "
+             "ours and can be taken off the quotation.")
