@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_kitchen_run" name="Kitchen Runs"
+              parent="pc_kitchen_catalog.menu_kitchen_root" sequence="5"
+              action="action_kitchen_run"/>
+</odoo>

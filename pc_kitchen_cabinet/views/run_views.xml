@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_run_form" model="ir.ui.view">
+        <field name="name">kitchen.run.form</field>
+        <field name="model">kitchen.run</field>
+        <field name="arch" type="xml">
+            <form string="Kitchen Run">
+                <header>
+                    <button name="action_configure_all" type="object"
+                            string="Configure All" class="btn-primary"
+                            invisible="state not in ('draft', 'configured')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,configured,confirmed,produced"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Flat 3, kitchen"/></h1>
+                        <h3><field name="reference"/></h3>
+                    </div>
+                    <group>
+                        <group name="run_customer" string="Customer">
+                            <field name="partner_id"/>
+                            <field name="project_id"/>
+                        </group>
+                        <group name="run_build" string="Build">
+                            <field name="standard_id"/>
+                            <field name="margin_pct"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="cabinets" string="Cabinets">
+                            <field name="cabinet_ids" limit="200"
+                                   context="{'default_standard_id': standard_id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="position_label"/>
+                                    <field name="type_id"/>
+                                    <field name="width"/>
+                                    <field name="height"/>
+                                    <field name="depth"/>
+                                    <field name="quantity"/>
+                                    <field name="carcass_board_id" optional="show"/>
+                                    <field name="front_board_id" optional="show"/>
+                                    <field name="back_board_id" optional="hide"/>
+                                    <field name="edge_band_id" optional="hide"/>
+                                    <field name="price_unit" optional="show"/>
+                                    <field name="state"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="money" string="Cost">
+                            <group name="run_money">
+                                <field name="material_cost"/>
+                                <field name="labour_cost"/>
+                                <field name="price_total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kitchen_run_list" model="ir.ui.view">
+        <field name="name">kitchen.run.list</field>
+        <field name="model">kitchen.run</field>
+        <field name="arch" type="xml">
+            <list string="Kitchen Runs">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="price_total" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kitchen_run_search" model="ir.ui.view">
+        <field name="name">kitchen.run.search</field>
+        <field name="model">kitchen.run</field>
+        <field name="arch" type="xml">
+            <search string="Kitchen Runs">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="partner_id"/>
+                <filter name="filter_open" string="Not yet produced"
+                        domain="[('state', '!=', 'produced')]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_partner" string="Customer"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_kitchen_run" model="ir.actions.act_window">
+        <field name="name">Kitchen Runs</field>
+        <field name="res_model">kitchen.run</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start a kitchen</p>
+            <p>Add the cabinets room by room, press Configure All, and every
+               panel is sized and costed from the house standard.</p>
+        </field>
+    </record>
+
+</odoo>

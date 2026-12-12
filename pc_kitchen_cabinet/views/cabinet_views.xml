@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_cabinet_form" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.form</field>
+        <field name="model">kitchen.cabinet</field>
+        <field name="arch" type="xml">
+            <form string="Cabinet">
+                <header>
+                    <button name="action_configure" type="object"
+                            string="Configure" class="btn-primary"
+                            invisible="state not in ('draft', 'configured')"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group name="cabinet_identity" string="Cabinet">
+                            <field name="run_id"/>
+                            <field name="type_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="position_label"/>
+                            <field name="quantity"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="cabinet_dimensions" string="Dimensions (mm)">
+                            <field name="width"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="height"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="depth"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                        </group>
+                        <group name="cabinet_materials" string="Materials">
+                            <field name="carcass_board_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="front_board_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="back_board_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="edge_band_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                        </group>
+                        <group name="cabinet_money" string="Cost">
+                            <field name="labour_minutes"/>
+                            <field name="labour_rate_snapshot"/>
+                            <field name="material_cost"/>
+                            <field name="labour_cost"/>
+                            <field name="price_unit"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="options" string="Options">
+                            <field name="option_value_ids" limit="200"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')">
+                                <list editable="bottom">
+                                    <field name="option_id"/>
+                                    <field name="value"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="panels" string="Panels">
+                            <field name="part_ids" limit="200" readonly="1">
+                                <list string="Panels">
+                                    <field name="label_code"/>
+                                    <field name="name"/>
+                                    <field name="role"/>
+                                    <field name="board_id"/>
+                                    <field name="qty"/>
+                                    <field name="length_mm"/>
+                                    <field name="width_mm"/>
+                                    <field name="grain"/>
+                                    <field name="area_m2" sum="Area"/>
+                                    <field name="edge_m" sum="Edge band"/>
+                                    <field name="rate_per_m2" optional="show"/>
+                                    <field name="drilling_pattern" optional="hide"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="hardware" string="Hardware">
+                            <field name="hardware_ids" limit="200" readonly="1">
+                                <list string="Hardware">
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="unit_cost"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kitchen_cabinet_list" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.list</field>
+        <field name="model">kitchen.cabinet</field>
+        <field name="arch" type="xml">
+            <list string="Cabinets">
+                <field name="run_id"/>
+                <field name="position_label"/>
+                <field name="type_id"/>
+                <field name="width"/>
+                <field name="height"/>
+                <field name="depth"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>
