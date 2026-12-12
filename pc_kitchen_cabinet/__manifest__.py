@@ -5,11 +5,12 @@
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Manufacturing',
-    'version': '20.0.1.4.0',
+    'version': '20.0.2.0.0',
     'depends': ['pc_kitchen_catalog', 'project'],
     'data': [
         'security/ir.access.csv',
         'data/kitchen_run_sequence.xml',
+        'data/cabinet_types.xml',
         'views/cabinet_type_views.xml',
         'views/cabinet_views.xml',
         'views/run_views.xml',

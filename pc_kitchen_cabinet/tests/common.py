@@ -107,15 +107,20 @@ class KitchenCabinetCommon(TransactionCase):
             self._cabinet(self.base_1door, run=run, sequence=(index + 1) * 10)
         return run
 
-    def _cabinet(self, cab_type=None, run=None, width=600, height=720,
-                 depth=560, options=None, sequence=10, carcass_board=True):
+    def _cabinet(self, cab_type=None, run=None, width=None, height=None,
+                 depth=None, options=None, sequence=10, carcass_board=True):
         cab_type = cab_type or self.base_1door
+        # A dimension left out takes the type's own default, so a wall unit
+        # is not built 560 mm deep because a base unit is.
+        width = cab_type.default_width if width is None else width
+        height = cab_type.default_height if height is None else height
+        depth = cab_type.default_depth if depth is None else depth
         if run is None:
             run = self.env['kitchen.run'].create({
                 'name': "Flat 3, kitchen",
                 'standard_id': self.standard.id,
             })
-        values = dict(self.base_1door._option_defaults(), **(options or {}))
+        values = dict(cab_type._option_defaults(), **(options or {}))
         codes = {option.code: option for option in cab_type.option_ids}
         return self.env['kitchen.cabinet'].create({
             'run_id': run.id,
