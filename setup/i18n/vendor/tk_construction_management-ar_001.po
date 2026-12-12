@@ -53,11 +53,43 @@ msgid "All Sub Projects"
 msgstr "كل المشاريع الفرعية"
 
 #. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__back_order_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__back_order
+msgid "Back Order"
+msgstr "طلب مؤجَّل"
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Bills"
 msgstr "الفواتير"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/budget.py:0
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__budget_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__construction
+#: model:res.groups.privilege,name:tk_construction_management.res_groups_privilege_construction
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
+msgid "Construction"
+msgstr "الإنشاءات"
 
 #. module: tk_construction_management
 #. odoo-javascript
@@ -67,9 +99,34 @@ msgstr "إحصاءات الإنشاءات"
 
 #. module: tk_construction_management
 #. odoo-python
+#: code:addons/tk_construction_management/models/sub_contract.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__consume_order_ids
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__consume_order_id
+msgid "Consume Order"
+msgstr "أمر صرف"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+msgid "Consume Orders"
+msgstr "أوامر الصرف"
+
+#. module: tk_construction_management
+#. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
 msgid "Delivery Order"
 msgstr "أمر التسليم"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/internal_transfer.py:0
+#: code:addons/tk_construction_management/models/material_requisition.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Delivery Orders"
+msgstr "أوامر التسليم"
 
 #. module: tk_construction_management
 #. odoo-python
@@ -79,8 +136,73 @@ msgstr "أمر التسليم"
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_insurance__document
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_documents__document
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__document_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "Documents"
 msgstr "المستندات"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__done
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__done
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__stage__done
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__stage__done
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Done"
+msgstr "منجز"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__equip_contract_line__qc_status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_costing__status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_contract_line__qc_status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_consume__qc_status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_contract_line__qc_status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__draft
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_site__status__draft
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/budget.py:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.actions.act_window,name:tk_construction_management.construction_product_equipment_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_cost_equipment_line__equipment_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__equipment_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__equipment_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_equipment__product_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__equipment
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__equipment
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__equipment
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+msgid "Equipment"
+msgstr "المعدة"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__equipment_contract_ids
+msgid "Equipment Contract"
+msgstr "عقد معدات"
 
 #. module: tk_construction_management
 #. odoo-python
@@ -89,16 +211,113 @@ msgid "Equipment PO"
 msgstr "أمر شراء معدات"
 
 #. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Equipment Purchase Order"
+msgstr "أمر شراء المعدات"
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/rate_analysis.py:0
 msgid "Equipment already added !"
 msgstr "المعدة مُضافة من قبل!"
 
 #. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/internal_transfer.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__forward_transfer_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
+msgid "Forward Transfer"
+msgstr "تحويل إلى الأمام"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__handover
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Handover"
+msgstr "التسليم"
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/sub_contract.py:0
 msgid "Hours should be less than total hours"
 msgstr "يجب أن تكون الساعات أقل من إجمالي الساعات"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_costing__status__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__stage__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__approve
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__stage__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__in_progress
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_site__status__in_progress
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "In Progress"
+msgstr "جارٍ"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_task__is_inspection_task
+msgid "Inspection Task"
+msgstr "مهمة فحص"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/con_purchase_stock.py:0
+#: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.actions.act_window,name:tk_construction_management.internal_transfer_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer_line__internal_transfer_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__internal_transfer
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__internal_transfer
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Internal Transfer"
+msgstr "تحويل داخلي"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/budget.py:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.actions.act_window,name:tk_construction_management.construction_product_labour_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_labour__product_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__labour
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__labour
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+msgid "Labour"
+msgstr "العمالة"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__labour_contract_ids
+msgid "Labour Contract"
+msgstr "عقد عمالة"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Labour Purchase Order"
+msgstr "أمر شراء العمالة"
 
 #. module: tk_construction_management
 #. odoo-python
@@ -113,10 +332,75 @@ msgid "MRQ Purchase Order"
 msgstr "أمر شراء طلب المواد"
 
 #. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/budget.py:0
+#: model:ir.actions.act_window,name:tk_construction_management.construction_product_material_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_cost_material_line__material_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume_line__material_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition_line__material_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__material_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_material__product_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__material
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+msgid "Material"
+msgstr "المادة"
+
+#. module: tk_construction_management
 #. odoo-javascript
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 msgid "Material Arrive"
 msgstr "وصول المواد"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__material_arrive
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__material_arrived
+msgid "Material Arrived"
+msgstr "وصلت المواد"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model:ir.model,name:tk_construction_management.model_material_consume
+msgid "Material Consume Order"
+msgstr "أمر صرف مواد"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Material Purchase Order"
+msgstr "أمر شراء المواد"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__material_req_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__material_request
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Material Request"
+msgstr "طلب مواد"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: code:addons/tk_construction_management/models/job_costing.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.actions.act_window,name:tk_construction_management.material_requisition_action
+#: model:ir.model,name:tk_construction_management.model_material_requisition
+#: model:ir.model.fields,field_description:tk_construction_management.field_account_bank_statement_line__material_req_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_account_move__material_req_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_import_material_sheet__material_req_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__material_req_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_purchase_order__material_req_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Material Requisition"
+msgstr "طلب المواد"
 
 #. module: tk_construction_management
 #. odoo-python
@@ -142,6 +426,34 @@ msgid "Not Found !"
 msgstr "غير موجود!"
 
 #. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/budget.py:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.actions.act_window,name:tk_construction_management.construction_product_overhead_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_overhead__product_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__overhead
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__overhead
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__overhead
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+msgid "Overhead"
+msgstr "المصاريف غير المباشرة"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__overhead_contract_ids
+msgid "Overhead Contract"
+msgstr "عقد تكاليف غير مباشرة"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Overhead Purchase Order"
+msgstr "أمر شراء التكاليف غير المباشرة"
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/rate_analysis.py:0
 msgid "Overhead already added !"
@@ -156,6 +468,77 @@ msgstr "لا يمكن أن تتجاوز النسبة ١٠٠٪."
 #. module: tk_construction_management
 #. odoo-javascript
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__planning
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Planning"
+msgstr "التخطيط"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__procurement
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_site.py:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: code:addons/tk_construction_management/wizard/site_project.py:0
+#: model:ir.model,name:tk_construction_management.model_project_project
+#: model:ir.model.fields,field_description:tk_construction_management.field_boq_budget__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_extra_expense__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_documents__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_insurance__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_stock_warehouse__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__site_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__con_project_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_project_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: code:addons/tk_construction_management/wizard/project_wbs.py:0
+#: model:ir.actions.act_window,name:tk_construction_management.project_phase_action
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__phase_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__phase_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__phase_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_labour_line__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__job_sheet_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__phase_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
+msgid "Project Phase(WBS)"
+msgstr "مرحلة المشروع (هيكل تجزئة العمل)"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
 msgid "Project Status"
 msgstr "حالة المشروع"
 
@@ -164,6 +547,36 @@ msgstr "حالة المشروع"
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 msgid "Project Timeline"
 msgstr "الجدول الزمني للمشروع"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/job_order.py:0
+#: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model,name:tk_construction_management.model_purchase_order
+#: model:ir.model.fields,field_description:tk_construction_management.field_equip_contract_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_labour_contract_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_purchase_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_labour_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__purchase_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__purchase_order_id
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__po_bill__purchase_order
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__po_bill__purchase_order
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__purchase_order
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__po_bill__purchase_order
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
 
 #. module: tk_construction_management
 #. odoo-python
@@ -178,10 +591,44 @@ msgid "Quantity should be less than total qty."
 msgstr "يجب أن تكون الكمية أقل من الكمية الإجمالية."
 
 #. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__ready_delivery
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Ready for Delivery"
+msgstr "جاهز للتسليم"
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_site.py:0
 msgid "Stakeholder already added !"
 msgstr "صاحب المصلحة مُضاف من قبل!"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model.fields,field_description:tk_construction_management.field_account_bank_statement_line__construction_project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_account_move__construction_project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_boq_budget__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_labour_line__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_wbs__sub_project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_purchase_order__construction_project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis__project_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__sub_project_id
+msgid "Sub Project"
+msgstr "مشروع فرعي"
 
 #. module: tk_construction_management
 #. odoo-javascript
@@ -196,7 +643,36 @@ msgid "Sub Project Timeline"
 msgstr "الجدول الزمني للمشروع الفرعي"
 
 #. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: model:ir.model,name:tk_construction_management.model_project_task
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__task_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_order__task_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__task_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__task_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__task_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
+msgid "Task"
+msgstr "المهمة"
+
+#. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Total Project"
+msgstr "إجمالي المشاريع"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Total Sub Project"
+msgstr "إجمالي المشاريع الفرعية"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 msgid "Waiting Approvals"
 msgstr "بانتظار الاعتمادات"
@@ -206,6 +682,47 @@ msgstr "بانتظار الاعتمادات"
 #: code:addons/tk_construction_management/models/material_requisition.py:0
 msgid "Warehouse Missing"
 msgstr "المستودع غير محدَّد"
+
+#. module: tk_construction_management
+#. odoo-javascript
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: code:addons/tk_construction_management/models/internal_transfer.py:0
+#: code:addons/tk_construction_management/models/job_costing.py:0
+#: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+#: code:addons/tk_construction_management/static/src/xml/template.xml:0
+#: model:ir.model,name:tk_construction_management.model_job_order
+#: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__work_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__work_order_ids
+#: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__work_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_labour_line__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_project_task__job_order_id
+#: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order__job_order_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
+msgid "Work Order"
+msgstr "أمر العمل"
+
+#. module: tk_construction_management
+#. odoo-python
+#: code:addons/tk_construction_management/models/construction_project.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Work Order PO"
+msgstr "أمر شراء أمر العمل"
 
 #. module: tk_construction_management
 #. odoo-python

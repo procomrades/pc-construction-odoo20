@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e-20261021\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 11:56+0000\n"
-"PO-Revision-Date: 2026-12-12 11:56+0000\n"
+"POT-Creation-Date: 2026-12-12 12:12+0000\n"
+"PO-Revision-Date: 2026-12-12 12:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -261,6 +261,11 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Actual Cost"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__equipment_actual_cost
 msgid "Actual Equipment Cost"
 msgstr ""
@@ -293,13 +298,29 @@ msgid "Add lines"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Add to Internal Transfer"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__additional_qty
 msgid "Add. Qty"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+msgid "Additional Info"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,help:tk_construction_management.field_project_budget__additional_qty
 msgid "Additional Qty"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Address"
 msgstr ""
 
 #. module: tk_construction_management
@@ -343,6 +364,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_contract_line__qc_status__approve
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_consume__qc_status__approve
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_contract_line__qc_status__approve
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Approve"
 msgstr ""
 
@@ -359,8 +391,18 @@ msgid "Are you sure you want to cancel internal transfer ?"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Are you sure you want to create consume order"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_dimension__area
 msgid "Area"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Area(m²)"
 msgstr ""
 
 #. module: tk_construction_management
@@ -385,6 +427,28 @@ msgid "Attachment Count"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "Authorised Signature"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
+msgid "Avatar"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Avtar"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "BOQ"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__boq_qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_wbs_entries__boq_qty
 msgid "BOQ Qty"
@@ -394,6 +458,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__back_order_id
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__back_order
@@ -403,6 +468,11 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition_line__back_order_qty
 msgid "Back Order Qty."
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
+msgid "Back Orders"
 msgstr ""
 
 #. module: tk_construction_management
@@ -437,6 +507,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Bills"
 msgstr ""
 
@@ -455,12 +527,19 @@ msgstr ""
 #: code:addons/tk_construction_management/models/budget.py:0
 #: code:addons/tk_construction_management/models/construction_project.py:0
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__budget_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
 msgid "Budget"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__boq_budget_ids
 msgid "Budget "
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Budget Analysis"
 msgstr ""
 
 #. module: tk_construction_management
@@ -474,7 +553,13 @@ msgid "Budget Count"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
+msgid "Budget Details"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__budget_line_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Budget Line"
 msgstr ""
 
@@ -489,6 +574,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_material_line__budget_qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_overhead_line__budget_qty
 msgid "Budget Qty."
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
+msgid "Budget Spent"
 msgstr ""
 
 #. module: tk_construction_management
@@ -509,6 +599,13 @@ msgid ""
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Calculation"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__cancel
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__job_costing__status__cancel
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__stage__cancel
@@ -516,12 +613,26 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_consume__qc_status__cancel
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__cancel
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__cancel
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_construction_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_sheet_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_wbs_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.site_project_form_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.wbs_entries_form_view
 msgid "Cancel"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__city
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__city
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "City"
 msgstr ""
 
@@ -580,6 +691,10 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_purchase_line__status__complete
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__complete
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_site__status__complete
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Complete"
 msgstr ""
 
@@ -611,6 +726,7 @@ msgstr ""
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__construction
 #: model:res.groups.privilege,name:tk_construction_management.res_groups_privilege_construction
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
 msgid "Construction"
 msgstr ""
 
@@ -670,6 +786,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_images__site_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_stakeholder_line__site_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__construction_project_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Construction Project"
 msgstr ""
 
@@ -730,12 +847,30 @@ msgstr ""
 #. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
 msgid "Consume Orders"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_res_partner
 msgid "Contact"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Contact Details"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Contact image"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
+msgid "Contract"
 msgstr ""
 
 #. module: tk_construction_management
@@ -801,7 +936,103 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__country_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__country_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "Country"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
+msgid "Create"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Create Back Order"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Create Bill"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Create Bill/PO"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_construction_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Create Budget"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+msgid "Create Consume Order"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.wbs_entries_form_view
+msgid "Create Entries"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+msgid "Create Forward Transfer"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Create Internal Transfer"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.scrap_order_view_form
+msgid "Create Invoice"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Create PO"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_wbs_view_form
+msgid "Create Phase (WBS)"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Create Phase(WBS) Entries"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Create Project Phase (WBS)"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.site_project_form_view
+msgid "Create Sub Project"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Create Subcontract"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Create Work Order"
 msgstr ""
 
 #. module: tk_construction_management
@@ -984,6 +1215,13 @@ msgid "Currency of the related account."
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "Customer Comment"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_document_permit__date
 #: model:ir.model.fields,field_description:tk_construction_management.field_equip_contract_line__date
 #: model:ir.model.fields,field_description:tk_construction_management.field_extra_expense__date
@@ -995,6 +1233,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis__date
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order__date
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_documents__date
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
 msgid "Date"
 msgstr ""
 
@@ -1037,6 +1279,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/internal_transfer.py:0
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Delivery Orders"
 msgstr ""
 
@@ -1063,6 +1308,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__department_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__department_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__department_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_project_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Department"
 msgstr ""
 
@@ -1076,7 +1333,19 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_contract_line__qc_status__request
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_consume__qc_status__request
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_contract_line__qc_status__request
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Department Approval"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Department Details"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1086,6 +1355,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_construction_department__name
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
 msgid "Department Name"
 msgstr ""
 
@@ -1122,7 +1392,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_labour__name
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_material__name
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_overhead__name
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Description"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Description / Justification"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1236,6 +1512,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_insurance__document
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_documents__document
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__document_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "Documents"
 msgstr ""
 
@@ -1246,16 +1524,22 @@ msgstr ""
 
 #. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__done
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__done
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__stage__done
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__stage__done
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
 msgid "Done"
 msgstr ""
 
 #. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__equip_contract_line__qc_status__draft
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__draft
@@ -1272,7 +1556,13 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__draft
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__draft
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_site__status__draft
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Draft"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+msgid "Driver Details"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1281,9 +1571,20 @@ msgid "Driver Name"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Duration"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_stakeholder_line__email
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__email
 msgid "Email"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
+msgid "Email :"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1307,6 +1608,8 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__engineer_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
 msgid "Engineers"
 msgstr ""
 
@@ -1333,6 +1636,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__equipment
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__equipment
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__equipment
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "Equipment"
 msgstr ""
 
@@ -1354,6 +1659,11 @@ msgid "Equipment Cost"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+msgid "Equipment Details"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__equipment_order_ids
 msgid "Equipment Order"
 msgstr ""
@@ -1362,6 +1672,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
 msgid "Equipment PO"
+msgstr ""
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Equipment Purchase Order"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1387,6 +1703,11 @@ msgid "Equipment already added !"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Equipments"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_equipment_line__cost
 #: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__cost
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__cost
@@ -1402,6 +1723,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_extra_expense
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Extra Expense"
 msgstr ""
 
@@ -1479,8 +1801,10 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/tk_construction_management/models/internal_transfer.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__forward_transfer_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
 msgid "Forward Transfer"
 msgstr ""
 
@@ -1505,6 +1829,11 @@ msgid "Full access to construction projects and their documents."
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Geographic Location"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_construction_department__department_id
 msgid "HR Department"
 msgstr ""
@@ -1513,6 +1842,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__handover
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Handover"
 msgstr ""
 
@@ -1715,7 +2045,14 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_site_images__image
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "Images"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_sheet_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_view_form
+msgid "Import"
 msgstr ""
 
 #. module: tk_construction_management
@@ -1741,6 +2078,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__equipment_subcontract__stage__in_progress
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__internal_transfer__stage__in_progress
@@ -1751,6 +2089,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__stage__in_progress
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__in_progress
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_site__status__in_progress
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
 msgid "In Progress"
 msgstr ""
 
@@ -1772,9 +2116,15 @@ msgid "Inspection Task Count"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Inspection Tasks"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_insurance__name
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__policy_ids
 #: model:product.template,name:tk_construction_management.construction_product_1_product_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Insurance"
 msgstr ""
 
@@ -1798,11 +2148,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/con_purchase_stock.py:0
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.actions.act_window,name:tk_construction_management.internal_transfer_action
 #: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer_line__internal_transfer_id
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__internal_transfer
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__internal_transfer
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Internal Transfer"
 msgstr ""
 
@@ -1982,6 +2335,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_labour__product_id
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__labour
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__labour
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "Labour"
 msgstr ""
 
@@ -2008,8 +2363,19 @@ msgid "Labour Cost"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+msgid "Labour Details"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__labour_order_ids
 msgid "Labour Order"
+msgstr ""
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Labour Purchase Order"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2037,6 +2403,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/rate_analysis.py:0
 msgid "Labour already added !"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Labours"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2194,9 +2565,24 @@ msgid "Line Added"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
+msgid "Login"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__longitude
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__longitude
 msgid "Longitude"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "MREQ"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "MREQ PO"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2207,6 +2593,11 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__mrq_count
 msgid "MRQ Order"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "MRQ PO"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2235,6 +2626,17 @@ msgid "Manager"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
+msgid "Managers"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Map Location"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/budget.py:0
 #: model:ir.actions.act_window,name:tk_construction_management.construction_product_material_action
@@ -2244,6 +2646,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__material_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis_material__product_id
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__material
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "Material"
 msgstr ""
 
@@ -2254,6 +2658,8 @@ msgid "Material Arrive"
 msgstr ""
 
 #. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__material_arrive
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__material_arrived
 msgid "Material Arrived"
@@ -2300,12 +2706,19 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_requisition__material_purchase_ids
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Material Purchase"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_material_purchase_line
 msgid "Material Purchase Line"
+msgstr ""
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Material Purchase Order"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2331,6 +2744,7 @@ msgstr ""
 #: code:addons/tk_construction_management/models/job_order.py:0
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__material_req_id
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__job_order__state__material_request
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
 msgid "Material Request"
 msgstr ""
 
@@ -2339,6 +2753,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_project.py:0
 #: code:addons/tk_construction_management/models/job_costing.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.actions.act_window,name:tk_construction_management.material_requisition_action
 #: model:ir.model,name:tk_construction_management.model_material_requisition
@@ -2347,6 +2762,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_import_material_sheet__material_req_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__material_req_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_purchase_order__material_req_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Material Requisition"
 msgstr ""
 
@@ -2400,6 +2818,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/rate_analysis.py:0
 msgid "Material already added !"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Materials"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2650,6 +3073,16 @@ msgid "Other"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
+msgid "Other Details"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-javascript
 #. odoo-python
 #: code:addons/tk_construction_management/models/budget.py:0
@@ -2659,6 +3092,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__account_move__purchase_order__overhead
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__purchase_order__purchase_order__overhead
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__scrap_order_line__scrap_type__overhead
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "Overhead"
 msgstr ""
 
@@ -2685,8 +3120,19 @@ msgid "Overhead Cost"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Overhead Details"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__overhead_order_ids
 msgid "Overhead Order"
+msgstr ""
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Overhead Purchase Order"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2710,6 +3156,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/rate_analysis.py:0
 msgid "Overhead already added !"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+msgid "Overheads"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2747,6 +3198,11 @@ msgid "Percentage cannot exceed the limit of 100%."
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Permits & Approvals"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__phase_ids
 msgid "Phase"
 msgstr ""
@@ -2766,6 +3222,11 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_internal_transfer__job_sheet_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Phase(WBS)"
 msgstr ""
 
@@ -2774,6 +3235,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_stakeholder_line__phone
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__phone
 msgid "Phone"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Phone:"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2801,6 +3267,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__planning
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Planning"
 msgstr ""
 
@@ -2845,9 +3312,15 @@ msgid "Price / Qty"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Print Budget Excel Report"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-javascript
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__tk_construction_project__stage__procurement
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Procurement"
 msgstr ""
 
@@ -2863,6 +3336,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__product_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__product_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order_line__product_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Product"
 msgstr ""
 
@@ -2907,6 +3386,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__site_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__project_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__con_project_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_project_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Project"
 msgstr ""
 
@@ -2917,6 +3404,13 @@ msgid "Project "
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "Project / Sub Project"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_project_budget
 msgid "Project Budget"
 msgstr ""
@@ -2924,6 +3418,20 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__project_count
 msgid "Project Count"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
+msgid "Project Details"
 msgstr ""
 
 #. module: tk_construction_management
@@ -2953,6 +3461,16 @@ msgid "Project Insurance"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Project Measurement"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Project Name"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__job_sheet_count
 msgid "Project Phase Count"
 msgstr ""
@@ -2961,6 +3479,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_project.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: code:addons/tk_construction_management/wizard/project_wbs.py:0
 #: model:ir.actions.act_window,name:tk_construction_management.project_phase_action
@@ -2974,6 +3493,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_material_line__job_sheet_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_overhead_line__job_sheet_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__phase_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
 msgid "Project Phase(WBS)"
 msgstr ""
 
@@ -3039,6 +3560,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__labour_subcontract__po_bill__purchase_order
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition_line__operation_type__purchase_order
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_subcontract__po_bill__purchase_order
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Purchase Order"
 msgstr ""
 
@@ -3059,10 +3582,24 @@ msgid "Purchase Overhead Count"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "QC Request"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_equip_contract_line__qc_user_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_labour_contract_line__qc_user_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__qc_user_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__qc_user_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
 msgid "QC Responsible"
 msgstr ""
 
@@ -3070,6 +3607,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_equip_contract_line__qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_consume_line__qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__qty
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
 msgid "Qty"
 msgstr ""
 
@@ -3198,9 +3736,16 @@ msgstr ""
 
 #. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__ready_delivery
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Ready for Delivery"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+msgid "Ready for Transfer"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3212,6 +3757,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__material_requisition__stage__reject
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__overhead_contract_line__qc_status__reject
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__sub_project_budget__status__reject
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Reject"
 msgstr ""
 
@@ -3223,7 +3779,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__reject_reason
 #: model:ir.model.fields,field_description:tk_construction_management.field_requisition_reject__reject_reason
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__reject_reason
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
 msgid "Reject Reason"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
+msgid "Reject Requisition"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3292,9 +3855,43 @@ msgid "Rent"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Required Equipments"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Required Labours"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Required Materials"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Required Overheads"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.actions.act_window,name:tk_construction_management.requisition_reject_action
 #: model:ir.model,name:tk_construction_management.model_requisition_reject
 msgid "Requisition Reject Reason"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
+msgid "Reset to Draft"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3388,6 +3985,7 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.actions.act_window,name:tk_construction_management.scrap_order_action
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order_line__scrap_order_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.scrap_order_view_form
 msgid "Scrap Order"
 msgstr ""
 
@@ -3428,6 +4026,23 @@ msgid "Sequence"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
+msgid "Sequences"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
+msgid "Set Sequence prefix for Project Phase"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "Signature"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__site_id
 msgid "Site"
 msgstr ""
@@ -3455,8 +4070,18 @@ msgid "Source Ref."
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
+msgid "Spent"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_stakeholder_line
 msgid "Stack Holder Line"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "StackHolder"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3484,6 +4109,11 @@ msgid "Stakeholder already added !"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Start Construction"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_costing__create_date
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__start_date
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_wbs__start_date
@@ -3503,6 +4133,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__state
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__state_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__state_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "State"
 msgstr ""
 
@@ -3514,6 +4146,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_purchase_line__status
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__status
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__status
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Status"
 msgstr ""
 
@@ -3546,6 +4187,18 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.actions.act_window,name:tk_construction_management.construction_stack_holder_action
 msgid "Stockholders"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Street 2..."
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Street..."
 msgstr ""
 
 #. module: tk_construction_management
@@ -3626,6 +4279,11 @@ msgid "Sub Project WBS"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Sub Projects"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_labour_line__sub_total
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_overhead_line__sub_total
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_labour_line__sub_total
@@ -3663,6 +4321,13 @@ msgid "Subcontract  "
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "Subcontract Bills/PO"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_document_permit__submitted_by
 msgid "Submitted by"
 msgstr ""
@@ -3676,6 +4341,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__task_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_material_consume__task_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__task_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Task"
 msgstr ""
 
@@ -3685,12 +4354,27 @@ msgid "Task Count"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Task Description"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Task Details"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_job_order__task_name
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
 msgid "Task Title"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.actions.act_window,name:tk_construction_management.action_view_all_task_construction
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "Tasks"
 msgstr ""
 
@@ -3740,7 +4424,15 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_construction_template_line__template_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_import_material__template_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_import_material_sheet__template_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_template_view_form
 msgid "Template"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "This is to clearify that"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3763,7 +4455,32 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__name
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__name
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__name
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
 msgid "Title"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_template_view_form
+msgid "Title."
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "To"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "To Whom it may concern"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3789,6 +4506,11 @@ msgid "Total Area "
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "Total Area(m²)"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__budget
 #: model:ir.model.fields,field_description:tk_construction_management.field_sub_project_budget__total_budget_amount
 msgid "Total Budget Amount"
@@ -3806,6 +4528,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_labour_subcontract__total_cost
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__total_cost
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__total_cost
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
 msgid "Total Cost"
 msgstr ""
 
@@ -3836,6 +4559,12 @@ msgid "Total Price"
 msgstr ""
 
 #. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Total Project"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_boq_budget__total_qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__total_qty
 msgid "Total Qty."
@@ -3847,6 +4576,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_material_line__total_remain_boq_qty
 #: model:ir.model.fields,field_description:tk_construction_management.field_cost_overhead_line__total_remain_boq_qty
 msgid "Total Remain BOQ Qty"
+msgstr ""
+
+#. module: tk_construction_management
+#. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
+msgid "Total Sub Project"
 msgstr ""
 
 #. module: tk_construction_management
@@ -3874,6 +4609,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_order_equipment_line__cost_type
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_contract_line__po_bill
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__po_bill
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Type"
 msgstr ""
 
@@ -3936,6 +4674,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.model.fields.selection,name:tk_construction_management.selection__project_warehouse__warehouse__link
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
 msgid "Use existing warehouse"
 msgstr ""
 
@@ -3987,8 +4726,23 @@ msgid "Utilization(%)"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Validate"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Validate All"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order_line__dep_cost
 msgid "Value"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+msgid "Vehicle Details"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4006,7 +4760,29 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__vendor_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_insurance__vendor_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order__vendor_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Vendor"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "View Consume Orders"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "View Contract"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "View Subcontract"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4022,6 +4798,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #. odoo-javascript
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 msgid "Waiting Approvals"
 msgstr ""
@@ -4045,6 +4822,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_warehouse__warehouse_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_project__warehouse_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_tk_construction_site__warehouse_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
 msgid "Warehouse"
 msgstr ""
 
@@ -4065,6 +4844,11 @@ msgid "Warehouse Name"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+msgid "Warehouse Selection"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model.fields,field_description:tk_construction_management.field_boq_budget__width
 msgid "Width"
 msgstr ""
@@ -4078,6 +4862,9 @@ msgstr ""
 #: model:ir.actions.report,name:tk_construction_management.equipment_subcontract_work_completion_report
 #: model:ir.actions.report,name:tk_construction_management.labour_subcontract_work_completion_report
 #: model:ir.actions.report,name:tk_construction_management.overhead_subcontract_work_completion_report
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
 msgid "Work Completion Certificate"
 msgstr ""
 
@@ -4088,6 +4875,7 @@ msgstr ""
 #: code:addons/tk_construction_management/models/internal_transfer.py:0
 #: code:addons/tk_construction_management/models/job_costing.py:0
 #: code:addons/tk_construction_management/models/material_requisition.py:0
+#: code:addons/tk_construction_management/static/src/js/construction_owl.js:0
 #: code:addons/tk_construction_management/static/src/xml/template.xml:0
 #: model:ir.model,name:tk_construction_management.model_job_order
 #: model:ir.model.fields,field_description:tk_construction_management.field_equipment_subcontract__job_order_id
@@ -4103,6 +4891,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_overhead_subcontract__job_order_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_task__job_order_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_scrap_order__job_order_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
 msgid "Work Order"
 msgstr ""
 
@@ -4117,6 +4912,13 @@ msgid "Work Order Labour Line"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "Work Order Number"
+msgstr ""
+
+#. module: tk_construction_management
 #: model:ir.model,name:tk_construction_management.model_order_overhead_line
 msgid "Work Order Overhead Line"
 msgstr ""
@@ -4124,6 +4926,8 @@ msgstr ""
 #. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_project.py:0
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
 msgid "Work Order PO"
 msgstr ""
 
@@ -4154,6 +4958,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_budget__sub_category_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis__sub_activity_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_wbs_entries__sub_work_type_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
 msgid "Work Sub Type"
 msgstr ""
 
@@ -4175,7 +4980,24 @@ msgstr ""
 #: model:ir.model.fields,field_description:tk_construction_management.field_project_wbs__activity_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_rate_analysis__activity_id
 #: model:ir.model.fields,field_description:tk_construction_management.field_wbs_entries__activity_id
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "Work Type"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
+msgid "Work Type & Phase"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
+msgid "Work Type & Project Phase(WBS)"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4212,6 +5034,30 @@ msgid "You can't delete until Quality Check status is in Draft"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
+msgid "ZIP"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "amount"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "budget"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_project.py:0
 msgid "con_project_id"
@@ -4227,6 +5073,29 @@ msgstr ""
 #. odoo-python
 #: code:addons/tk_construction_management/models/job_order.py:0
 msgid "consume_order_id"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
+msgid "cost"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "equipment_spent"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
+msgid "has successfully completed"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
+msgid "hours"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4250,15 +5119,51 @@ msgid "job_sheet_id"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "labour_spent"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/material_requisition.py:0
 msgid "material_req_id"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "material_spent"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "overhead_spent"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
+msgid "percentage"
+msgstr ""
+
+#. module: tk_construction_management
 #. odoo-python
 #: code:addons/tk_construction_management/models/construction_project.py:0
 msgid "project_id"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
+msgid "qty"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
+msgid "remaining_budget"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4275,12 +5180,28 @@ msgid "sub_project_budget_id"
 msgstr ""
 
 #. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_tree
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
+msgid "sub_total"
+msgstr ""
+
+#. module: tk_construction_management
 #: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
 #: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
 #: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
 msgid ""
 "succesfully. <br/> Thanking you and assuring you for\n"
 "                                            our best always"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_tree
+msgid "total_cost"
+msgstr ""
+
+#. module: tk_construction_management
+#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_tree
+msgid "total_price"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4301,40 +5222,6 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_site_stack_holder
 msgid "أصحاب المصلحة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.scrap_order_view_form
-msgid "أمر إتلاف"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "أمر العمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "أمر شراء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "أمر شراء أمر العمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "أمر شراء طلب المواد"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4364,223 +5251,8 @@ msgid "أوامر التسليم"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "أوامر التوصيل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-msgid "أوامر الصرف"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_work_orders
 msgid "أوامر العمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-msgid "إجمالي التكلفة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_tree
-msgid "إجمالي السعر"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "إرجاع إلى مسوّدة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "إضافة إلى تحويل داخلي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_construction_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_sheet_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_wbs_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.site_project_form_view
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.wbs_entries_form_view
-msgid "إلغاء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "إلى"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "إلى من يهمه الأمر"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
-msgid "إنشاء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "إنشاء أمر شراء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-msgid "إنشاء أمر صرف"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-msgid "إنشاء أمر عمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.wbs_entries_form_view
-msgid "إنشاء القيود"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-msgid "إنشاء تحويل إلى الأمام"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "إنشاء تحويل داخلي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "إنشاء طلب مؤجَّل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "إنشاء عقد من الباطن"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.scrap_order_view_form
-msgid "إنشاء فاتورة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "إنشاء فاتورة أو أمر شراء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-msgid "إنشاء قيود المرحلة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_wbs_view_form
-msgid "إنشاء مرحلة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "إنشاء مرحلة مشروع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.site_project_form_view
-msgid "إنشاء مشروع فرعي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_construction_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "إنشاء موازنة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "اختيار المستودع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_warehouse_view_form
-msgid "استخدام مستودع قائم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_sheet_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.import_material_view_form
-msgid "استيراد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
-msgid "اسم القسم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "اسم المشروع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "اعتماد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "اعتماد القسم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "اعتماد الكل"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4600,44 +5272,8 @@ msgid "الأنواع"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
-msgid "الإجمالي الفرعي"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.configuration_root
 msgid "الإعدادات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
-msgid "الإنشاءات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "الاحتساب"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
-msgid "البريد الإلكتروني:"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "التأمين"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
-msgid "التاريخ"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4646,113 +5282,8 @@ msgid "التحويلات الداخلية"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "التخطيط"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
-msgid "التسلسلات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "التسليم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "التصاريح والاعتمادات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-msgid "التكاليف غير المباشرة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "التكاليف غير المباشرة المطلوبة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
-msgid "التكلفة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-msgid "التكلفة الفعلية"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_execution
 msgid "التنفيذ"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "التوقيع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "التوقيع المعتمد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "الحالة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الدولة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الرمز البريدي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الصور"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
-msgid "الصورة الرمزية"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
-msgid "الطلبات المتأخرة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
-msgid "العقد"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4763,15 +5294,7 @@ msgstr ""
 #. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_con_labour_qc_check
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_labour
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "العمالة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "العمالة المطلوبة"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4780,57 +5303,8 @@ msgid "العمليات"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_template_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "العنوان"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "العنوان..."
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_employee_root
 msgid "الفريق"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "الفواتير"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_project_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "القسم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-msgid "الكمية"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4839,104 +5313,8 @@ msgid "اللوحة"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-msgid "المادة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "المبلغ"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المدة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
-msgid "المدراء"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المدينة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "المرحلة (هيكل تجزئة العمل)"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المساحة (م²)"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المساحة الإجمالية (م²)"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المستندات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "المستودع"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_advance_con_project
 msgid "المشاريع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "المشاريع الفرعية"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "المشتريات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_project_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "المشروع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "المشروع / المشروع الفرعي"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4946,21 +5324,7 @@ msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_overhead
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
 msgid "المصاريف غير المباشرة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_kanban_view
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-msgid "المعدات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "المعدات المطلوبة"
 msgstr ""
 
 #. module: tk_construction_management
@@ -4969,86 +5333,19 @@ msgid "المقاولات"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_material_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "المنتج"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-msgid "المنصرف"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "المنصرف على التكاليف غير المباشرة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "المنصرف على العمالة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "المنصرف على المعدات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "المنصرف على المواد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-msgid "المنصرف من الموازنة"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_project_task
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
 msgid "المهام"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "المهمة"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_employee_engineers
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
 msgid "المهندسون"
 msgstr ""
 
 #. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_con_material_qc_check
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_material
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
 msgid "المواد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "المواد المطلوبة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "الموازنة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_tree
-msgid "الموازنة المتبقية"
 msgstr ""
 
 #. module: tk_construction_management
@@ -5057,87 +5354,8 @@ msgid "المواقع"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_equipment_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_labour_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.budget_job_order_overhead_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "المورد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الموقع الجغرافي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الموقع على الخريطة"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_sub_project_budget
 msgid "الميزانيات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-msgid "الميزانية"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_tree
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "النسبة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-msgid "النوع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "الهاتف:"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "الوصف"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "الوصف / المبرر"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "بدء التنفيذ"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "بيانات الاتصال"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "تتمة العنوان..."
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.res_config_settings_view_form_construction
-msgid "تحديد بادئة ترقيم مراحل المشروع"
 msgstr ""
 
 #. module: tk_construction_management
@@ -5146,231 +5364,8 @@ msgid "تحليل الأسعار"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "تحليل الموازنة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_search
-msgid "تحويل إلى الأمام"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "تحويل داخلي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_department_view_form
-msgid "تسجيل الدخول"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "تفاصيل أخرى"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "تفاصيل التكاليف غير المباشرة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-msgid "تفاصيل السائق"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-msgid "تفاصيل العمالة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "تفاصيل القسم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-msgid "تفاصيل المركبة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "تفاصيل المشروع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-msgid "تفاصيل المعدات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "تفاصيل المهمة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "تفاصيل الموازنة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "جارٍ"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-msgid "جاهز للتحويل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "جاهز للتسليم"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "جدول الكميات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "رفض"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
-msgid "رفض الطلب"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "رقم أمر العمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_tree
-msgid "ساعات"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.requisition_reject_view_form
-msgid "سبب الرفض"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "سطر ميزانية"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "شراء المواد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "شهادة إنجاز الأعمال"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "صاحب المصلحة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "صورة جهة الاتصال"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "طباعة تقرير الموازنة (إكسل)"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "طلب المواد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_consume_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "طلب ضبط جودة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "طلب مواد"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_material_requisition
 msgid "طلبات المواد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "عرض أوامر الصرف"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "عرض العقد"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "عرض عقد الباطن"
 msgstr ""
 
 #. module: tk_construction_management
@@ -5389,40 +5384,8 @@ msgid "عقود باطن المصاريف"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "عنوان المهمة"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_con_qc_check
 msgid "فحوص الجودة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "فواتير وأوامر شراء الباطن"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.construction_template_view_form
-msgid "قالب"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "قد أنجز بنجاح"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-msgid "قياسات المشروع"
 msgstr ""
 
 #. module: tk_construction_management
@@ -5431,110 +5394,6 @@ msgid "مراحل المشروع"
 msgstr ""
 
 #. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_search
-msgid "مرحلة المشروع (هيكل تجزئة العمل)"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equip_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_contract_line_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_contract_line_view_search
-msgid "مسؤول ضبط الجودة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "مسودة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "مشروع إنشاءات"
-msgstr ""
-
-#. module: tk_construction_management
 #: model:ir.ui.menu,name:tk_construction_management.menu_construction_expense
 msgid "مصاريف الموقع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "مصروف إضافي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-msgid "معلومات إضافية"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_site_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.sub_project_budget_view_form
-msgid "مكتمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "ملاحظة العميل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_form
-msgid "منتهي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.constriction_project_view_form
-msgid "مهام الفحص"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_work_completetion_report_template
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.work_completetion_report_template
-msgid "نفيدكم بأن"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.equipment_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_costing_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.labour_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.overhead_subcontract_view_search
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.rate_analysis_view_form
-msgid "نوع العمل"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.project_budget_view_form
-msgid "نوع العمل الفرعي"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "نوع العمل والمرحلة"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.internal_transfer_view_form
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.material_requisition_view_form
-msgid "نوع العمل ومرحلة المشروع"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "هل أنت متأكد من إنشاء أمر الصرف؟"
-msgstr ""
-
-#. module: tk_construction_management
-#: model_terms:ir.ui.view,arch_db:tk_construction_management.job_order_view_form
-msgid "وصف المهمة"
 msgstr ""

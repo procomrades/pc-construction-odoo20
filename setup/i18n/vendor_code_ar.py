@@ -50,7 +50,13 @@ CODE_AR = {
     "Delivery Order": "أمر التسليم",
     "Documents": "المستندات",
     "Equipment PO": "أمر شراء معدات",
+    "Equipment Purchase Order": "أمر شراء المعدات",
     "Equipment already added !": "المعدة مُضافة من قبل!",
+    "Labour Purchase Order": "أمر شراء العمالة",
+    "Material Purchase Order": "أمر شراء المواد",
+    "Overhead Purchase Order": "أمر شراء التكاليف غير المباشرة",
+    "Total Project": "إجمالي المشاريع",
+    "Total Sub Project": "إجمالي المشاريع الفرعية",
     "Hours should be less than total hours":
         "يجب أن تكون الساعات أقل من إجمالي الساعات",
     "Labour already added !": "العامل مُضاف من قبل!",
@@ -135,11 +141,46 @@ def escape(text):
     return text.replace('\\', '\\\\').replace('"', '\\"')
 
 
+def all_arabic():
+    """CODE_AR, plus every term already translated for this module.
+
+    The first version consulted CODE_AR alone and left 45 entries English -
+    terms whose Arabic was sitting in translate_vendor_module.py the whole
+    time. A term translated once should read the same word wherever it
+    appears, and a code string is not a different word from the field
+    label beside it.
+
+    VENDOR_AR is read out of the sibling script's source rather than
+    imported, because importing it pulls in odoo and this script runs as
+    plain Python.
+    """
+    merged = {}
+    sibling = HERE / 'translate_vendor_module.py'
+    if sibling.exists():
+        text = sibling.read_text(encoding='utf-8')
+        start = text.index('VENDOR_AR = {')
+        block = text[start:]
+        block = block[:block.index('\n}\n') + 3]
+        scope = {}
+        exec(block, scope)                                    # noqa: S102
+        merged.update(scope['VENDOR_AR'])
+    try:
+        sys.path.insert(0, str(HERE))
+        from ar_terms import TERMS
+        merged.update({k: v for k, v in TERMS.items()
+                       if not any(c.isascii() and c.isalpha() for c in v)})
+    except Exception:                                         # noqa: BLE001
+        pass
+    merged.update(CODE_AR)        # CODE_AR wins: it is the hand-checked set
+    return merged
+
+
 def build():
     body = [HEADER]
     written = skipped = 0
+    arabic_for = all_arabic()
     for comments, english in pot_entries():
-        arabic = CODE_AR.get(english)
+        arabic = arabic_for.get(english) or arabic_for.get(english.strip())
         if not arabic:
             skipped += 1
             continue
