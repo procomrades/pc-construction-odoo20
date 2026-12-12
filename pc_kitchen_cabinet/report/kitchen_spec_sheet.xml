@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The customer's document. It says what they are buying: where each
+         cabinet goes, how big it is finished, what it is faced in, and what
+         it costs. It does NOT say how it is cut - the panel list is the
+         shop's paperwork and goes out separately. -->
+    <template id="report_kitchen_spec_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="run">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            Kitchen specification
+                            <span t-out="run.reference"/>
+                        </h2>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Customer</strong><br/>
+                                <span t-if="run.partner_id"
+                                      t-field="run.partner_id"/>
+                                <span t-else="">—</span>
+                            </div>
+                            <div class="col-6">
+                                <strong>Kitchen</strong><br/>
+                                <span t-out="run.name"/><br/>
+                                <span t-out="run.standard_id.name"/>
+                            </div>
+                        </div>
+
+                        <t t-set="cabinets"
+                           t-value="run.cabinet_ids.filtered(lambda c: c.state != 'superseded')"/>
+
+                        <table class="table table-sm" t-if="cabinets">
+                            <thead>
+                                <tr>
+                                    <th>Position</th>
+                                    <th>Cabinet</th>
+                                    <th class="text-end">Finished size (mm)</th>
+                                    <th>Finish</th>
+                                    <th>Options</th>
+                                    <th class="text-end">Qty</th>
+                                    <th class="text-end">Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="cabinets" t-as="cabinet">
+                                    <td>
+                                        <span t-out="cabinet.position_label or ''"/>
+                                        <span t-if="cabinet.revision &gt; 1"
+                                              class="text-muted">
+                                            Rev <span t-out="cabinet.revision"/>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span t-out="cabinet.type_id.name"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="int(cabinet.width)"/> ×
+                                        <span t-out="int(cabinet.height)"/> ×
+                                        <span t-out="int(cabinet.depth)"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="cabinet.front_board_id.name
+                                                     or cabinet.carcass_board_id.name
+                                                     or ''"/>
+                                    </td>
+                                    <td>
+                                        <span t-out="cabinet.option_summary"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="int(cabinet.quantity)"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="cabinet.price_subtotal"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="" class="text-muted">
+                            No cabinets have been added to this kitchen yet.
+                        </p>
+
+                        <div class="row justify-content-end" t-if="cabinets">
+                            <div class="col-4">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end">
+                                            <strong t-field="run.price_total"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

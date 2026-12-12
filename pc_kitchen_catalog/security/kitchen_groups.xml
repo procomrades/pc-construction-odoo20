@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- v20: a group's category is on res.groups.privilege, and the group
+             points at the privilege. res.groups.category_id does not exist. -->
+        <record id="res_groups_privilege_kitchen" model="res.groups.privilege">
+            <field name="name">Kitchens</field>
+            <field name="category_id" ref="base.module_category_manufacturing"/>
+        </record>
+
+        <!-- Three jobs, not three ranks. A designer sells, production builds,
+             and only a manager changes the house standard or a rate: the
+             numbers every quotation derives from are not a thing to edit by
+             accident. -->
+        <record id="group_kitchen_designer" model="res.groups">
+            <field name="name">Design and Quote Kitchens</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_kitchen"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="group_kitchen_production" model="res.groups">
+            <field name="name">Build Kitchens</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_kitchen"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="group_kitchen_manager" model="res.groups">
+            <field name="name">Manage Standards and Rates</field>
+            <field name="sequence">30</field>
+            <field name="privilege_id" ref="res_groups_privilege_kitchen"/>
+            <field name="implied_ids"
+                    eval="[(4, ref('group_kitchen_designer')), (4, ref('group_kitchen_production'))]"/>
+            <field name="comment">The construction standard, the cabinet types
+                and the rates are what every quotation is derived from.
+                Changing them is a different job from using them.</field>
+        </record>
+
+    </data>
+</odoo>

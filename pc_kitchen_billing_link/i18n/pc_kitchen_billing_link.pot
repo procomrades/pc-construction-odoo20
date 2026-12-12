@@ -1,0 +1,123 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_kitchen_billing_link
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 19:26+0000\n"
+"PO-Revision-Date: 2026-12-12 19:26+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid ""
+"%(item)s already has %(certified)s certified to the customer, so its rate is"
+" fixed. Raise a variation for the change instead of repricing the item the "
+"customer has already been billed at."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid ""
+"%(run)s has %(count)s cabinet(s) that are still drafts, so it has no price "
+"yet. Press Configure All first."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid ""
+"%(run)s is not on a BoQ item yet. Choose one in the BoQ item field first."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid ""
+"%(run)s is priced on quotation %(order)s and on BoQ item %(item)s. A kitchen"
+" is quoted once, on one document: a run on both is invoiced twice, once by "
+"the order and once by the payment certificate, and each document is correct "
+"on its own terms so nothing downstream notices. Clear one of them first."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.constraint,message:pc_kitchen_billing_link.constraint_kitchen_run_one_run_per_boq_line
+msgid ""
+"A bill of quantities item prices one kitchen. Two runs on one item means the"
+" second push overwrites the first's rate and the contract under-bills by a "
+"whole kitchen. Give the second kitchen its own item."
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__boq_line_id
+msgid "BoQ item"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model,name:pc_kitchen_billing_link.model_construction_contract
+msgid "Construction Contract"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__contract_id
+msgid "Contract"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.module.module,shortdesc:base.module_pc_kitchen_billing_link
+msgid "Kitchen Runs on a Contract BoQ (المطابخ على جدول الكميات)"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model,name:pc_kitchen_billing_link.model_kitchen_run
+msgid "Kitchen run"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__kitchen_run_ids
+msgid "Kitchen runs"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__kitchen_run_count
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_billing_link.view_construction_contract_form_kitchen
+msgid "Kitchens"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.module.module,summary:base.module_pc_kitchen_billing_link
+msgid ""
+"Price a configured kitchen run as a construction contract BoQ item, and "
+"refuse a run attached to two documents"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_billing_link.view_kitchen_run_form_boq
+msgid "Push to BoQ"
+msgstr ""
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,help:pc_kitchen_billing_link.field_kitchen_run__boq_line_id
+msgid "The contract item this kitchen is priced against."
+msgstr ""

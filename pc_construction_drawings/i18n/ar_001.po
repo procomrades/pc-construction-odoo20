@@ -1088,7 +1088,7 @@ msgstr "راجعها"
 #: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing_revision__name
 #: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_transmittal_line__revision_id
 msgid "Revision"
-msgstr "الإصدار"
+msgstr "المراجعة"
 
 #. module: pc_construction_drawings
 #: model:ir.model.fields,field_description:pc_construction_drawings.field_construction_drawing__revision_count

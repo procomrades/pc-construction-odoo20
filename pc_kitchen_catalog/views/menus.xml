@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_kitchen_root" name="Kitchens" sequence="47"
+              groups="pc_kitchen_catalog.group_kitchen_designer"/>
+
+    <menuitem id="menu_kitchen_configuration" name="Configuration"
+              parent="menu_kitchen_root" sequence="90"
+              groups="pc_kitchen_catalog.group_kitchen_manager"/>
+
+    <menuitem id="menu_kitchen_construction_standard" name="Construction Standard"
+              parent="menu_kitchen_configuration" sequence="10"
+              action="action_kitchen_construction_standard"/>
+
+</odoo>

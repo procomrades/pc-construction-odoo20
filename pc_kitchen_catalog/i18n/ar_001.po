@@ -1,0 +1,583 @@
+# Arabic (ar_001) for pc_kitchen_catalog.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_has_grain
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_has_grain
+msgid "A grained board cannot be turned to make a panel fit: the grain would run the wrong way on a visible face."
+msgstr "اللوح ذو اتجاه العرق لا يمكن تدويره ليدخل البانل: سيسير العرق في الاتجاه الخطأ على وجه ظاهر."
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.edge_abs_08_oak_product_template
+msgid "ABS edge band 0.8 mm, Oak"
+msgstr "شريط حرف ABS ٠٫٨ مم، سنديان"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.edge_abs_08_white_product_template
+msgid "ABS edge band 0.8 mm, White"
+msgstr "شريط حرف ABS ٠٫٨ مم، أبيض"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__overhead_pct
+msgid "Added to material plus labour before margin. 0.1 is ten per cent."
+msgstr "تُضاف إلى المواد والعمل قبل هامش الربح. القيمة 0.1 تعني عشرة بالمئة."
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.hw_leg_product_template
+msgid "Adjustable leg"
+msgstr "رجل قابلة للتعديل"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_rate_per_m
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_rate_per_m
+msgid "An edge band's cost per linear metre, which is its own cost because a band is stocked in metres."
+msgstr "تكلفة شريط الحرف للمتر الطولي، وهي تكلفته نفسها لأن الشريط يُخزَّن بالأمتار."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__back_groove_depth
+msgid "Back Groove Depth"
+msgstr "عمق مجرى الظهر"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__back_groove_setback
+msgid "Back Groove Setback"
+msgstr "تراجع مجرى الظهر"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__back_thickness
+msgid "Back Thickness"
+msgstr "سماكة الظهر"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__back_thickness
+msgid "Back panel thickness in millimetres."
+msgstr "سماكة بانل الظهر بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields.selection,name:pc_kitchen_catalog.selection__product_template__kitchen_material_type__board
+msgid "Board"
+msgstr "لوح"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Board & Back"
+msgstr "اللوح والظهر"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__board_thickness
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_board_thickness
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_board_thickness
+msgid "Board Thickness"
+msgstr "سماكة اللوح"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.actions.act_window,help:pc_kitchen_catalog.action_kitchen_construction_standard
+msgid ""
+"Board thickness, the 32 mm system, reveals and the toe kick live here.\n"
+"               Every cabinet type derives its panel sizes from them, so there is one\n"
+"               active standard per company."
+msgstr ""
+"سماكة اللوح، ونظام الـ٣٢ مم، والخلوصات، والقاعدة السفلية كلها هنا.\n"
+"               وكل نوع خزانة يشتق مقاسات بانلاته منها، فلذلك يوجد معيار\n"
+"               نشط واحد لكل شركة."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_product_template_form_kitchen
+msgid ""
+"Both rates are derived from this product's own cost, so a\n"
+"                            price is maintained in one place. A cabinet freezes the\n"
+"                            rate onto its panels when it is configured, which is why\n"
+"                            changing this does not re-price a signed quotation."
+msgstr ""
+"السعران كلاهما مشتق من تكلفة هذا المنتج نفسه، فيُدار\n"
+"                            السعر في مكان واحد. وتُثبّت الخزانة السعر\n"
+"                            على بانلاتها عند إعدادها، ولهذا لا يؤدي\n"
+"                            تغييره إلى إعادة تسعير عرض سعر موقّع."
+
+#. module: pc_kitchen_catalog
+#: model:res.groups,name:pc_kitchen_catalog.group_kitchen_production
+msgid "Build Kitchens"
+msgstr "تصنيع المطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__carcass_method
+msgid "Carcass Method"
+msgstr "طريقة تجميع الهيكل"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__board_thickness
+msgid "Carcass board thickness in millimetres. Exposed to a cabinet type's expressions as T, so a bottom panel is W - 2*T."
+msgstr "سماكة لوح الهيكل بالمليمتر. تُتاح لمعادلات نوع الخزانة بالرمز T، فتكون القاعدة W - 2*T."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.hw_hinge_product_template
+msgid "Concealed hinge"
+msgstr "مفصلة مخفية"
+
+#. module: pc_kitchen_catalog
+#: model:ir.ui.menu,name:pc_kitchen_catalog.menu_kitchen_configuration
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields.selection,name:pc_kitchen_catalog.selection__kitchen_construction_standard__carcass_method__confirmat
+msgid "Confirmat screwed"
+msgstr "براغي كونفرمات"
+
+#. module: pc_kitchen_catalog
+#: model:ir.actions.act_window,name:pc_kitchen_catalog.action_kitchen_construction_standard
+#: model:ir.ui.menu,name:pc_kitchen_catalog.menu_kitchen_construction_standard
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Construction Standard"
+msgstr "معيار التصنيع"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_list
+msgid "Construction Standards"
+msgstr "معايير التصنيع"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields.selection,name:pc_kitchen_catalog.selection__kitchen_construction_standard__carcass_method__dado
+msgid "Dadoed"
+msgstr "تعشيق بمجرى"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__default_edge_band_id
+msgid "Default Edge Band"
+msgstr "شريط الحرف الافتراضي"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_product_template_form_kitchen
+msgid "Derived Rates"
+msgstr "الأسعار المشتقة"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_rate_per_m2
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_rate_per_m2
+msgid "Derived: the sheet's cost divided by its area. One price, in one place - the product's own cost."
+msgstr "مشتق: تكلفة الصاج مقسومة على مساحته. سعر واحد في مكان واحد، وهو تكلفة المنتج نفسه."
+
+#. module: pc_kitchen_catalog
+#: model:res.groups,name:pc_kitchen_catalog.group_kitchen_designer
+msgid "Design and Quote Kitchens"
+msgstr "تصميم وتسعير المطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__system_hole_offset
+msgid "Distance from the front edge to the first row of system holes, in millimetres."
+msgstr "المسافة من الحرف الأمامي إلى أول صف من ثقوب النظام، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__door_reveal
+msgid "Door Reveal"
+msgstr "خلوص الباب"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields.selection,name:pc_kitchen_catalog.selection__kitchen_construction_standard__carcass_method__dowel
+msgid "Dowelled"
+msgstr "تخويت"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__drawer_gap
+msgid "Drawer Gap"
+msgstr "خلوص الأدراج"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.hw_runner_product_template
+msgid "Drawer runner"
+msgstr "مجرى درج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields.selection,name:pc_kitchen_catalog.selection__product_template__kitchen_material_type__edge_band
+msgid "Edge Band"
+msgstr "شريط الحرف"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid ""
+"Every measurement on this page is in millimetres. Changing one\n"
+"                        changes every cabinet configured from now on; cabinets already\n"
+"                        confirmed keep the panels they were built with."
+msgstr ""
+"كل مقاس في هذه الصفحة بالمليمتر. وتغيير أي منها\n"
+"                        يغيّر كل خزانة تُعدّ من الآن؛ أما الخزائن المؤكدة\n"
+"                        فتحفظ البانلات التي بُنيت بها."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Fronts & Reveals"
+msgstr "الواجهات والخلوصات"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__drawer_gap
+msgid "Gap between drawer fronts, in millimetres."
+msgstr "الخلوص بين واجهات الأدراج، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__door_reveal
+msgid "Gap left around a door, in millimetres. Two doors on one carcass lose three reveals between and beside them."
+msgstr "الخلوص المتروك حول الباب، بالمليمتر. البابان على هيكل واحد يستهلكان ثلاثة خلوصات بينهما وبجانبيهما."
+
+#. module: pc_kitchen_catalog
+#. odoo-python
+#: code:addons/pc_kitchen_catalog/models/product_template.py:0
+msgid "Give %(board)s a sheet length and width. A board's sheet size is what a panel is checked against before it is cut and what the material estimate is measured in; without it, both answer nothing."
+msgstr "أعطِ %(board)s طول صاج وعرضه. فمقاس صاج اللوح هو ما يُفحص عليه البانل قبل قطعه وما يُقاس به تقدير المواد؛ وبدونه لا يجيب أي منهما بشيء."
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.board_hdf_8_white_product_template
+msgid "HDF 8 mm, White"
+msgstr "لوح HDF ٨ مم، أبيض"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.hw_handle_product_template
+msgid "Handle"
+msgstr "مقبض"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_has_grain
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_has_grain
+msgid "Has Grain"
+msgstr "له اتجاه عرق"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__toe_kick_height
+msgid "Height of the plinth under a base unit, in millimetres. A base unit's sides are shortened by it; a wall unit's are not."
+msgstr "ارتفاع القاعدة السفلية تحت الخزانة السفلية، بالمليمتر. تُقصّر به جوانب الخزانة السفلية، ولا تُقصّر جوانب العلوية."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__carcass_method
+msgid "How a carcass is joined. It decides the drilling pattern and, from phase 2, the operation set."
+msgstr "طريقة تجميع الهيكل. تحدد نمط التخريم، ومن المرحلة الثانية مجموعة العمليات."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__back_groove_depth
+msgid "How deep the groove the back sits in is cut, in millimetres. The back is wider than the clear opening by twice this."
+msgstr "عمق المجرى الذي يجلس فيه الظهر، بالمليمتر. يزيد عرض الظهر على الفتحة الصافية بمثلي هذه القيمة."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__shelf_depth_setback
+msgid "How far a shelf sits back from the front edge, in millimetres."
+msgstr "مقدار تراجع الرف عن الحرف الأمامي، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__back_groove_setback
+msgid "How far the back's groove sits in from the rear edge of the sides, in millimetres. A bottom panel is shortened by it."
+msgstr "مقدار تراجع مجرى الظهر عن الحرف الخلفي للجوانب، بالمليمتر. تُقصّر به القاعدة."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__toe_kick_setback
+msgid "How far the plinth sits back from the front of the carcass, in millimetres."
+msgstr "مقدار تراجع القاعدة السفلية عن مقدمة الهيكل، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__shelf_clearance
+msgid "How much narrower than the clear opening a shelf is cut, in millimetres, so it can be lifted in and out."
+msgstr "مقدار ما يُقطع به الرف أضيق من الفتحة الصافية، بالمليمتر، ليمكن إدخاله وإخراجه."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__id
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__id
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_board_thickness
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_board_thickness
+msgid "In millimetres."
+msgstr "بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Joinery & Holes"
+msgstr "التجميع والتخريم"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_product_template_form_kitchen
+msgid "Kind"
+msgstr "النوع"
+
+#. module: pc_kitchen_catalog
+#: model:ir.module.module,shortdesc:base.module_pc_kitchen_catalog
+msgid "Kitchen Catalogue (كتالوج المطابخ)"
+msgstr "كتالوج المطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model,name:pc_kitchen_catalog.model_kitchen_construction_standard
+msgid "Kitchen Construction Standard"
+msgstr "معيار تصنيع المطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_material_type
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_material_type
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_product_template_form_kitchen
+msgid "Kitchen Material"
+msgstr "مادة مطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.ui.menu,name:pc_kitchen_catalog.menu_kitchen_root
+#: model:res.groups.privilege,name:pc_kitchen_catalog.res_groups_privilege_kitchen
+msgid "Kitchens"
+msgstr "المطابخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__labour_rate
+msgid "Labour Rate"
+msgstr "أجر العمل"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_sheet_length
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_sheet_length
+msgid "Long side of a sheet, in millimetres."
+msgstr "الضلع الطويل للصاج، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.board_mfc_18_oak_product_template
+msgid "MFC 18 mm, Oak"
+msgstr "لوح MFC ١٨ مم، سنديان"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.board_mfc_18_white_product_template
+msgid "MFC 18 mm, White"
+msgstr "لوح MFC ١٨ مم، أبيض"
+
+#. module: pc_kitchen_catalog
+#: model:res.groups,name:pc_kitchen_catalog.group_kitchen_manager
+msgid "Manage Standards and Rates"
+msgstr "إدارة المعايير والأسعار"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_kitchen_catalog
+#: model:res.groups.privilege,placeholder:pc_kitchen_catalog.res_groups_privilege_kitchen
+msgid "No"
+msgstr "لا"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__overhead_pct
+msgid "Overhead %"
+msgstr "النفقات غير المباشرة ٪"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model,name:pc_kitchen_catalog.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model,name:pc_kitchen_catalog.model_product_product
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_rate_per_m
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_rate_per_m
+msgid "Rate per m"
+msgstr "السعر للمتر الطولي"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_rate_per_m2
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_rate_per_m2
+msgid "Rate per m²"
+msgstr "السعر للمتر المربع"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "Rates"
+msgstr "الأسعار"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__saw_kerf
+msgid "Saw Kerf"
+msgstr "سماكة قطع المنشار"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_material_type
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_material_type
+msgid "Set this to have the product offered as a cabinet's carcass, front, back or edge banding."
+msgstr "حدّد هذا ليُعرض المنتج كهيكل أو واجهة أو ظهر أو شريط حرف للخزانة."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.actions.act_window,help:pc_kitchen_catalog.action_kitchen_construction_standard
+msgid "Set up how this shop builds a carcass"
+msgstr "حدّد كيف يبني هذا المصنع الهيكل"
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_product_template_form_kitchen
+msgid "Sheet"
+msgstr "الورقة"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_sheet_area_m2
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_sheet_area_m2
+msgid "Sheet Area"
+msgstr "مساحة الصاج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_sheet_length
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_sheet_length
+msgid "Sheet Length"
+msgstr "طول الصاج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_product__kitchen_sheet_width
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_product_template__kitchen_sheet_width
+msgid "Sheet Width"
+msgstr "عرض الصاج"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__shelf_clearance
+msgid "Shelf Clearance"
+msgstr "خلوص الرف"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__shelf_depth_setback
+msgid "Shelf Depth Setback"
+msgstr "تراجع عمق الرف"
+
+#. module: pc_kitchen_catalog
+#: model:product.template,name:pc_kitchen_catalog.hw_shelf_pin_product_template
+msgid "Shelf pin"
+msgstr "مسمار رف"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__labour_rate
+msgid "Shop rate per hour. A cabinet type's labour minutes are priced at it, and the rate is frozen onto the cabinet when it is configured."
+msgstr "أجر الساعة في المصنع. تُسعّر به دقائق عمل نوع الخزانة، ويُثبَّت الأجر على الخزانة عند إعدادها."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_sheet_width
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_sheet_width
+msgid "Short side of a sheet, in millimetres."
+msgstr "الضلع القصير للصاج، بالمليمتر."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__system_hole_pitch
+msgid "Spacing of the system holes, in millimetres. 32 is the European standard and hardware is bored to it."
+msgstr "تباعد ثقوب النظام بالمليمتر. ٣٢ هو المعيار الأوروبي، والإكسسوارات مخرّمة عليه."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_product__kitchen_sheet_area_m2
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_product_template__kitchen_sheet_area_m2
+msgid "Square metres in one sheet."
+msgstr "عدد الأمتار المربعة في الصاج الواحد."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__system_hole_offset
+msgid "System Hole Offset"
+msgstr "إزاحة ثقوب النظام"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__system_hole_pitch
+msgid "System Hole Pitch"
+msgstr "تباعد ثقوب النظام"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__default_edge_band_id
+msgid "The band a cabinet type reaches for when its panel row names no other."
+msgstr "الشريط الذي يستخدمه نوع الخزانة عندما لا يحدد صف البانل غيره."
+
+#. module: pc_kitchen_catalog
+#: model:res.groups,comment:pc_kitchen_catalog.group_kitchen_manager
+msgid ""
+"The construction standard, the cabinet types\n"
+"                and the rates are what every quotation is derived from.\n"
+"                Changing them is a different job from using them."
+msgstr ""
+"معيار التصنيع وأنواع الخزائن\n"
+"                والأسعار هي ما يُشتق منه كل عرض سعر.\n"
+"                وتغييرها عمل مختلف عن استخدامها."
+
+#. module: pc_kitchen_catalog
+#: model:ir.module.module,summary:base.module_pc_kitchen_catalog
+msgid "The house construction standard, and the boards and edge bands a kitchen is built from"
+msgstr "معيار التصنيع المعتمد في المصنع، والألواح وأشرطة الحرف التي يُبنى منها المطبخ"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.constraint,message:pc_kitchen_catalog.constraint_kitchen_construction_standard_one_active_per_company
+msgid "There is already an active construction standard for this company. Archive it before adding another: a cabinet type's expressions have to resolve one standard without ambiguity."
+msgstr "يوجد بالفعل معيار تصنيع نشط لهذه الشركة. أرشِفه قبل إضافة غيره: فمعادلات نوع الخزانة يجب أن تُحل إلى معيار واحد بلا التباس."
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__toe_kick_height
+msgid "Toe Kick Height"
+msgstr "ارتفاع القاعدة السفلية"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,field_description:pc_kitchen_catalog.field_kitchen_construction_standard__toe_kick_setback
+msgid "Toe Kick Setback"
+msgstr "تراجع القاعدة السفلية"
+
+#. module: pc_kitchen_catalog
+#: model:ir.model.fields,help:pc_kitchen_catalog.field_kitchen_construction_standard__saw_kerf
+msgid "Width of cut, in millimetres. Used only by the sheet yield estimate, which is not nesting."
+msgstr "عرض القطع بالمليمتر. يُستخدم فقط في تقدير مردود الصاج، وهو ليس التعشيش."
+
+#. module: pc_kitchen_catalog
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_catalog.view_kitchen_construction_standard_form
+msgid "e.g. 18 mm house standard"
+msgstr "مثال: معيار المصنع ١٨ مم"
+

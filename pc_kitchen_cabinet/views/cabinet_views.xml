@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_cabinet_form" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.form</field>
+        <field name="model">kitchen.cabinet</field>
+        <field name="arch" type="xml">
+            <form string="Cabinet">
+                <header>
+                    <button name="action_configure" type="object"
+                            string="Configure" class="btn-primary"
+                            invisible="state not in ('draft', 'configured')"/>
+                    <button name="action_revise" type="object"
+                            string="Revise" class="btn-secondary"
+                            invisible="state != 'confirmed' or superseded_by_id"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_superseding_revision"
+                                type="object" class="oe_stat_button"
+                                icon="fa-arrow-right"
+                                invisible="not superseded_by_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Revision</span>
+                                <span class="o_stat_value">
+                                    <field name="superseded_by_id"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not blocker_html">
+                        <field name="blocker_html" widget="html" readonly="1"
+                               nolabel="1"/>
+                    </div>
+                    <group>
+                        <group name="cabinet_identity" string="Cabinet">
+                            <field name="revision"/>
+                            <field name="supersedes_id"
+                                   invisible="not supersedes_id"/>
+                            <field name="run_id"/>
+                            <field name="type_id"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="position_label"/>
+                            <field name="quantity"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="cabinet_dimensions" string="Dimensions (mm)">
+                            <field name="width"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="height"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="depth"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                        </group>
+                        <group name="cabinet_materials" string="Materials">
+                            <field name="carcass_board_id" domain="[('kitchen_material_type', '=', 'board')]"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="front_board_id" domain="[('kitchen_material_type', '=', 'board')]"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="back_board_id" domain="[('kitchen_material_type', '=', 'board')]"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                            <field name="edge_band_id" domain="[('kitchen_material_type', '=', 'edge_band')]"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')"/>
+                        </group>
+                        <group name="cabinet_money" string="Cost and price">
+                            <field name="panel_area_m2"/>
+                            <field name="edge_length_m"/>
+                            <field name="labour_minutes"/>
+                            <field name="material_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="edge_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="hardware_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="labour_rate_snapshot" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="labour_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="overhead_pct_snapshot" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="margin_pct_snapshot" groups="pc_kitchen_catalog.group_kitchen_manager"
+                                   invisible="state in ('draft', 'configured')"/>
+                            <field name="edge_band_resolved_id" readonly="1"
+                                   invisible="not edge_band_resolved_id"/>
+                            <field name="overhead_amount" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="cost_total" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                            <field name="price_unit"/>
+                            <field name="price_subtotal"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="options" string="Options">
+                            <field name="option_value_ids" limit="200"
+                                   readonly="state in ('confirmed', 'produced', 'superseded')">
+                                <list editable="bottom">
+                                    <field name="option_id"/>
+                                    <field name="value"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="panels" string="Panels">
+                            <field name="part_ids" limit="200" readonly="1">
+                                <list string="Panels">
+                                    <field name="label_code"/>
+                                    <field name="name"/>
+                                    <field name="role"/>
+                                    <field name="board_id"/>
+                                    <field name="qty"/>
+                                    <field name="length_mm"/>
+                                    <field name="width_mm"/>
+                                    <field name="grain"/>
+                                    <field name="area_m2" sum="Area"/>
+                                    <field name="edge_m" sum="Edge band"/>
+                                    <field name="rate_per_m2" optional="show" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="edge_cost" optional="show" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="drilling_pattern" optional="hide"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="hardware" string="Hardware">
+                            <field name="hardware_ids" limit="200" readonly="1">
+                                <list string="Hardware">
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="unit_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kitchen_cabinet_list" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.list</field>
+        <field name="model">kitchen.cabinet</field>
+        <field name="arch" type="xml">
+            <list string="Cabinets">
+                <field name="run_id"/>
+                <field name="position_label"/>
+                <field name="type_id"/>
+                <field name="width"/>
+                <field name="height"/>
+                <field name="depth"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

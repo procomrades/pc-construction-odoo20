@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_run_form_quotation" model="ir.ui.view">
+        <field name="name">kitchen.run.form.quotation</field>
+        <field name="model">kitchen.run</field>
+        <field name="inherit_id"
+               ref="pc_kitchen_cabinet.view_kitchen_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="order_id"/>
+            </xpath>
+            <xpath expr="//button[@name='action_configure_all']"
+                   position="after">
+                <button name="action_push_to_order" type="object"
+                        string="Push to Quotation" class="btn-secondary"
+                        invisible="not order_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

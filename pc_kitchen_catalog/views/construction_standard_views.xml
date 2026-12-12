@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_construction_standard_form" model="ir.ui.view">
+        <field name="name">kitchen.construction.standard.form</field>
+        <field name="model">kitchen.construction.standard</field>
+        <field name="arch" type="xml">
+            <form string="Construction Standard">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. 18 mm house standard"/></h1>
+                    </div>
+                    <group name="standard_identity">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="active" invisible="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <group name="board_and_back" string="Board &amp; Back">
+                            <field name="board_thickness"/>
+                            <field name="back_thickness"/>
+                            <field name="back_groove_depth"/>
+                            <field name="back_groove_setback"/>
+                        </group>
+                        <group name="joinery_and_holes" string="Joinery &amp; Holes">
+                            <field name="carcass_method"/>
+                            <field name="system_hole_pitch"/>
+                            <field name="system_hole_offset"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="fronts_and_reveals" string="Fronts &amp; Reveals">
+                            <field name="toe_kick_height"/>
+                            <field name="toe_kick_setback"/>
+                            <field name="door_reveal"/>
+                            <field name="drawer_gap"/>
+                            <field name="shelf_clearance"/>
+                            <field name="shelf_depth_setback"/>
+                        </group>
+                        <group name="rates" string="Rates">
+                            <field name="default_edge_band_id"/>
+                            <field name="labour_rate"/>
+                            <field name="saw_kerf"/>
+                            <field name="overhead_pct"/>
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        Every measurement on this page is in millimetres. Changing one
+                        changes every cabinet configured from now on; cabinets already
+                        confirmed keep the panels they were built with.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kitchen_construction_standard_list" model="ir.ui.view">
+        <field name="name">kitchen.construction.standard.list</field>
+        <field name="model">kitchen.construction.standard</field>
+        <field name="arch" type="xml">
+            <list string="Construction Standards">
+                <field name="name"/>
+                <field name="board_thickness"/>
+                <field name="carcass_method"/>
+                <field name="toe_kick_height"/>
+                <field name="door_reveal"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_kitchen_construction_standard" model="ir.actions.act_window">
+        <field name="name">Construction Standard</field>
+        <field name="res_model">kitchen.construction.standard</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set up how this shop builds a carcass</p>
+            <p>Board thickness, the 32 mm system, reveals and the toe kick live here.
+               Every cabinet type derives its panel sizes from them, so there is one
+               active standard per company.</p>
+        </field>
+    </record>
+
+</odoo>

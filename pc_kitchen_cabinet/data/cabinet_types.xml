@@ -1,0 +1,1724 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The house cabinet types. This file IS the written-down house
+     standard: a panel size the shop argues about is settled by
+     changing an expression here, not by editing Python. Not
+     noupdate, so a correction arrives with an upgrade.
+
+     Each type is one record, and its options, panels and hardware
+     are records of their own pointing back at it, so a single row
+     can be corrected without rewriting the type around it. -->
+<odoo>
+
+    <!-- Base unit, one door -->
+    <record id="type_base_1door" model="kitchen.cabinet.type">
+        <field name="name">Base unit, one door</field>
+        <field name="code">base_1door</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">300.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">300.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">40 + opt.doors * 10 + opt.shelves * 4</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_base_1door_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">1</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_base_1door_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">4</field>
+    </record>
+    <record id="opt_base_1door_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_base_1door_handed" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">40</field>
+        <field name="name">Right-hand hinge</field>
+        <field name="code">handed</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_1door_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_1door_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_1door_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_1door_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_1door_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_1door_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">60</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_1door_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">70</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_1door_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_base_1door_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_base_1door_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+    <record id="hw_base_1door_4" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_1door"/>
+        <field name="sequence">40</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Base unit, two doors -->
+    <record id="type_base_2door" model="kitchen.cabinet.type">
+        <field name="name">Base unit, two doors</field>
+        <field name="code">base_2door</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">600.0</field>
+        <field name="default_width">900.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">300.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">50 + opt.doors * 10 + opt.shelves * 4</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_base_2door_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">2</field>
+        <field name="min_value">2</field>
+        <field name="max_value">2</field>
+    </record>
+    <record id="opt_base_2door_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">4</field>
+    </record>
+    <record id="opt_base_2door_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_2door_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_2door_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_2door_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_2door_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_2door_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_2door_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">60</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_2door_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">70</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_2door_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_base_2door_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_base_2door_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+    <record id="hw_base_2door_4" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_2door"/>
+        <field name="sequence">40</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Base unit, three drawers -->
+    <record id="type_base_drawer_3" model="kitchen.cabinet.type">
+        <field name="name">Base unit, three drawers</field>
+        <field name="code">base_drawer_3</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">400.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">400.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">70 + opt.drawers * 15</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_base_drawer_3_drawers" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">10</field>
+        <field name="name">Drawers</field>
+        <field name="code">drawers</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">3</field>
+        <field name="min_value">3</field>
+        <field name="max_value">3</field>
+    </record>
+    <record id="opt_base_drawer_3_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">20</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_drawer_3_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_drawer_3_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">60</field>
+        <field name="name">Drawer box side</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.drawers * 2</field>
+        <field name="length_expr">D - 50</field>
+        <field name="width_expr">120</field>
+        <field name="grain">none</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">70</field>
+        <field name="name">Drawer box front and back</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.drawers * 2</field>
+        <field name="length_expr">W - 2 * T - 80</field>
+        <field name="width_expr">120</field>
+        <field name="grain">none</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_3_8" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">80</field>
+        <field name="name">Drawer box base</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">opt.drawers</field>
+        <field name="length_expr">W - 2 * T - 80</field>
+        <field name="width_expr">D - 50</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_drawer_3_9" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">90</field>
+        <field name="name">Drawer front</field>
+        <field name="role">drawer_front</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.drawers</field>
+        <field name="length_expr">(H - std.toe_kick_height - (opt.drawers + 1) * std.drawer_gap) / opt.drawers</field>
+        <field name="width_expr">W - 2 * std.door_reveal</field>
+        <field name="grain">width</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_drawer_3_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_runner"/>
+        <field name="qty_expr">opt.drawers</field>
+    </record>
+    <record id="hw_base_drawer_3_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.drawers</field>
+    </record>
+    <record id="hw_base_drawer_3_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_3"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+
+    <!-- Base unit, four drawers -->
+    <record id="type_base_drawer_4" model="kitchen.cabinet.type">
+        <field name="name">Base unit, four drawers</field>
+        <field name="code">base_drawer_4</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">400.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">400.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">85 + opt.drawers * 15</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_base_drawer_4_drawers" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">10</field>
+        <field name="name">Drawers</field>
+        <field name="code">drawers</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">4</field>
+        <field name="min_value">4</field>
+        <field name="max_value">4</field>
+    </record>
+    <record id="opt_base_drawer_4_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">20</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_drawer_4_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_drawer_4_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">60</field>
+        <field name="name">Drawer box side</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.drawers * 2</field>
+        <field name="length_expr">D - 50</field>
+        <field name="width_expr">120</field>
+        <field name="grain">none</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">70</field>
+        <field name="name">Drawer box front and back</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.drawers * 2</field>
+        <field name="length_expr">W - 2 * T - 80</field>
+        <field name="width_expr">120</field>
+        <field name="grain">none</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_drawer_4_8" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">80</field>
+        <field name="name">Drawer box base</field>
+        <field name="role">drawer_box</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">opt.drawers</field>
+        <field name="length_expr">W - 2 * T - 80</field>
+        <field name="width_expr">D - 50</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_drawer_4_9" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">90</field>
+        <field name="name">Drawer front</field>
+        <field name="role">drawer_front</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.drawers</field>
+        <field name="length_expr">(H - std.toe_kick_height - (opt.drawers + 1) * std.drawer_gap) / opt.drawers</field>
+        <field name="width_expr">W - 2 * std.door_reveal</field>
+        <field name="grain">width</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_drawer_4_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_runner"/>
+        <field name="qty_expr">opt.drawers</field>
+    </record>
+    <record id="hw_base_drawer_4_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.drawers</field>
+    </record>
+    <record id="hw_base_drawer_4_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_drawer_4"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+
+    <!-- Sink base unit -->
+    <record id="type_base_sink" model="kitchen.cabinet.type">
+        <field name="name">Sink base unit</field>
+        <field name="code">base_sink</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">600.0</field>
+        <field name="default_width">900.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">500.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">60 + opt.doors * 10</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_base_sink_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">2</field>
+        <field name="min_value">1</field>
+        <field name="max_value">2</field>
+    </record>
+    <record id="opt_base_sink_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">20</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_sink_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_sink_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_sink_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_sink_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_sink_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">50</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_sink_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_base_sink_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_base_sink_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_sink"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+
+    <!-- Corner base unit -->
+    <record id="type_base_corner" model="kitchen.cabinet.type">
+        <field name="name">Corner base unit</field>
+        <field name="code">base_corner</field>
+        <field name="category">base</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">800.0</field>
+        <field name="default_width">900.0</field>
+        <field name="max_width">1100.0</field>
+        <field name="min_height">600.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">560.0</field>
+        <field name="default_depth">600.0</field>
+        <field name="max_depth">900.0</field>
+        <field name="labour_minutes_expr">80 + opt.doors * 10 + opt.shelves * 4</field>
+        <field name="margin_pct">0.35</field>
+    </record>
+    <record id="opt_base_corner_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">1</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_base_corner_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">2</field>
+    </record>
+    <record id="opt_base_corner_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_base_corner_handed" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">40</field>
+        <field name="name">Right-hand hinge</field>
+        <field name="code">handed</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_base_corner_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_corner_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_corner_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_corner_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_corner_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_base_corner_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">60</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_base_corner_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">70</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_base_corner_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_base_corner_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_base_corner_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+    <record id="hw_base_corner_4" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_base_corner"/>
+        <field name="sequence">40</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Wall unit, one door -->
+    <record id="type_wall_1door" model="kitchen.cabinet.type">
+        <field name="name">Wall unit, one door</field>
+        <field name="code">wall_1door</field>
+        <field name="category">wall</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">300.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">400.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">250.0</field>
+        <field name="default_depth">320.0</field>
+        <field name="max_depth">400.0</field>
+        <field name="labour_minutes_expr">35 + opt.doors * 10 + opt.shelves * 4</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_wall_1door_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">1</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_wall_1door_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">3</field>
+    </record>
+    <record id="opt_wall_1door_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_wall_1door_handed" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">40</field>
+        <field name="name">Right-hand hinge</field>
+        <field name="code">handed</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_wall_1door_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_1door_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">20</field>
+        <field name="name">Top</field>
+        <field name="role">top</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_1door_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">30</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_1door_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">40</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_wall_1door_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">50</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_1door_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">60</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_wall_1door_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_wall_1door_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_wall_1door_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_1door"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Wall unit, two doors -->
+    <record id="type_wall_2door" model="kitchen.cabinet.type">
+        <field name="name">Wall unit, two doors</field>
+        <field name="code">wall_2door</field>
+        <field name="category">wall</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">600.0</field>
+        <field name="default_width">900.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">400.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">250.0</field>
+        <field name="default_depth">320.0</field>
+        <field name="max_depth">400.0</field>
+        <field name="labour_minutes_expr">45 + opt.doors * 10 + opt.shelves * 4</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_wall_2door_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">2</field>
+        <field name="min_value">2</field>
+        <field name="max_value">2</field>
+    </record>
+    <record id="opt_wall_2door_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">3</field>
+    </record>
+    <record id="opt_wall_2door_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_wall_2door_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_2door_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">20</field>
+        <field name="name">Top</field>
+        <field name="role">top</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_2door_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">30</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_2door_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">40</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_wall_2door_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">50</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_2door_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">60</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_wall_2door_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_wall_2door_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_wall_2door_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_2door"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Open wall shelf unit -->
+    <record id="type_wall_open" model="kitchen.cabinet.type">
+        <field name="name">Open wall shelf unit</field>
+        <field name="code">wall_open</field>
+        <field name="category">wall</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">300.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">1200.0</field>
+        <field name="min_height">300.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">900.0</field>
+        <field name="min_depth">250.0</field>
+        <field name="default_depth">320.0</field>
+        <field name="max_depth">400.0</field>
+        <field name="labour_minutes_expr">30 + opt.shelves * 4</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="opt_wall_open_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">10</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">2</field>
+        <field name="min_value">1</field>
+        <field name="max_value">3</field>
+    </record>
+    <record id="opt_wall_open_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">20</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_wall_open_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_open_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">20</field>
+        <field name="name">Top</field>
+        <field name="role">top</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_open_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">30</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_wall_open_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">40</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_wall_open_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">50</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_wall_open_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_wall_open"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Tall larder unit -->
+    <record id="type_tall_larder" model="kitchen.cabinet.type">
+        <field name="name">Tall larder unit</field>
+        <field name="code">tall_larder</field>
+        <field name="category">tall</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">300.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">900.0</field>
+        <field name="min_height">1800.0</field>
+        <field name="default_height">2100.0</field>
+        <field name="max_height">2400.0</field>
+        <field name="min_depth">400.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">120 + opt.doors * 15 + opt.shelves * 4</field>
+        <field name="margin_pct">0.32</field>
+    </record>
+    <record id="opt_tall_larder_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">1</field>
+        <field name="max_value">2</field>
+    </record>
+    <record id="opt_tall_larder_shelves" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">20</field>
+        <field name="name">Shelves</field>
+        <field name="code">shelves</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">4</field>
+        <field name="min_value">0</field>
+        <field name="max_value">8</field>
+    </record>
+    <record id="opt_tall_larder_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">30</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_tall_larder_handed" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">40</field>
+        <field name="name">Right-hand hinge</field>
+        <field name="code">handed</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_tall_larder_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_larder_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_larder_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_larder_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_larder_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_tall_larder_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">60</field>
+        <field name="name">Shelf</field>
+        <field name="role">shelf</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">opt.shelves</field>
+        <field name="length_expr">W - 2 * T - 2 * std.shelf_clearance</field>
+        <field name="width_expr">D - std.shelf_depth_setback</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">shelf pins at std pitch</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_larder_7" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">70</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 2 * std.door_reveal</field>
+        <field name="width_expr">(W - (opt.doors + 1) * std.door_reveal) / opt.doors</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_tall_larder_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_tall_larder_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_tall_larder_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+    <record id="hw_tall_larder_4" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_larder"/>
+        <field name="sequence">40</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_shelf_pin"/>
+        <field name="qty_expr">opt.shelves * 4</field>
+    </record>
+
+    <!-- Oven housing -->
+    <record id="type_tall_oven" model="kitchen.cabinet.type">
+        <field name="name">Oven housing</field>
+        <field name="code">tall_oven</field>
+        <field name="category">tall</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">560.0</field>
+        <field name="default_width">600.0</field>
+        <field name="max_width">900.0</field>
+        <field name="min_height">1400.0</field>
+        <field name="default_height">2100.0</field>
+        <field name="max_height">2400.0</field>
+        <field name="min_depth">500.0</field>
+        <field name="default_depth">560.0</field>
+        <field name="max_depth">650.0</field>
+        <field name="labour_minutes_expr">130 + opt.doors * 15</field>
+        <field name="margin_pct">0.32</field>
+    </record>
+    <record id="opt_tall_oven_doors" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">10</field>
+        <field name="name">Doors</field>
+        <field name="code">doors</field>
+        <field name="value_type">integer</field>
+        <field name="default_value">1</field>
+        <field name="min_value">1</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_tall_oven_has_back" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">20</field>
+        <field name="name">Has a back</field>
+        <field name="code">has_back</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">1</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="opt_tall_oven_handed" model="kitchen.cabinet.type.option">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">30</field>
+        <field name="name">Right-hand hinge</field>
+        <field name="code">handed</field>
+        <field name="value_type">boolean</field>
+        <field name="default_value">0</field>
+        <field name="min_value">0</field>
+        <field name="max_value">1</field>
+    </record>
+    <record id="part_tall_oven_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">10</field>
+        <field name="name">Side</field>
+        <field name="role">side</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">H - std.toe_kick_height</field>
+        <field name="width_expr">D</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_oven_2" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">20</field>
+        <field name="name">Bottom</field>
+        <field name="role">bottom</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">D - std.back_groove_setback - std.back_thickness</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_oven_3" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">30</field>
+        <field name="name">Top rail</field>
+        <field name="role">rail</field>
+        <field name="board_role">carcass</field>
+        <field name="qty_expr">2</field>
+        <field name="length_expr">W - 2 * T</field>
+        <field name="width_expr">100</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_oven_4" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">40</field>
+        <field name="name">Toe kick</field>
+        <field name="role">toe_kick</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W</field>
+        <field name="width_expr">std.toe_kick_height</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="part_tall_oven_5" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">50</field>
+        <field name="name">Back</field>
+        <field name="role">back</field>
+        <field name="board_role">back</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">W - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="width_expr">H - std.toe_kick_height - 2 * T + 2 * std.back_groove_depth</field>
+        <field name="condition_expr">opt.has_back</field>
+        <field name="grain">none</field>
+    </record>
+    <record id="part_tall_oven_6" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">60</field>
+        <field name="name">Door</field>
+        <field name="role">door</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">opt.doors</field>
+        <field name="length_expr">H - std.toe_kick_height - 600 - 3 * std.door_reveal</field>
+        <field name="width_expr">W - 2 * std.door_reveal</field>
+        <field name="grain">length</field>
+        <field name="drilling_pattern">hinge plates at 37 mm</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_w2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+    <record id="hw_tall_oven_1" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_hinge"/>
+        <field name="qty_expr">(2 if H &lt;= 900 else 3) * opt.doors</field>
+    </record>
+    <record id="hw_tall_oven_2" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_handle"/>
+        <field name="qty_expr">opt.doors</field>
+    </record>
+    <record id="hw_tall_oven_3" model="kitchen.cabinet.type.hardware">
+        <field name="type_id" ref="type_tall_oven"/>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="pc_kitchen_catalog.hw_leg"/>
+        <field name="qty_expr">4</field>
+    </record>
+
+    <!-- Filler panel -->
+    <record id="type_filler" model="kitchen.cabinet.type">
+        <field name="name">Filler panel</field>
+        <field name="code">filler</field>
+        <field name="category">filler</field>
+        <field name="standard_id" ref="pc_kitchen_catalog.standard_house_18mm"/>
+        <field name="min_width">20.0</field>
+        <field name="default_width">50.0</field>
+        <field name="max_width">300.0</field>
+        <field name="min_height">100.0</field>
+        <field name="default_height">720.0</field>
+        <field name="max_height">2400.0</field>
+        <field name="min_depth">18.0</field>
+        <field name="default_depth">18.0</field>
+        <field name="max_depth">100.0</field>
+        <field name="labour_minutes_expr">10</field>
+        <field name="margin_pct">0.3</field>
+    </record>
+    <record id="part_filler_1" model="kitchen.cabinet.type.part">
+        <field name="type_id" ref="type_filler"/>
+        <field name="sequence">10</field>
+        <field name="name">Filler</field>
+        <field name="role">filler</field>
+        <field name="board_role">front</field>
+        <field name="qty_expr">1</field>
+        <field name="length_expr">H</field>
+        <field name="width_expr">W</field>
+        <field name="grain">length</field>
+        <field name="edge_l1_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+        <field name="edge_l2_id" ref="pc_kitchen_catalog.edge_abs_08_white"/>
+    </record>
+
+</odoo>

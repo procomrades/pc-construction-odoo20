@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_product_template_form_kitchen" model="ir.ui.view">
+        <field name="name">product.template.form.kitchen</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="kitchen_material" string="Kitchen Material"
+                      groups="pc_kitchen_catalog.group_kitchen_manager">
+                    <group>
+                        <group name="kitchen_material_kind" string="Kind">
+                            <field name="kitchen_material_type"/>
+                        </group>
+                        <group name="kitchen_sheet" string="Sheet"
+                               invisible="kitchen_material_type != 'board'">
+                            <field name="kitchen_sheet_length"/>
+                            <field name="kitchen_sheet_width"/>
+                            <field name="kitchen_board_thickness"/>
+                            <field name="kitchen_has_grain"/>
+                            <field name="kitchen_sheet_area_m2"/>
+                        </group>
+                    </group>
+                    <group name="kitchen_derived_rates" string="Derived Rates"
+                           invisible="not kitchen_material_type">
+                        <field name="kitchen_rate_per_m2"
+                               invisible="kitchen_material_type != 'board'"/>
+                        <field name="kitchen_rate_per_m"
+                               invisible="kitchen_material_type != 'edge_band'"/>
+                        <div class="text-muted" colspan="2">
+                            Both rates are derived from this product's own cost, so a
+                            price is maintained in one place. A cabinet freezes the
+                            rate onto its panels when it is configured, which is why
+                            changing this does not re-price a signed quotation.
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

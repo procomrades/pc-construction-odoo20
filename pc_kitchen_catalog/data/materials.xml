@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The materials the twelve cabinet types are built from. Prices are
+         left at zero on purpose: a seeded price that looks real is worse than
+         an obvious zero, because nobody goes looking for it. -->
+
+    <record id="board_mfc_18_white" model="product.product">
+        <field name="name">MFC 18 mm, White</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="kitchen_material_type">board</field>
+        <field name="kitchen_sheet_length">2440.0</field>
+        <field name="kitchen_sheet_width">1220.0</field>
+        <field name="kitchen_board_thickness">18.0</field>
+        <field name="kitchen_has_grain" eval="False"/>
+    </record>
+
+    <record id="board_mfc_18_oak" model="product.product">
+        <field name="name">MFC 18 mm, Oak</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="kitchen_material_type">board</field>
+        <field name="kitchen_sheet_length">2440.0</field>
+        <field name="kitchen_sheet_width">1220.0</field>
+        <field name="kitchen_board_thickness">18.0</field>
+        <field name="kitchen_has_grain" eval="True"/>
+    </record>
+
+    <record id="board_hdf_8_white" model="product.product">
+        <field name="name">HDF 8 mm, White</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="kitchen_material_type">board</field>
+        <field name="kitchen_sheet_length">2440.0</field>
+        <field name="kitchen_sheet_width">1220.0</field>
+        <field name="kitchen_board_thickness">8.0</field>
+        <field name="kitchen_has_grain" eval="False"/>
+    </record>
+
+    <record id="edge_abs_08_white" model="product.product">
+        <field name="name">ABS edge band 0.8 mm, White</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="kitchen_material_type">edge_band</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+    </record>
+
+    <record id="edge_abs_08_oak" model="product.product">
+        <field name="name">ABS edge band 0.8 mm, Oak</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+        <field name="kitchen_material_type">edge_band</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+    </record>
+
+    <!-- Hardware: plain products, no kitchen fields. A hinge is bought and
+         counted, and nothing about it is derived. -->
+    <record id="hw_hinge" model="product.product">
+        <field name="name">Concealed hinge</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <record id="hw_runner" model="product.product">
+        <field name="name">Drawer runner</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <record id="hw_handle" model="product.product">
+        <field name="name">Handle</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <record id="hw_leg" model="product.product">
+        <field name="name">Adjustable leg</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <record id="hw_shelf_pin" model="product.product">
+        <field name="name">Shelf pin</field>
+        <field name="type">consu</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <!-- Declared as product.product, not product.template, so an xml id
+         names the variant a cabinet part actually consumes. Odoo's _inherits
+         creates the template underneath and the template's own fields are
+         writable here. -->
+    <record id="standard_house_18mm" model="kitchen.construction.standard">
+        <field name="default_edge_band_id" ref="edge_abs_08_white"/>
+    </record>
+
+</odoo>

@@ -2971,3 +2971,592 @@ BLOCKER_MESSAGES = {
 }
 
 TERMS.update(BLOCKER_MESSAGES)
+
+
+# --- The kitchen cabinet engine ------------------------------------------
+# pc_kitchen_catalog, pc_kitchen_cabinet, pc_kitchen_quotation and
+# pc_kitchen_billing_link. The joinery vocabulary is settled here once so a
+# board is a لوح and a panel a بانل in all four modules and on the shop
+# floor, where the words came from.
+KITCHEN = {
+    # Module names and summaries
+    "Kitchen Catalogue (كتالوج المطابخ)": "كتالوج المطابخ",
+    "Kitchen Cabinets (خزائن المطابخ)": "خزائن المطابخ",
+    "Kitchen Quotations (عروض أسعار المطابخ)": "عروض أسعار المطابخ",
+    "Kitchen Runs on a Contract BoQ (المطابخ على جدول الكميات)":
+        "المطابخ على جدول الكميات",
+    "The house construction standard, and the boards and edge bands a "
+    "kitchen is built from":
+        "معيار التصنيع المعتمد في المصنع، والألواح وأشرطة الحرف التي يُبنى "
+        "منها المطبخ",
+    "Cabinet types whose panel rows are arithmetic, and the runs and "
+    "configured cabinets derived from them":
+        "أنواع خزائن صفوفها معادلات حسابية، وصفوف المطابخ والخزائن المُعدّة "
+        "المشتقة منها",
+    "Quote a configured kitchen run on a sale order, one line per cabinet":
+        "تسعير صف مطبخ مُعدّ على أمر بيع، بسطر لكل خزانة",
+    "Price a configured kitchen run as a construction contract BoQ item, "
+    "and refuse a run attached to two documents":
+        "تسعير صف مطبخ مُعدّ كبند في جدول كميات عقد إنشائي، ورفض صف مرتبط "
+        "بمستندين",
+
+    # Materials and products
+    "MFC 18 mm, White": "لوح MFC ١٨ مم، أبيض",
+    "MFC 18 mm, Oak": "لوح MFC ١٨ مم، سنديان",
+    "HDF 8 mm, White": "لوح HDF ٨ مم، أبيض",
+    "ABS edge band 0.8 mm, White": "شريط حرف ABS ٠٫٨ مم، أبيض",
+    "ABS edge band 0.8 mm, Oak": "شريط حرف ABS ٠٫٨ مم، سنديان",
+    "Concealed hinge": "مفصلة مخفية",
+    "Drawer runner": "مجرى درج",
+    "Handle": "مقبض",
+    "Adjustable leg": "رجل قابلة للتعديل",
+    "Shelf pin": "مسمار رف",
+
+    # Panel roles and joinery vocabulary
+    "Side": "جنب",
+    "Top": "سطح",
+    "Bottom": "قاعدة",
+    "Shelf": "رف",
+    "Back": "ظهر",
+    "Door": "باب",
+    "Drawer front": "واجهة درج",
+    "Drawer box": "صندوق درج",
+    "Rail": "رباط",
+    "Toe kick": "قاعدة سفلية",
+    "Filler": "حشوة",
+    "Board": "لوح",
+    "Carcass board": "لوح الهيكل",
+    "Front board": "لوح الواجهة",
+    "Back board": "لوح الظهر",
+    "Edge band": "شريط الحرف",
+    "Edge Band": "شريط الحرف",
+    "Default Edge Band": "شريط الحرف الافتراضي",
+    "Grain": "اتجاه العرق",
+    "Has Grain": "له اتجاه عرق",
+    "No grain": "بلا عرق",
+    "Along the length": "بطول البانل",
+    "Across the width": "بعرض البانل",
+    "A particular board": "لوح محدد",
+    "Board Role": "دور اللوح",
+    "Front edge": "الحرف الأمامي",
+    "Back edge": "الحرف الخلفي",
+    "Left edge": "الحرف الأيسر",
+    "Right edge": "الحرف الأيمن",
+    "Drilling": "التخريم",
+    "Drilling Pattern": "نمط التخريم",
+    "Role": "الدور",
+    "Kind": "النوع",
+    "Panels": "البانلات",
+    "Panel area (m²)": "مساحة البانلات (م٢)",
+    "Cabinet panel": "بانل خزانة",
+    "Cabinet hardware": "إكسسوارات خزانة",
+    "Hardware": "الإكسسوارات",
+
+    # The construction standard
+    "Construction Standard": "معيار التصنيع",
+    "Construction Standards": "معايير التصنيع",
+    "Construction standard": "معيار التصنيع",
+    "Kitchen Construction Standard": "معيار تصنيع المطابخ",
+    "Board Thickness": "سماكة اللوح",
+    "Back Thickness": "سماكة الظهر",
+    "Back Groove Depth": "عمق مجرى الظهر",
+    "Back Groove Setback": "تراجع مجرى الظهر",
+    "Carcass Method": "طريقة تجميع الهيكل",
+    "Dowelled": "تخويت",
+    "Confirmat screwed": "براغي كونفرمات",
+    "Dadoed": "تعشيق بمجرى",
+    "System Hole Pitch": "تباعد ثقوب النظام",
+    "System Hole Offset": "إزاحة ثقوب النظام",
+    "Toe Kick Height": "ارتفاع القاعدة السفلية",
+    "Toe Kick Setback": "تراجع القاعدة السفلية",
+    "Door Reveal": "خلوص الباب",
+    "Drawer Gap": "خلوص الأدراج",
+    "Shelf Clearance": "خلوص الرف",
+    "Shelf Depth Setback": "تراجع عمق الرف",
+    "Saw Kerf": "سماكة قطع المنشار",
+    "Labour Rate": "أجر العمل",
+    "Labour rate": "أجر العمل",
+    "Overhead %": "النفقات غير المباشرة ٪",
+    "Board & Back": "اللوح والظهر",
+    "Joinery & Holes": "التجميع والتخريم",
+    "Fronts & Reveals": "الواجهات والخلوصات",
+    "Rates": "الأسعار",
+    "Identity": "التعريف",
+    "Build": "التصنيع",
+    "Sheet Length": "طول الصاج",
+    "Sheet Width": "عرض الصاج",
+    "Sheet Area": "مساحة الصاج",
+    "Derived Rates": "الأسعار المشتقة",
+    "Rate per m²": "السعر للمتر المربع",
+    "Rate per m": "السعر للمتر الطولي",
+    "Board rate / m²": "سعر اللوح / م٢",
+    "Edge rate / m": "سعر الشريط / م",
+    "Kitchen Material": "مادة مطابخ",
+
+    # Cabinet types
+    "Cabinet Type": "نوع خزانة",
+    "Cabinet Types": "أنواع الخزائن",
+    "Cabinet type": "نوع الخزانة",
+    "Kitchen Cabinet Type": "نوع خزانة مطبخ",
+    "Kitchen Cabinet Type Option": "خيار نوع خزانة مطبخ",
+    "Kitchen Cabinet Type Panel": "بانل نوع خزانة مطبخ",
+    "Kitchen Cabinet Type Hardware": "إكسسوارات نوع خزانة مطبخ",
+    "Cabinet option value": "قيمة خيار الخزانة",
+    "Configured cabinet": "خزانة مُعدّة",
+    "Base unit": "خزانة سفلية",
+    "Wall unit": "خزانة علوية",
+    "Tall unit": "خزانة عمودية",
+    "Drawer bank": "وحدة أدراج",
+    "Corner unit": "خزانة زاوية",
+    "Open shelf unit": "وحدة رفوف مفتوحة",
+    "Labour Minutes": "دقائق العمل",
+    "Labour (minutes)": "العمل (دقائق)",
+    "Only When": "فقط عندما",
+    "Value Type": "نوع القيمة",
+    "Default Value": "القيمة الافتراضية",
+    "Min Value": "أدنى قيمة",
+    "Max Value": "أقصى قيمة",
+    "Yes / No": "نعم / لا",
+    "Minimum Width": "أدنى عرض",
+    "Maximum Width": "أقصى عرض",
+    "Default Width": "العرض الافتراضي",
+    "Minimum Height": "أدنى ارتفاع",
+    "Maximum Height": "أقصى ارتفاع",
+    "Default Height": "الارتفاع الافتراضي",
+    "Minimum Depth": "أدنى عمق",
+    "Maximum Depth": "أقصى عمق",
+    "Default Depth": "العمق الافتراضي",
+    "Dimensions (mm)": "الأبعاد (مم)",
+    "Width (mm)": "العرض (مم)",
+    "Height (mm)": "الارتفاع (مم)",
+    "Depth (mm)": "العمق (مم)",
+    "Length (mm)": "الطول (مم)",
+    "Finished size (mm)": "المقاس النهائي (مم)",
+    "Minimum": "الأدنى",
+    "Maximum": "الأقصى",
+
+    # Runs and cabinets
+    "Kitchen Run": "صف مطبخ",
+    "Kitchen Runs": "صفوف المطابخ",
+    "Kitchen run": "صف مطبخ",
+    "Kitchen runs": "صفوف المطابخ",
+    "Kitchens": "المطابخ",
+    "Cabinet": "خزانة",
+    "Cabinets": "الخزائن",
+    "Configure": "إعداد",
+    "Configure All": "إعداد الكل",
+    "Configured": "مُعدّ",
+    "Confirm": "تأكيد",
+    "Confirmed": "مؤكد",
+    "Produced": "منتَج",
+    "Revise": "مراجعة",
+    "Rev": "مراجعة",
+    "Supersedes": "يستبدل",
+    "Superseded by": "استُبدل بـ",
+    "Revision": "المراجعة",
+    "<span class=\"o_stat_text\">Revision</span>":
+        "<span class=\"o_stat_text\">المراجعة</span>",
+    "Not yet produced": "لم يُنتج بعد",
+    "Options": "الخيارات",
+    "Option": "خيار",
+    "Finish": "التشطيب",
+    "Quantities": "الكميات",
+    "Build-up": "تفصيل التكلفة",
+    "Cost and price": "التكلفة والسعر",
+    "Pricing": "التسعير",
+    "Board cost": "تكلفة الألواح",
+    "Edge band cost": "تكلفة أشرطة الحرف",
+    "Hardware cost": "تكلفة الإكسسوارات",
+    "Labour cost": "تكلفة العمل",
+    "Unit cost": "تكلفة الوحدة",
+    "Unit price": "سعر الوحدة",
+    "Total price": "إجمالي السعر",
+    "Edge band (m)": "شريط الحرف (م)",
+    "Area (m²)": "المساحة (م٢)",
+    "Area": "المساحة",
+    "Qty": "الكمية",
+    "Price": "السعر",
+    "Quotation": "عرض السعر",
+    "BoQ item": "بند جدول الكميات",
+    "Push to Quotation": "ترحيل إلى عرض السعر",
+    "Push to BoQ": "ترحيل إلى جدول الكميات",
+    "Kitchen specification": "مواصفات المطبخ",
+    "Build Kitchens": "تصنيع المطابخ",
+    "Design and Quote Kitchens": "تصميم وتسعير المطابخ",
+    "Manage Standards and Rates": "إدارة المعايير والأسعار",
+    "Why this cannot be configured yet": "ما يمنع إعداد هذه الخزانة",
+    "Why this run cannot be confirmed yet": "ما يمنع تأكيد هذا الصف",
+
+    # Core labels the kitchen screens pulled in
+    "Archived": "مؤرشف",
+    "Category": "الفئة",
+    "Default": "الافتراضي",
+    "Number": "رقم",
+    "Value": "القيمة",
+    "Product": "المنتج",
+    "Product Variant": "متغير المنتج",
+    "Image 1920": "صورة 1920",
+    "Width": "العرض",
+    "Length": "الطول",
+    "width": "العرض",
+    "height": "الارتفاع",
+    "depth": "العمق",
+    "length": "الطول",
+    "front": "الواجهة",
+    "back": "الظهر",
+    "carcass board": "لوح الهيكل",
+    "front board": "لوح الواجهة",
+    "back board": "لوح الظهر",
+    "either way up": "بأي من الاتجاهين",
+    "<strong>Customer</strong><br/>": "<strong>العميل</strong><br/>",
+    "<strong>Kitchen</strong><br/>": "<strong>المطبخ</strong><br/>",
+    "<strong>Total</strong>": "<strong>الإجمالي</strong>",
+
+    # Placeholders and short help
+    "e.g. 18 mm house standard": "مثال: معيار المصنع ١٨ مم",
+    "e.g. Base Unit, 1 Door": "مثال: خزانة سفلية، باب واحد",
+    "e.g. base_1door": "مثال: base_1door",
+    "e.g. 45 + opt.doors * 10": "مثال: 45 + opt.doors * 10",
+    "e.g. Flat 3, kitchen": "مثال: شقة ٣، المطبخ",
+    "In millimetres.": "بالمليمتر.",
+    "Long side of a sheet, in millimetres.": "الضلع الطويل للصاج، بالمليمتر.",
+    "Short side of a sheet, in millimetres.": "الضلع القصير للصاج، بالمليمتر.",
+    "Square metres in one sheet.": "عدد الأمتار المربعة في الصاج الواحد.",
+    "Back panel thickness in millimetres.": "سماكة بانل الظهر بالمليمتر.",
+    "Gap between drawer fronts, in millimetres.":
+        "الخلوص بين واجهات الأدراج، بالمليمتر.",
+    "Start a kitchen": "ابدأ مطبخاً",
+    "Describe a kind of cabinet once": "صِف نوع الخزانة مرة واحدة",
+    "Set up how this shop builds a carcass":
+        "حدّد كيف يبني هذا المصنع الهيكل",
+    "No cabinets have been added to this kitchen yet.":
+        "لم تُضف أي خزانة إلى هذا المطبخ بعد.",
+    "Only when the role above is a particular board.":
+        "فقط عندما يكون الدور أعلاه لوحاً محدداً.",
+    "Finished length in millimetres, as an expression.":
+        "الطول النهائي بالمليمتر، كمعادلة.",
+    "Finished width in millimetres, as an expression.":
+        "العرض النهائي بالمليمتر، كمعادلة.",
+    "A grained panel cannot be turned to make it fit a sheet.":
+        "البانل ذو اتجاه العرق لا يمكن تدويره ليدخل في الصاج.",
+    "How far a shelf sits back from the front edge, in millimetres.":
+        "مقدار تراجع الرف عن الحرف الأمامي، بالمليمتر.",
+    "How far the plinth sits back from the front of the carcass, in "
+    "millimetres.":
+        "مقدار تراجع القاعدة السفلية عن مقدمة الهيكل، بالمليمتر.",
+    "Distance from the front edge to the first row of system holes, in "
+    "millimetres.":
+        "المسافة من الحرف الأمامي إلى أول صف من ثقوب النظام، بالمليمتر.",
+    "Added to material plus labour before margin. 0.1 is ten per cent.":
+        "تُضاف إلى المواد والعمل قبل هامش الربح. القيمة 0.1 تعني عشرة "
+        "بالمئة.",
+    "The band a cabinet type reaches for when its panel row names no other.":
+        "الشريط الذي يستخدمه نوع الخزانة عندما لا يحدد صف البانل غيره.",
+    "The configured cabinet this line was priced from.":
+        "الخزانة المُعدّة التي سُعّر منها هذا السطر.",
+    "The contract item this kitchen is priced against.":
+        "بند العقد الذي سُعّر عليه هذا المطبخ.",
+    "The quotation this kitchen is priced on.":
+        "عرض السعر الذي سُعّر عليه هذا المطبخ.",
+    "The house rules every cabinet in this run is built to.":
+        "القواعد المعتمدة التي تُبنى عليها كل خزانة في هذا الصف.",
+    "Where this kitchen's hours and costs are collected.":
+        "المشروع الذي تُجمع فيه ساعات هذا المطبخ وتكاليفه.",
+    "What the shop calls this kitchen, e.g. the flat or the room.":
+        "ما يسمي المصنع به هذا المطبخ، مثل الشقة أو الغرفة.",
+    "Where it goes on the wall, as the fitters read it: B1, W3.":
+        "موقعها على الجدار كما يقرأه الفنيون: B1، W3.",
+    "The code every cut panel's label carries.":
+        "الرمز الذي يحمله ملصق كل بانل مقطوع.",
+    "Short identifier used in a panel's label and in the run's position "
+    "references.":
+        "رمز قصير يُستخدم في ملصق البانل وفي مراجع المواقع داخل الصف.",
+    "The name an expression uses: a row writing opt.shelves needs an option "
+    "whose code is shelves.":
+        "الاسم الذي تستخدمه المعادلة: الصف الذي يكتب opt.shelves يحتاج خياراً "
+        "رمزه shelves.",
+    "The options in words, as they read on the customer's specification.":
+        "الخيارات بالكلمات، كما تُقرأ في مواصفات العميل.",
+    "The standard's rate as it stood when this cabinet was configured.":
+        "أجر المعيار كما كان عند إعداد هذه الخزانة.",
+    "The standard's overhead as it stood when this cabinet was configured. "
+    "Frozen with the rates, for the same reason.":
+        "نسبة النفقات غير المباشرة كما كانت عند إعداد هذه الخزانة. مُثبّتة مع "
+        "الأسعار، للسبب نفسه.",
+    "Named pattern the router's own software applies. Coordinates are not "
+    "held here.":
+        "نمط مُسمّى يطبقه برنامج ماكينة الراوتر. الإحداثيات لا تُحفظ هنا.",
+    "Created with the type. A quotation line and a manufacturing order both "
+    "need a product; this is it, one per type.":
+        "يُنشأ مع النوع. سطر عرض السعر وأمر التصنيع كلاهما يحتاج منتجاً؛ هذا "
+        "هو، واحد لكل نوع.",
+    "An edge band's cost per linear metre, which is its own cost because a "
+    "band is stocked in metres.":
+        "تكلفة شريط الحرف للمتر الطولي، وهي تكلفته نفسها لأن الشريط يُخزَّن "
+        "بالأمتار.",
+    "Derived: the sheet's cost divided by its area. One price, in one "
+    "place - the product's own cost.":
+        "مشتق: تكلفة الصاج مقسومة على مساحته. سعر واحد في مكان واحد، وهو "
+        "تكلفة المنتج نفسه.",
+    "Set this to have the product offered as a cabinet's carcass, front, "
+    "back or edge banding.":
+        "حدّد هذا ليُعرض المنتج كهيكل أو واجهة أو ظهر أو شريط حرف للخزانة.",
+    "Carcass board thickness in millimetres. Exposed to a cabinet type's "
+    "expressions as T, so a bottom panel is W - 2*T.":
+        "سماكة لوح الهيكل بالمليمتر. تُتاح لمعادلات نوع الخزانة بالرمز T، "
+        "فتكون القاعدة W - 2*T.",
+    "Shop rate per hour. A cabinet type's labour minutes are priced at it, "
+    "and the rate is frozen onto the cabinet when it is configured.":
+        "أجر الساعة في المصنع. تُسعّر به دقائق عمل نوع الخزانة، ويُثبَّت الأجر "
+        "على الخزانة عند إعدادها.",
+    "Spacing of the system holes, in millimetres. 32 is the European "
+    "standard and hardware is bored to it.":
+        "تباعد ثقوب النظام بالمليمتر. ٣٢ هو المعيار الأوروبي، والإكسسوارات "
+        "مخرّمة عليه.",
+    "Height of the plinth under a base unit, in millimetres. A base unit's "
+    "sides are shortened by it; a wall unit's are not.":
+        "ارتفاع القاعدة السفلية تحت الخزانة السفلية، بالمليمتر. تُقصّر به "
+        "جوانب الخزانة السفلية، ولا تُقصّر جوانب العلوية.",
+    "How deep the groove the back sits in is cut, in millimetres. The back "
+    "is wider than the clear opening by twice this.":
+        "عمق المجرى الذي يجلس فيه الظهر، بالمليمتر. يزيد عرض الظهر على الفتحة "
+        "الصافية بمثلي هذه القيمة.",
+    "How far the back's groove sits in from the rear edge of the sides, in "
+    "millimetres. A bottom panel is shortened by it.":
+        "مقدار تراجع مجرى الظهر عن الحرف الخلفي للجوانب، بالمليمتر. تُقصّر به "
+        "القاعدة.",
+    "Gap left around a door, in millimetres. Two doors on one carcass lose "
+    "three reveals between and beside them.":
+        "الخلوص المتروك حول الباب، بالمليمتر. البابان على هيكل واحد يستهلكان "
+        "ثلاثة خلوصات بينهما وبجانبيهما.",
+    "How much narrower than the clear opening a shelf is cut, in "
+    "millimetres, so it can be lifted in and out.":
+        "مقدار ما يُقطع به الرف أضيق من الفتحة الصافية، بالمليمتر، ليمكن "
+        "إدخاله وإخراجه.",
+    "Width of cut, in millimetres. Used only by the sheet yield estimate, "
+    "which is not nesting.":
+        "عرض القطع بالمليمتر. يُستخدم فقط في تقدير مردود الصاج، وهو ليس "
+        "التعشيش.",
+    "How a carcass is joined. It decides the drilling pattern and, from "
+    "phase 2, the operation set.":
+        "طريقة تجميع الهيكل. تحدد نمط التخريم، ومن المرحلة الثانية مجموعة "
+        "العمليات.",
+    "How many of this panel. May use W, H, D, T, std and opt. Zero is "
+    "allowed: a panel that does not occur at this configuration is not an "
+    "error.":
+        "عدد هذا البانل. يمكن استخدام W و H و D و T و std و opt. الصفر "
+        "مسموح: البانل الذي لا يظهر في هذا الإعداد ليس خطأً.",
+    "How many per cabinet, as an expression: (2 if H <= 900 else 3) * "
+    "opt.doors.":
+        "العدد لكل خزانة، كمعادلة: (2 if H <= 900 else 3) * opt.doors.",
+    "Leave empty for a panel that is always there. Otherwise an expression: "
+    "opt.shelves > 0, opt.has_back.":
+        "اتركه فارغاً للبانل الموجود دائماً. وإلا فمعادلة: opt.shelves > 0 أو "
+        "opt.has_back.",
+    "Minutes to build one of these, as an expression. It may use W, H, D, "
+    "T, std and opt, so cutting time can scale with size.":
+        "دقائق تصنيع الواحدة، كمعادلة. يمكن استخدام W و H و D و T و std و "
+        "opt، فيتغير زمن القطع مع المقاس.",
+    "Which of the cabinet's chosen boards this panel is cut from, so one "
+    "type serves every material combination.":
+        "من أي لوح من ألواح الخزانة المختارة يُقطع هذا البانل، فيخدم النوع "
+        "الواحد كل تركيبات المواد.",
+    "Added on top of cost to give the selling price. 0.25 is twenty-five "
+    "per cent. A run may override it.":
+        "تُضاف فوق التكلفة لتعطي سعر البيع. القيمة 0.25 تعني خمسة وعشرين "
+        "بالمئة. ويمكن لصف المطبخ تجاوزها.",
+    "Applied over cost when the run is priced. A cabinet type may carry its "
+    "own margin, which wins over this one.":
+        "تُطبّق فوق التكلفة عند تسعير الصف. وقد يحمل نوع الخزانة هامشه الخاص، "
+        "وهو الذي يُعتمد.",
+    "A grained board cannot be turned to make a panel fit: the grain would "
+    "run the wrong way on a visible face.":
+        "اللوح ذو اتجاه العرق لا يمكن تدويره ليدخل البانل: سيسير العرق في "
+        "الاتجاه الخطأ على وجه ظاهر.",
+}
+TERMS.update(KITCHEN)
+
+
+# The refusal sentences and the on-screen explanations. These are the
+# sentences the whole blocker pattern exists to put in front of a person
+# before they press a button, so on an ar_001 system they are the ones that
+# must not be read in English.
+KITCHEN_MESSAGES = {
+    '%(cabinet)s has been %(state)s, so its panels are the document it was priced from. Press Revise to change it: that keeps this one and starts a new revision.':
+        '%(cabinet)s حالتها %(state)s، وبانلاتها هي المستند الذي سُعّرت منه. اضغط مراجعة لتغييرها: فذلك يحفظ هذه ويبدأ مراجعة جديدة.',
+    '%(count)s cabinet(s) are still drafts: %(names)s. Press Configure All so every panel is sized before the price is committed.':
+        '%(count)s خزانة ما زالت مسودة: %(names)s. اضغط إعداد الكل ليُحدَّد مقاس كل بانل قبل اعتماد السعر.',
+    '%(item)s already has %(certified)s certified to the customer, so its rate is fixed. Raise a variation for the change instead of repricing the item the customer has already been billed at.':
+        '%(item)s معتمد منه %(certified)s للعميل، فسعره ثابت. ارفع أمر تغيير للتعديل بدلاً من إعادة تسعير بند سبق أن فُوتر للعميل عليه.',
+    '%(item)s at %(w)s x %(h)s x %(d)s':
+        '%(item)s بمقاس %(w)s × %(h)s × %(d)s',
+    '%(item)s on %(cabinet)s':
+        '%(item)s في %(cabinet)s',
+    '%(label)s: the %(dimension)s works out to %(size)s. A panel has to have a size at every dimension this type allows.':
+        '%(label)s: ناتج %(dimension)s هو %(size)s. يجب أن يكون للبانل مقاس عند كل بُعد يسمح به هذا النوع.',
+    "%(label)s: the expression %(expression)s gave %(result)r, which is not a number. A panel's quantity, length and width are measurements.":
+        '%(label)s: أعطت المعادلة %(expression)s الناتج %(result)r وهو ليس رقماً. كمية البانل وطوله وعرضه مقاييس.',
+    '%(label)s: the expression %(expression)s gave %(result)s, which is not a size anything can be cut to.':
+        '%(label)s: أعطت المعادلة %(expression)s الناتج %(result)s وهو ليس مقاساً يمكن القطع عليه.',
+    '%(label)s: the quantity works out to %(qty)s.':
+        '%(label)s: ناتج الكمية هو %(qty)s.',
+    '%(label)s: the quantity works out to %(qty)s. A negative count is not something that can be cut.':
+        '%(label)s: ناتج الكمية هو %(qty)s. والعدد السالب ليس شيئاً يمكن قطعه.',
+    '%(option)s is set to %(value)s, and %(type)s allows %(low)s to %(high)s. Change it before configuring.':
+        '%(option)s مضبوط على %(value)s، و%(type)s يسمح من %(low)s إلى %(high)s. عدّله قبل الإعداد.',
+    '%(part)s at %(w)s x %(h)s x %(d)s':
+        '%(part)s بمقاس %(w)s × %(h)s × %(d)s',
+    '%(part)s comes out %(length)s × %(width)s mm, and %(board)s is a %(sheet_long)s × %(sheet_short)s mm sheet %(why)s. Make the cabinet smaller, or choose a board that comes in a bigger sheet.':
+        'يأتي %(part)s بمقاس %(length)s × %(width)s مم، و%(board)s صاج %(sheet_long)s × %(sheet_short)s مم %(why)s. صغّر الخزانة، أو اختر لوحاً يأتي بصاج أكبر.',
+    '%(part)s is cut from the %(role)s, and this cabinet has none chosen.':
+        'يُقطع %(part)s من %(role)s، وهذه الخزانة لم يُختر لها أي لوح لذلك.',
+    '%(part)s on %(cabinet)s':
+        '%(part)s في %(cabinet)s',
+    "%(part)s: choose the board it is cut from, or set its board role to one of the cabinet's own choices.":
+        '%(part)s: اختر اللوح الذي يُقطع منه، أو اضبط دور لوحه على أحد ألواح الخزانة المختارة.',
+    '%(run)s has %(count)s cabinet(s) that are still drafts, so it has no price yet. Press Configure All first.':
+        '%(run)s فيه %(count)s خزانة ما زالت مسودة، فلا سعر له بعد. اضغط إعداد الكل أولاً.',
+    '%(run)s has already been confirmed. Revise the cabinet that has to change; that keeps what was signed.':
+        '%(run)s مؤكد بالفعل. راجع الخزانة التي يلزم تغييرها؛ فذلك يحفظ ما تم التوقيع عليه.',
+    '%(run)s is not on a BoQ item yet. Choose one in the BoQ item field first.':
+        '%(run)s ليس على بند جدول كميات بعد. اختر بنداً في حقل بند جدول الكميات أولاً.',
+    '%(run)s is not on a quotation yet. Choose one in the Quotation field first.':
+        '%(run)s ليس على عرض سعر بعد. اختر عرضاً في حقل عرض السعر أولاً.',
+    '%(run)s is priced on quotation %(order)s and on BoQ item %(item)s. A kitchen is quoted once, on one document: a run on both is invoiced twice, once by the order and once by the payment certificate, and each document is correct on its own terms so nothing downstream notices. Clear one of them first.':
+        '%(run)s مُسعّر على عرض السعر %(order)s وعلى بند جدول الكميات %(item)s. المطبخ يُسعّر مرة واحدة على مستند واحد: والصف الموجود على الاثنين يُفوتر مرتين، مرة بأمر البيع ومرة بشهادة الدفع، وكل مستند صحيح بمعاييره فلا ينتبه أحد لاحقاً. امسح أحدهما أولاً.',
+    '%(type)s has panels cut from the %(board)s, and none is chosen. Pick one before configuring.':
+        '%(type)s فيه بانلات تُقطع من %(board)s، ولم يُختر أي لوح. اختر واحداً قبل الإعداد.',
+    '%(type)s: the default %(label)s of %(default)s is outside the %(low)s to %(high)s this type allows.':
+        '%(type)s: القيمة الافتراضية لـ%(label)s وهي %(default)s خارج النطاق من %(low)s إلى %(high)s الذي يسمح به هذا النوع.',
+    '%(type)s: the minimum %(label)s has to be more than zero.':
+        '%(type)s: يجب أن يكون أدنى %(label)s أكبر من صفر.',
+    "A type's panels are expressions, not fixed sizes, so one base unit\\n               serves every width the shop builds. You can add a type here without\\n               a developer.":
+        'بانلات النوع معادلات لا مقاسات ثابتة، فتخدم خزانة سفلية واحدة\\n               كل عرض يصنعه المصنع. ويمكنك إضافة نوع هنا بدون\\n               مبرمج.',
+    "An expression may use <b>W</b>, <b>H</b>, <b>D</b> (the\\n                                cabinet's width, height and depth in millimetres),\\n                                <b>T</b> (board thickness), <b>std</b> (the construction\\n                                standard) and <b>opt</b> (this type's options). Every row\\n                                is checked against the minimum, default and maximum\\n                                dimensions above when you save it.":
+        'يمكن للمعادلة استخدام <b>W</b> و<b>H</b> و<b>D</b> (عرض\\n                                الخزانة وارتفاعها وعمقها بالمليمتر)،\\n                                و<b>T</b> (سماكة اللوح)، و<b>std</b> (معيار\\n                                التصنيع)، و<b>opt</b> (خيارات هذا النوع). ويُفحص كل صف\\n                                عند الأبعاد الدنيا والافتراضية والقصوى\\n                                أعلاه عند الحفظ.',
+    'An option can only be set once on a cabinet.':
+        'لا يمكن ضبط الخيار إلا مرة واحدة على الخزانة.',
+    "Both rates are derived from this product's own cost, so a\\n                            price is maintained in one place. A cabinet freezes the\\n                            rate onto its panels when it is configured, which is why\\n                            changing this does not re-price a signed quotation.":
+        'السعران كلاهما مشتق من تكلفة هذا المنتج نفسه، فيُدار\\n                            السعر في مكان واحد. وتُثبّت الخزانة السعر\\n                            على بانلاتها عند إعدادها، ولهذا لا يؤدي\\n                            تغييره إلى إعادة تسعير عرض سعر موقّع.',
+    "Give %(board)s a sheet length and width. A board's sheet size is what a panel is checked against before it is cut and what the material estimate is measured in; without it, both answer nothing.":
+        'أعطِ %(board)s طول صاج وعرضه. فمقاس صاج اللوح هو ما يُفحص عليه البانل قبل قطعه وما يُقاس به تقدير المواد؛ وبدونه لا يجيب أي منهما بشيء.',
+    'Labour on %(cabinet)s':
+        'العمل في %(cabinet)s',
+    'Only a confirmed cabinet that has not already been revised can be revised. %(cabinet)s is %(state)s.':
+        'لا تُراجع إلا خزانة مؤكدة لم تُراجع من قبل. و%(cabinet)s حالتها %(state)s.',
+    'That cabinet type code is already in use. A code appears on every panel label, so two types cannot share one.':
+        'رمز نوع الخزانة هذا مستخدم بالفعل. والرمز يظهر على ملصق كل بانل، فلا يمكن أن يتشارك نوعان رمزاً واحداً.',
+    'That option code is already on this cabinet type. An expression resolves opt.<code> to one value, so a code appears once.':
+        'رمز الخيار هذا موجود بالفعل على نوع الخزانة. والمعادلة تحوّل opt.<code> إلى قيمة واحدة، فالرمز يظهر مرة واحدة.',
+    'The %(dimension)s is %(value)s mm, and %(type)s is built between %(low)s and %(high)s mm. Change the %(dimension)s, or pick a type that goes that far.':
+        '%(dimension)s يساوي %(value)s مم، و%(type)s يُصنع بين %(low)s و%(high)s مم. عدّل %(dimension)s، أو اختر نوعاً يبلغ هذا الحد.',
+    'There are no cabinets in this run yet. Add them on the Cabinets tab first.':
+        'لا توجد خزائن في هذا الصف بعد. أضفها في تبويب الخزائن أولاً.',
+    "There is already an active construction standard for this company. Archive it before adding another: a cabinet type's expressions have to resolve one standard without ambiguity.":
+        'يوجد بالفعل معيار تصنيع نشط لهذه الشركة. أرشِفه قبل إضافة غيره: فمعادلات نوع الخزانة يجب أن تُحل إلى معيار واحد بلا التباس.',
+    'This run has no active construction standard. Set one on the run before configuring: every panel size is measured from it.':
+        'لا يوجد لهذا الصف معيار تصنيع نشط. اضبط معياراً على الصف قبل الإعداد: فكل مقاس بانل يُقاس منه.',
+    'and the grain has to run along the panel, so it cannot be turned':
+        'واتجاه العرق يجب أن يسير بطول البانل، فلا يمكن تدويره',
+}
+TERMS.update(KITCHEN_MESSAGES)
+
+
+# The multi-line view help, keyed off the msgid exactly as the template
+# holds it - a chunk lifted out of a view carries that view's own
+# indentation inside the string.
+KITCHEN_VIEW_HELP = {
+    '%(label)s: the expression %(expression)s could not be worked out.\n%(reason)s':
+        '%(label)s: لم يمكن حساب المعادلة %(expression)s.\n%(reason)s',
+    'A panel row writing <b>opt.shelves</b> needs an option\n                                whose code is <b>shelves</b>. Declare it here first.':
+        'صف البانل الذي يكتب <b>opt.shelves</b> يحتاج خياراً\n                                رمزه <b>shelves</b>. أعلِنه هنا أولاً.',
+    "A type's panels are expressions, not fixed sizes, so one base unit\n               serves every width the shop builds. You can add a type here without\n               a developer.":
+        'بانلات النوع معادلات لا مقاسات ثابتة، فتخدم خزانة سفلية واحدة\n               كل عرض يصنعه المصنع. ويمكنك إضافة نوع هنا بدون\n               مبرمج.',
+    'Add the cabinets room by room, press Configure All, and every\n               panel is sized and costed from the house standard.':
+        'أضف الخزائن غرفة بغرفة، واضغط إعداد الكل، فيُحدَّد مقاس كل\n               بانل وتكلفته من المعيار المعتمد.',
+    "An expression may use <b>W</b>, <b>H</b>, <b>D</b> (the\n                                cabinet's width, height and depth in millimetres),\n                                <b>T</b> (board thickness), <b>std</b> (the construction\n                                standard) and <b>opt</b> (this type's options). Every row\n                                is checked against the minimum, default and maximum\n                                dimensions above when you save it.":
+        'يمكن للمعادلة استخدام <b>W</b> و<b>H</b> و<b>D</b> (عرض\n                                الخزانة وارتفاعها وعمقها بالمليمتر)،\n                                و<b>T</b> (سماكة اللوح)، و<b>std</b> (معيار\n                                التصنيع)، و<b>opt</b> (خيارات هذا النوع). ويُفحص كل صف\n                                عند الأبعاد الدنيا والافتراضية والقصوى\n                                أعلاه عند الحفظ.',
+    'Board thickness, the 32 mm system, reveals and the toe kick live here.\n               Every cabinet type derives its panel sizes from them, so there is one\n               active standard per company.':
+        'سماكة اللوح، ونظام الـ٣٢ مم، والخلوصات، والقاعدة السفلية كلها هنا.\n               وكل نوع خزانة يشتق مقاسات بانلاته منها، فلذلك يوجد معيار\n               نشط واحد لكل شركة.',
+    "Both rates are derived from this product's own cost, so a\n                            price is maintained in one place. A cabinet freezes the\n                            rate onto its panels when it is configured, which is why\n                            changing this does not re-price a signed quotation.":
+        'السعران كلاهما مشتق من تكلفة هذا المنتج نفسه، فيُدار\n                            السعر في مكان واحد. وتُثبّت الخزانة السعر\n                            على بانلاتها عند إعدادها، ولهذا لا يؤدي\n                            تغييره إلى إعادة تسعير عرض سعر موقّع.',
+    'Every measurement on this page is in millimetres. Changing one\n                        changes every cabinet configured from now on; cabinets already\n                        confirmed keep the panels they were built with.':
+        'كل مقاس في هذه الصفحة بالمليمتر. وتغيير أي منها\n                        يغيّر كل خزانة تُعدّ من الآن؛ أما الخزائن المؤكدة\n                        فتحفظ البانلات التي بُنيت بها.',
+    'The construction standard, the cabinet types\n                and the rates are what every quotation is derived from.\n                Changing them is a different job from using them.':
+        'معيار التصنيع وأنواع الخزائن\n                والأسعار هي ما يُشتق منه كل عرض سعر.\n                وتغييرها عمل مختلف عن استخدامها.',
+}
+TERMS.update(KITCHEN_VIEW_HELP)
+
+
+# ---------------------------------------------------------------------------
+# The sentences and labels the Phase 1 review fixes added: the refusals that
+# keep a confirmed cabinet frozen, the banding and board checks, the frozen
+# margin, and the one-kitchen-per-BoQ-item rule.
+# ---------------------------------------------------------------------------
+
+KITCHEN_FIXES = {
+    "Kitchen": "مطبخ",
+    "Band used": "الشريط المستخدم",
+    "board": "لوح",
+    "edge band": "شريط حرف",
+    "%(cabinet)s has been %(state)s, so %(fields)s cannot be changed: its "
+    "panels are the document it was priced from. Press Revise, which keeps "
+    "this one and starts a new revision.":
+        "%(cabinet)s حالته %(state)s، لذلك لا يمكن تغيير %(fields)s: ألواحه "
+        "هي المستند الذي سُعّر على أساسه. اضغط «مراجعة»، فتبقى هذه النسخة "
+        "وتبدأ نسخة جديدة.",
+    "%(cabinet)s has been confirmed, so %(option)s cannot be changed. Press "
+    "Revise on the cabinet instead.":
+        "%(cabinet)s مؤكد، لذلك لا يمكن تغيير %(option)s. اضغط «مراجعة» على "
+        "الوحدة بدلاً من ذلك.",
+    "%(option)s cannot be deleted: %(count)s row(s) of %(type)s still work "
+    "their sizes out from opt.%(code)s, and would stop configuring. Change "
+    "those rows first.":
+        "لا يمكن حذف %(option)s: ما زال %(count)s سطر في %(type)s يحسب "
+        "مقاساته من opt.%(code)s، وسيتوقف التكوين. عدّل تلك السطور أولاً.",
+    "%(order)s has been confirmed, so its lines are what the customer agreed "
+    "to and cannot be rewritten. Raise the change on the order itself; "
+    "revising a cabinet keeps the panels straight but does not reprice a "
+    "signed order.":
+        "%(order)s مؤكد، فسطوره هي ما وافق عليه العميل ولا يمكن إعادة "
+        "كتابتها. اطرح التغيير على الأمر نفسه؛ مراجعة الوحدة تضبط الألواح "
+        "لكنها لا تعيد تسعير أمر موقّع.",
+    "%(product)s is chosen as the %(slot)s, and it is not a kitchen "
+    "%(kind)s. Pick one from the kitchen materials, or a panel is costed at "
+    "nothing at all.":
+        "%(product)s مختار كـ %(slot)s، وهو ليس %(kind)s مطابخ. اختر واحداً "
+        "من مواد المطابخ، وإلا حُسبت كلفة اللوح صفراً.",
+    "%(type)s has panels that are edge banded, and no band is chosen here or "
+    "on %(standard)s. Pick one, or the banding is quoted at nothing.":
+        "%(type)s فيه ألواح محرّفة، ولا شريط مختار هنا ولا على %(standard)s. "
+        "اختر شريطاً، وإلا سُعّر التحريف صفراً.",
+    "A bill of quantities item prices one kitchen. Two runs on one item "
+    "means the second push overwrites the first's rate and the contract "
+    "under-bills by a whole kitchen. Give the second kitchen its own item.":
+        "بند جدول الكميات يسعّر مطبخاً واحداً. وجود مطبخين على بند واحد يعني "
+        "أن الدفع الثاني يطمس سعر الأول فتنقص مطالبة العقد بقيمة مطبخ كامل. "
+        "أعط المطبخ الثاني بنداً خاصاً به.",
+    "Applied over cost when the run is priced, as a fraction: 0.125 is "
+    "twelve and a half per cent. Leave it at zero to use each cabinet "
+    "type's own margin instead.":
+        "يُطبّق فوق الكلفة عند تسعير المطبخ، ككسر: 0.125 تعني اثنين عشر "
+        "ونصف في المئة. اتركه صفراً ليُستخدم هامش كل نوع وحدة بدلاً منه.",
+    "Priced edge by edge at the band this cabinet was configured with, each "
+    "against its own length.":
+        "يُسعّر حرفاً حرفاً بالشريط الذي كُوّنت به هذه الوحدة، كل حرف بطوله.",
+    "The band actually written onto this cabinet's panels, which is what the "
+    "shop applies and what the customer is charged.":
+        "الشريط المكتوب فعلاً على ألواح هذه الوحدة، وهو ما ينفّذه الورشة وما "
+        "يُحاسب عليه العميل.",
+    "The kitchen this line belongs to. Kept beside the cabinet so a line "
+    "whose cabinet was deleted is still recognisably ours and can be taken "
+    "off the quotation.":
+        "المطبخ الذي ينتمي إليه هذا السطر. يُحفظ بجانب الوحدة حتى يبقى السطر "
+        "الذي حُذفت وحدته معروفاً أنه منّا ويمكن رفعه من عرض السعر.",
+    "The margin as it stood when this cabinet was confirmed. Until then the "
+    "margin is live, because repricing a quotation before it goes out is "
+    "deliberate work.":
+        "الهامش كما كان عند تأكيد هذه الوحدة. قبل ذلك يكون الهامش حياً، لأن "
+        "إعادة تسعير عرض السعر قبل إرساله عمل مقصود.",
+}
+TERMS.update(KITCHEN_FIXES)

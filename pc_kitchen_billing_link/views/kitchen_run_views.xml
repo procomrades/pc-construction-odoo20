@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_run_form_boq" model="ir.ui.view">
+        <field name="name">kitchen.run.form.boq</field>
+        <field name="model">kitchen.run</field>
+        <field name="inherit_id"
+               ref="pc_kitchen_quotation.view_kitchen_run_form_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_id']" position="attributes">
+                <attribute name="invisible">boq_line_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_id']" position="after">
+                <field name="boq_line_id" invisible="order_id"/>
+                <field name="contract_id" invisible="not boq_line_id"
+                       readonly="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_push_to_order']"
+                   position="after">
+                <button name="action_push_to_boq" type="object"
+                        string="Push to BoQ" class="btn-secondary"
+                        invisible="not boq_line_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
