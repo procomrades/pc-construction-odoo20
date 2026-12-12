@@ -54,12 +54,60 @@ class KitchenRun(models.Model):
         string="Why this run cannot be confirmed yet",
         compute='_compute_blocker_html', sanitize=False)
 
-    # Task 7 computes these from the parts' snapshots. They are plain stored
-    # columns here so the run's screens can show them from the first version
-    # without a compute that would have to be rewritten.
-    material_cost = fields.Monetary(string="Material cost", readonly=True)
-    labour_cost = fields.Monetary(string="Labour cost", readonly=True)
-    price_total = fields.Monetary(string="Total price", readonly=True)
+    panel_area_m2 = fields.Float(
+        string="Panel area (m²)", digits=(12, 4),
+        compute='_compute_totals', store=True)
+    edge_length_m = fields.Float(
+        string="Edge band (m)", digits=(12, 3),
+        compute='_compute_totals', store=True)
+    material_cost = fields.Monetary(
+        string="Board cost", compute='_compute_totals', store=True)
+    edge_cost = fields.Monetary(
+        string="Edge band cost", compute='_compute_totals', store=True)
+    hardware_cost = fields.Monetary(
+        string="Hardware cost", compute='_compute_totals', store=True)
+    labour_cost = fields.Monetary(
+        string="Labour cost", compute='_compute_totals', store=True)
+    overhead_amount = fields.Monetary(
+        string="Overhead", compute='_compute_totals', store=True)
+    cost_total = fields.Monetary(
+        string="Cost", compute='_compute_totals', store=True)
+    price_total = fields.Monetary(
+        string="Total price", compute='_compute_totals', store=True)
+
+    @api.depends('cabinet_ids.panel_area_m2', 'cabinet_ids.edge_length_m',
+                 'cabinet_ids.material_cost', 'cabinet_ids.edge_cost',
+                 'cabinet_ids.hardware_cost', 'cabinet_ids.labour_cost',
+                 'cabinet_ids.overhead_amount', 'cabinet_ids.cost_total',
+                 'cabinet_ids.price_subtotal', 'cabinet_ids.quantity',
+                 'cabinet_ids.state')
+    def _compute_totals(self):
+        """The run's figures, summed over the cabinets that still count.
+
+        A superseded cabinet is excluded: it is kept so what was priced
+        stays readable, not so it is charged twice.
+        """
+        for run in self:
+            live = run.cabinet_ids.filtered(
+                lambda cabinet: cabinet.state != 'superseded')
+            run.panel_area_m2 = sum(
+                cabinet.panel_area_m2 * cabinet.quantity for cabinet in live)
+            run.edge_length_m = sum(
+                cabinet.edge_length_m * cabinet.quantity for cabinet in live)
+            run.material_cost = sum(
+                cabinet.material_cost * cabinet.quantity for cabinet in live)
+            run.edge_cost = sum(
+                cabinet.edge_cost * cabinet.quantity for cabinet in live)
+            run.hardware_cost = sum(
+                cabinet.hardware_cost * cabinet.quantity for cabinet in live)
+            run.labour_cost = sum(
+                cabinet.labour_cost * cabinet.quantity for cabinet in live)
+            run.overhead_amount = sum(
+                cabinet.overhead_amount * cabinet.quantity
+                for cabinet in live)
+            run.cost_total = sum(
+                cabinet.cost_total * cabinet.quantity for cabinet in live)
+            run.price_total = sum(live.mapped('price_subtotal'))
 
     @api.model_create_multi
     def create(self, vals_list):

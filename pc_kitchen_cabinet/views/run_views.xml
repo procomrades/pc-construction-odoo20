@@ -56,19 +56,32 @@
                                     <field name="back_board_id" optional="hide"/>
                                     <field name="edge_band_id" optional="hide"/>
                                     <field name="price_unit" optional="show"/>
+                                    <field name="price_subtotal" sum="Price"/>
                                     <field name="state"/>
                                     <field name="currency_id" column_invisible="True"/>
                                 </list>
                             </field>
                         </page>
                         <page name="money" string="Cost">
-                            <group name="run_money">
-                                <field name="material_cost"/>
-                                <field name="labour_cost"/>
-                                <field name="price_total"/>
+                            <group>
+                                <group name="run_quantities" string="Quantities">
+                                    <field name="panel_area_m2"/>
+                                    <field name="edge_length_m"/>
+                                </group>
+                                <group name="run_money" string="Build-up">
+                                    <field name="material_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="edge_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="hardware_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="labour_cost" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="overhead_amount" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                    <field name="cost_total" groups="pc_kitchen_catalog.group_kitchen_manager"/>
+                                </group>
                             </group>
                         </page>
                     </notebook>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="price_total" class="oe_subtotal_footer_separator"/>
+                    </group>
                 </sheet>
                 <chatter/>
             </form>

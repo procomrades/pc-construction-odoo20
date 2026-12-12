@@ -60,10 +60,34 @@ class KitchenCabinet(models.Model):
              "configured.")
     labour_minutes = fields.Float(string="Labour (minutes)", readonly=True)
 
-    # Task 7 computes these from the snapshots above.
-    material_cost = fields.Monetary(string="Material cost", readonly=True)
-    labour_cost = fields.Monetary(string="Labour cost", readonly=True)
-    price_unit = fields.Monetary(string="Unit price", readonly=True)
+    overhead_pct_snapshot = fields.Float(
+        string="Overhead %", digits=(5, 4), readonly=True,
+        help="The standard's overhead as it stood when this cabinet was "
+             "configured. Frozen with the rates, for the same reason.")
+
+    panel_area_m2 = fields.Float(
+        string="Panel area (m²)", digits=(12, 4),
+        compute='_compute_quantities', store=True)
+    edge_length_m = fields.Float(
+        string="Edge band (m)", digits=(12, 3),
+        compute='_compute_quantities', store=True)
+
+    material_cost = fields.Monetary(
+        string="Board cost", compute='_compute_cost', store=True)
+    edge_cost = fields.Monetary(
+        string="Edge band cost", compute='_compute_cost', store=True)
+    hardware_cost = fields.Monetary(
+        string="Hardware cost", compute='_compute_cost', store=True)
+    labour_cost = fields.Monetary(
+        string="Labour cost", compute='_compute_cost', store=True)
+    overhead_amount = fields.Monetary(
+        string="Overhead", compute='_compute_cost', store=True)
+    cost_total = fields.Monetary(
+        string="Cost", compute='_compute_cost', store=True)
+    price_unit = fields.Monetary(
+        string="Unit price", compute='_compute_price', store=True)
+    price_subtotal = fields.Monetary(
+        string="Price", compute='_compute_price', store=True)
 
     revision = fields.Integer(default=1, readonly=True, copy=False)
     supersedes_id = fields.Many2one(
@@ -89,6 +113,107 @@ class KitchenCabinet(models.Model):
             label = cabinet.position_label or cabinet.type_id.code or ''
             cabinet.display_name = (
                 f"{label} {cabinet.type_id.name} {size}".strip())
+
+    @api.depends('part_ids.area_m2', 'part_ids.edge_m')
+    def _compute_quantities(self):
+        """How much board and how much banding this cabinet takes.
+
+        Read off the panel records, which are frozen once the run is
+        confirmed, so these do not move when the type is edited later.
+        """
+        for cabinet in self:
+            cabinet.panel_area_m2 = sum(cabinet.part_ids.mapped('area_m2'))
+            cabinet.edge_length_m = sum(cabinet.part_ids.mapped('edge_m'))
+
+    @api.depends('part_ids.area_m2', 'part_ids.rate_per_m2',
+                 'part_ids.edge_m', 'part_ids.edge_rate_per_m',
+                 'hardware_ids.qty', 'hardware_ids.unit_cost',
+                 'labour_minutes', 'labour_rate_snapshot',
+                 'overhead_pct_snapshot')
+    def _compute_cost(self):
+        """The build-up, every term from a rate frozen onto a record.
+
+        Nothing here reads a product's price. That is the whole point: a
+        manager raising the board price next month must not re-value a
+        quotation the customer has already signed.
+        """
+        for cabinet in self:
+            material = sum(part.area_m2 * part.rate_per_m2
+                           for part in cabinet.part_ids)
+            edge = sum(part.edge_m * part.edge_rate_per_m
+                       for part in cabinet.part_ids)
+            hardware = sum(row.qty * row.unit_cost
+                           for row in cabinet.hardware_ids)
+            labour = (cabinet.labour_minutes / 60.0
+                      * cabinet.labour_rate_snapshot)
+            direct = material + edge + hardware + labour
+            overhead = direct * cabinet.overhead_pct_snapshot
+            cabinet.material_cost = material
+            cabinet.edge_cost = edge
+            cabinet.hardware_cost = hardware
+            cabinet.labour_cost = labour
+            cabinet.overhead_amount = overhead
+            cabinet.cost_total = direct + overhead
+
+    @api.depends('cost_total', 'quantity', 'run_id.margin_pct',
+                 'type_id.margin_pct')
+    def _compute_price(self):
+        """Cost plus margin.
+
+        The margin stays live while the run is a draft - a manager repricing
+        a quotation before it goes out expects the figure to move. What must
+        not move is the cost, and that is frozen above.
+        """
+        for cabinet in self:
+            margin = cabinet.run_id.margin_pct or cabinet.type_id.margin_pct
+            cabinet.price_unit = cabinet.cost_total * (1.0 + margin)
+            cabinet.price_subtotal = cabinet.price_unit * cabinet.quantity
+
+    def _oversize_blockers(self):
+        """One sentence per panel this cabinet's board cannot cut.
+
+        Evaluated from the type's expressions rather than from `part_ids`,
+        because the answer is needed before the panels exist. A row whose
+        expressions do not evaluate is left alone: `action_configure` is
+        what reports a broken expression, and this method is read by a
+        compute that must never raise.
+        """
+        self.ensure_one()
+        blockers = []
+        try:
+            namespace = self._configure_namespace()
+        except Exception:
+            return blockers
+        for template in self.type_id.part_template_ids:
+            try:
+                if template.condition_expr and not evaluate(
+                        template.condition_expr, namespace, template.name):
+                    continue
+                length = int(round(evaluate(
+                    template.length_expr, namespace, template.name)))
+                width = int(round(evaluate(
+                    template.width_expr, namespace, template.name)))
+                board = self._board_for(template)
+            except Exception:
+                continue
+            if not board.kitchen_sheet_length or not board.kitchen_sheet_width:
+                continue
+            if board._kitchen_fits(length, width, template.grain):
+                continue
+            blockers.append(_(
+                "%(part)s comes out %(length)s × %(width)s mm, and "
+                "%(board)s is a %(sheet_long)s × %(sheet_short)s mm sheet "
+                "%(why)s. Make the cabinet smaller, or choose a board that "
+                "comes in a bigger sheet.",
+                part=template.name, length=length, width=width,
+                board=board.display_name,
+                sheet_long=int(board.kitchen_sheet_length),
+                sheet_short=int(board.kitchen_sheet_width),
+                why=(_("and the grain has to run along the panel, so it "
+                       "cannot be turned")
+                     if template.grain != 'none'
+                     else _("either way up"))))
+        return blockers
 
     def _compute_blocker_html(self):
         """The banner above the sheet, rendering exactly what the button would
@@ -162,6 +287,10 @@ class KitchenCabinet(models.Model):
                     "%(low)s to %(high)s. Change it before configuring.",
                     option=option.name, value=row.value, type=cab_type.name,
                     low=option.min_value, high=option.max_value))
+        if not blockers:
+            # Only once the dimensions and the boards are sound: a panel
+            # size derived from a width the type refuses is not news.
+            blockers += self._oversize_blockers()
         return blockers
 
     def _option_values(self):
@@ -242,10 +371,8 @@ class KitchenCabinet(models.Model):
         revision.hardware_ids.unlink()
         revision.write({
             'labour_rate_snapshot': 0.0,
+            'overhead_pct_snapshot': 0.0,
             'labour_minutes': 0.0,
-            'material_cost': 0.0,
-            'labour_cost': 0.0,
-            'price_unit': 0.0,
         })
         self.write({
             'state': 'superseded',
@@ -321,6 +448,7 @@ class KitchenCabinet(models.Model):
             'part_ids': [(0, 0, values) for values in part_values],
             'hardware_ids': [(0, 0, values) for values in hardware_values],
             'labour_rate_snapshot': standard.labour_rate,
+            'overhead_pct_snapshot': standard.overhead_pct,
             'labour_minutes': labour_minutes,
             'state': 'configured',
         })

@@ -62,6 +62,10 @@ class KitchenCabinetCommon(TransactionCase):
                 (0, 0, {'name': "Back", 'role': 'back', 'sequence': 30,
                         'board_role': 'back', 'qty_expr': '1',
                         'condition_expr': 'opt.has_back',
+                        # An 8 mm HDF back has no grain, so it may be turned
+                        # to fit the sheet. Without this it is 'length' by
+                        # default and a 2.1 m tall unit's back is refused.
+                        'grain': 'none',
                         'length_expr': 'W - 2 * T'
                                        ' + 2 * std.back_groove_depth',
                         'width_expr': 'H - std.toe_kick_height - 2 * T'
@@ -134,3 +138,41 @@ class KitchenCabinetCommon(TransactionCase):
         cabinet.action_configure()
         cabinet.run_id.action_confirm()
         return cabinet
+
+    def _type(self, code, grain='none', length_expr='H', width_expr='D',
+              **overrides):
+        """A one-panel type, for pinning a single rule down.
+
+        The real twelve are seeded in Task 8; a test that wants to see one
+        rule fire builds the smallest type that fires it, so the assertion
+        and the arithmetic behind it sit in the same screen.
+        """
+        values = {
+            'name': f"Test type {code}",
+            'code': f'test_{code}',
+            'category': 'tall',
+            'standard_id': self.standard.id,
+            'labour_minutes_expr': '30',
+            'default_width': 600.0, 'min_width': 300.0, 'max_width': 1400.0,
+            'default_height': 720.0, 'min_height': 600.0,
+            'max_height': 2200.0,
+            'default_depth': 560.0, 'min_depth': 300.0, 'max_depth': 650.0,
+            'part_template_ids': [
+                (0, 0, {'name': "Panel", 'role': 'side', 'sequence': 10,
+                        'board_role': 'carcass', 'qty_expr': '1',
+                        'length_expr': length_expr, 'width_expr': width_expr,
+                        'grain': grain}),
+            ],
+        }
+        values.update(overrides)
+        return self.env['kitchen.cabinet.type'].create(values)
+
+    def _configured(self, **kwargs):
+        cabinet = self._cabinet(**kwargs)
+        cabinet.action_configure()
+        return cabinet
+
+    def _configured_run(self, cabinets=1):
+        run = self._run(cabinets=cabinets)
+        run.action_configure_all()
+        return run
