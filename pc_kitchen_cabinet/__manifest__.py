@@ -5,7 +5,7 @@
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Manufacturing',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.1.0',
     'depends': ['pc_kitchen_catalog', 'project'],
     'data': [
         'security/ir.access.csv',
@@ -14,6 +14,8 @@
         'views/cabinet_type_views.xml',
         'views/cabinet_views.xml',
         'views/run_views.xml',
+        'report/kitchen_spec_sheet.xml',
+        'report/kitchen_spec_sheet_reports.xml',
         'views/menus.xml',
     ],
     'license': 'LGPL-3',

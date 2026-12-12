@@ -95,6 +95,11 @@ class KitchenCabinet(models.Model):
     superseded_by_id = fields.Many2one(
         'kitchen.cabinet', string="Superseded by", readonly=True, copy=False)
 
+    option_summary = fields.Char(
+        string="Options", compute='_compute_option_summary',
+        help="The options in words, as they read on the customer's "
+             "specification.")
+
     blocker_html = fields.Html(
         string="Why this cannot be configured yet", compute='_compute_blocker_html',
         sanitize=False)
@@ -214,6 +219,25 @@ class KitchenCabinet(models.Model):
                      if template.grain != 'none'
                      else _("either way up"))))
         return blockers
+
+    @api.depends('option_value_ids.value', 'option_value_ids.option_id')
+    def _compute_option_summary(self):
+        """The options as a customer reads them, not as codes.
+
+        A boolean reads Yes or No; a count reads the number. Own method,
+        and not stored: it is display text derived from rows that are
+        already stored.
+        """
+        for cabinet in self:
+            parts = []
+            for row in cabinet.option_value_ids:
+                option = row.option_id
+                if option.value_type == 'boolean':
+                    shown = _("Yes") if row.value else _("No")
+                else:
+                    shown = str(row.value)
+                parts.append(f"{option.name}: {shown}")
+            cabinet.option_summary = ", ".join(parts)
 
     def _compute_blocker_html(self):
         """The banner above the sheet, rendering exactly what the button would

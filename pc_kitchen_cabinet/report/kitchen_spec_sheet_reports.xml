@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- On the run, not on the sale order: the run is the document both
+         commercial paths point at, so one report serves a quotation and a
+         contract BoQ item alike. -->
+    <record id="action_report_kitchen_spec_sheet" model="ir.actions.report">
+        <field name="name">Kitchen specification</field>
+        <field name="model">kitchen.run</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pc_kitchen_cabinet.report_kitchen_spec_sheet</field>
+        <field name="print_report_name">'Kitchen - %s' % (object.reference or object.name)</field>
+        <field name="binding_model_id" ref="model_kitchen_run"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>
