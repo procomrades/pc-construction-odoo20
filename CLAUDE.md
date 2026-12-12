@@ -447,15 +447,16 @@ containing a real newline is printed escaped by `--missing`, so keying a
 term off that output gives a literal backslash-n that never matches.
 
 
-### The three things the catalogues cannot reach
+### The four things the catalogues cannot reach
 
-`setup/i18n/build_ar.py` covers our 34 modules. Three layers sit outside it,
+`setup/i18n/build_ar.py` covers our 34 modules. Four layers sit outside it,
 and all are written onto the **records** rather than shipped in a module,
 because a translation for somebody else's records is not ours to package:
 
 ```
 odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_menus.py
 odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_terms.py
+odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_views.py
 odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
 ```
 
@@ -490,6 +491,39 @@ odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
   Run it again after installing an app. The aluminium and kitchens companies
   carry manufacturing and quality, which contracting does not, and those
   brought 63 terms the first pass never saw.
+
+- **The text inside core and Enterprise views.** A field label is a record;
+  the sentence above it is text inside `ir_ui_view.arch_db`, and upstream
+  leaves plenty of it English. `translate_core_views.py` writes it, keyed on
+  `ar_core_terms.VIEW_TERMS` (688 terms) after Odoo's own `ar*.po` — 58,563
+  terms available, 56,026 of them upstream's. It reads `arch_db` through
+  `xml_translate`, so every tag survives byte for byte, and it leaves our own
+  modules' views to `build_ar.py` (233 terms on contracting, 151 on each
+  sibling). All three databases now report zero translatable view terms
+  without Arabic, and a second run writes nothing.
+
+  **A child view's xpath may select on the text you are translating.**
+  `<xpath expr="//span[contains(.,'Set Excess')]/sup">` stops matching the
+  moment the parent's label becomes Arabic, and Odoo raises on write —
+  which, before the per-view savepoint, aborted the whole run. The script
+  reads every text selector out of the arch first (`contains(., 'X')`,
+  `text()='X'`, `starts-with(., 'X')`) and holds those fragments in English.
+  Scope that protection to the **inheritance tree** that declares the
+  selector, not globally: protecting the bare word `Description` held back
+  all 43 of its unrelated uses. Three fragments are held on every database:
+  `Description`, `Set Deficit`, `Set Excess`.
+
+  **Strip the translation before writing it.** Odoo's own `ar.po` has
+  msgstrs carrying a trailing space (`"رمز "`); the view stores the text
+  without it, so an unstripped value never equals what the arch reads back
+  and the same 110 views were rewritten on every run. Idempotency is the
+  test that catches this — a settled database must write **zero**.
+
+  **A term lifted from a view carries the view's indentation.** Splitting a
+  markup-bearing term on its tags yields chunks with runs of spaces and
+  newlines inside them, so both `VIEW_TERMS` and `SKIP` are written in the
+  whitespace-collapsed form and every lookup tries the exact string first
+  and the collapsed one second.
 
 - **`tk_construction_management`**, which ships no Arabic at all. Two
   passes, because the module has two kinds of string:
