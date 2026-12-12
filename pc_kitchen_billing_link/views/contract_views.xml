@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The contract form has no button box of its own, so this adds one.
+         Another module adding a smart button will find it by name. -->
+    <record id="view_construction_contract_form_kitchen" model="ir.ui.view">
+        <field name="name">construction.contract.form.kitchen</field>
+        <field name="model">construction.contract</field>
+        <field name="inherit_id"
+               ref="pc_construction_billing.construction_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_kitchen_runs" type="object"
+                            class="oe_stat_button" icon="fa-cubes"
+                            invisible="not kitchen_run_count">
+                        <field name="kitchen_run_count" widget="statinfo"
+                               string="Kitchens"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
