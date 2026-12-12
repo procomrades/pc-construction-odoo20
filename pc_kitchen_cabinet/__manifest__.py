@@ -5,7 +5,7 @@
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Manufacturing',
-    'version': '20.0.2.1.0',
+    'version': '20.0.2.2.0',
     'depends': ['pc_kitchen_catalog', 'project'],
     'data': [
         'security/ir.access.csv',

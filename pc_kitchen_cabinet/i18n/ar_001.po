@@ -1,0 +1,1522 @@
+# Arabic (ar_001) for pc_kitchen_cabinet.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(cabinet)s has been %(state)s, so its panels are the document it was priced from. Press Revise to change it: that keeps this one and starts a new revision."
+msgstr "%(cabinet)s حالتها %(state)s، وبانلاتها هي المستند الذي سُعّرت منه. اضغط مراجعة لتغييرها: فذلك يحفظ هذه ويبدأ مراجعة جديدة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/run.py:0
+msgid "%(count)s cabinet(s) are still drafts: %(names)s. Press Configure All so every panel is sized before the price is committed."
+msgstr "%(count)s خزانة ما زالت مسودة: %(names)s. اضغط إعداد الكل ليُحدَّد مقاس كل بانل قبل اعتماد السعر."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(item)s at %(w)s x %(h)s x %(d)s"
+msgstr "%(item)s بمقاس %(w)s × %(h)s × %(d)s"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(item)s on %(cabinet)s"
+msgstr "%(item)s في %(cabinet)s"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(label)s: the %(dimension)s works out to %(size)s. A panel has to have a size at every dimension this type allows."
+msgstr "%(label)s: ناتج %(dimension)s هو %(size)s. يجب أن يكون للبانل مقاس عند كل بُعد يسمح به هذا النوع."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/expression.py:0
+msgid ""
+"%(label)s: the expression %(expression)s could not be worked out.\n"
+"%(reason)s"
+msgstr ""
+"%(label)s: لم يمكن حساب المعادلة %(expression)s.\n"
+"%(reason)s"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/expression.py:0
+msgid "%(label)s: the expression %(expression)s gave %(result)r, which is not a number. A panel's quantity, length and width are measurements."
+msgstr "%(label)s: أعطت المعادلة %(expression)s الناتج %(result)r وهو ليس رقماً. كمية البانل وطوله وعرضه مقاييس."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/expression.py:0
+msgid "%(label)s: the expression %(expression)s gave %(result)s, which is not a size anything can be cut to."
+msgstr "%(label)s: أعطت المعادلة %(expression)s الناتج %(result)s وهو ليس مقاساً يمكن القطع عليه."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(label)s: the quantity works out to %(qty)s."
+msgstr "%(label)s: ناتج الكمية هو %(qty)s."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(label)s: the quantity works out to %(qty)s. A negative count is not something that can be cut."
+msgstr "%(label)s: ناتج الكمية هو %(qty)s. والعدد السالب ليس شيئاً يمكن قطعه."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(option)s is set to %(value)s, and %(type)s allows %(low)s to %(high)s. Change it before configuring."
+msgstr "%(option)s مضبوط على %(value)s، و%(type)s يسمح من %(low)s إلى %(high)s. عدّله قبل الإعداد."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(part)s at %(w)s x %(h)s x %(d)s"
+msgstr "%(part)s بمقاس %(w)s × %(h)s × %(d)s"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(part)s comes out %(length)s × %(width)s mm, and %(board)s is a %(sheet_long)s × %(sheet_short)s mm sheet %(why)s. Make the cabinet smaller, or choose a board that comes in a bigger sheet."
+msgstr "يأتي %(part)s بمقاس %(length)s × %(width)s مم، و%(board)s صاج %(sheet_long)s × %(sheet_short)s مم %(why)s. صغّر الخزانة، أو اختر لوحاً يأتي بصاج أكبر."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(part)s is cut from the %(role)s, and this cabinet has none chosen."
+msgstr "يُقطع %(part)s من %(role)s، وهذه الخزانة لم يُختر لها أي لوح لذلك."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(part)s on %(cabinet)s"
+msgstr "%(part)s في %(cabinet)s"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "%(part)s: choose the board it is cut from, or set its board role to one of the cabinet's own choices."
+msgstr "%(part)s: اختر اللوح الذي يُقطع منه، أو اضبط دور لوحه على أحد ألواح الخزانة المختارة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/run.py:0
+msgid "%(run)s has already been confirmed. Revise the cabinet that has to change; that keeps what was signed."
+msgstr "%(run)s مؤكد بالفعل. راجع الخزانة التي يلزم تغييرها؛ فذلك يحفظ ما تم التوقيع عليه."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "%(type)s has panels cut from the %(board)s, and none is chosen. Pick one before configuring."
+msgstr "%(type)s فيه بانلات تُقطع من %(board)s، ولم يُختر أي لوح. اختر واحداً قبل الإعداد."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid "%(type)s: the default %(label)s of %(default)s is outside the %(low)s to %(high)s this type allows."
+msgstr "%(type)s: القيمة الافتراضية لـ%(label)s وهي %(default)s خارج النطاق من %(low)s إلى %(high)s الذي يسمح به هذا النوع."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid "%(type)s: the minimum %(label)s has to be more than zero."
+msgstr "%(type)s: يجب أن يكون أدنى %(label)s أكبر من صفر."
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "<span class=\"o_stat_text\">Revision</span>"
+msgstr "<span class=\"o_stat_text\">المراجعة</span>"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "<strong>Customer</strong><br/>"
+msgstr "<strong>العميل</strong><br/>"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "<strong>Kitchen</strong><br/>"
+msgstr "<strong>المطبخ</strong><br/>"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "<strong>Total</strong>"
+msgstr "<strong>الإجمالي</strong>"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__grain
+msgid "A grained panel cannot be turned to make it fit a sheet."
+msgstr "البانل ذو اتجاه العرق لا يمكن تدويره ليدخل في الصاج."
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid ""
+"A panel row writing <b>opt.shelves</b> needs an option\n"
+"                                whose code is <b>shelves</b>. Declare it here first."
+msgstr ""
+"صف البانل الذي يكتب <b>opt.shelves</b> يحتاج خياراً\n"
+"                                رمزه <b>shelves</b>. أعلِنه هنا أولاً."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__board_role__custom
+msgid "A particular board"
+msgstr "لوح محدد"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.actions.act_window,help:pc_kitchen_cabinet.action_kitchen_cabinet_type
+msgid ""
+"A type's panels are expressions, not fixed sizes, so one base unit\n"
+"               serves every width the shop builds. You can add a type here without\n"
+"               a developer."
+msgstr ""
+"بانلات النوع معادلات لا مقاسات ثابتة، فتخدم خزانة سفلية واحدة\n"
+"               كل عرض يصنعه المصنع. ويمكنك إضافة نوع هنا بدون\n"
+"               مبرمج."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__grain__width
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__grain__width
+msgid "Across the width"
+msgstr "بعرض البانل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_needaction
+msgid "Action Needed"
+msgstr "يحتاج إجراءً"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.actions.act_window,help:pc_kitchen_cabinet.action_kitchen_run
+msgid ""
+"Add the cabinets room by room, press Configure All, and every\n"
+"               panel is sized and costed from the house standard."
+msgstr ""
+"أضف الخزائن غرفة بغرفة، واضغط إعداد الكل، فيُحدَّد مقاس كل\n"
+"               بانل وتكلفته من المعيار المعتمد."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type__margin_pct
+msgid "Added on top of cost to give the selling price. 0.25 is twenty-five per cent. A run may override it."
+msgstr "تُضاف فوق التكلفة لتعطي سعر البيع. القيمة 0.25 تعني خمسة وعشرين بالمئة. ويمكن لصف المطبخ تجاوزها."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__grain__length
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__grain__length
+msgid "Along the length"
+msgstr "بطول البانل"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid ""
+"An expression may use <b>W</b>, <b>H</b>, <b>D</b> (the\n"
+"                                cabinet's width, height and depth in millimetres),\n"
+"                                <b>T</b> (board thickness), <b>std</b> (the construction\n"
+"                                standard) and <b>opt</b> (this type's options). Every row\n"
+"                                is checked against the minimum, default and maximum\n"
+"                                dimensions above when you save it."
+msgstr ""
+"يمكن للمعادلة استخدام <b>W</b> و<b>H</b> و<b>D</b> (عرض\n"
+"                                الخزانة وارتفاعها وعمقها بالمليمتر)،\n"
+"                                و<b>T</b> (سماكة اللوح)، و<b>std</b> (معيار\n"
+"                                التصنيع)، و<b>opt</b> (خيارات هذا النوع). ويُفحص كل صف\n"
+"                                عند الأبعاد الدنيا والافتراضية والقصوى\n"
+"                                أعلاه عند الحفظ."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.constraint,message:pc_kitchen_cabinet.constraint_kitchen_cabinet_option_value_one_value_per_option
+msgid "An option can only be set once on a cabinet."
+msgstr "لا يمكن ضبط الخيار إلا مرة واحدة على الخزانة."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__margin_pct
+msgid "Applied over cost when the run is priced. A cabinet type may carry its own margin, which wins over this one."
+msgstr "تُطبّق فوق التكلفة عند تسعير الصف. وقد يحمل نوع الخزانة هامشه الخاص، وهو الذي يُعتمد."
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Area"
+msgstr "المساحة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__area_m2
+msgid "Area (m²)"
+msgstr "المساحة (م٢)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__back
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__back
+msgid "Back"
+msgstr "ظهر"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__back_board_id
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__board_role__back
+msgid "Back board"
+msgstr "لوح الظهر"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_l2_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_l2_id
+msgid "Back edge"
+msgstr "الحرف الخلفي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__base
+msgid "Base unit"
+msgstr "خزانة سفلية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__board_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__board_id
+msgid "Board"
+msgstr "لوح"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__board_role
+msgid "Board Role"
+msgstr "دور اللوح"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__material_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__material_cost
+msgid "Board cost"
+msgstr "تكلفة الألواح"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__rate_per_m2
+msgid "Board rate / m²"
+msgstr "سعر اللوح / م٢"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__bottom
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__bottom
+msgid "Bottom"
+msgstr "قاعدة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Build"
+msgstr "التصنيع"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Build-up"
+msgstr "تفصيل التكلفة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__cabinet_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__cabinet_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__cabinet_id
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Cabinet"
+msgstr "خزانة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Cabinet Type"
+msgstr "نوع خزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.actions.act_window,name:pc_kitchen_cabinet.action_kitchen_cabinet_type
+#: model:ir.ui.menu,name:pc_kitchen_cabinet.menu_kitchen_cabinet_type
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_list
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_search
+msgid "Cabinet Types"
+msgstr "أنواع الخزائن"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_hardware
+msgid "Cabinet hardware"
+msgstr "إكسسوارات خزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_option_value
+msgid "Cabinet option value"
+msgstr "قيمة خيار الخزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_part
+msgid "Cabinet panel"
+msgstr "بانل خزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__type_id
+msgid "Cabinet type"
+msgstr "نوع الخزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.module.module,summary:base.module_pc_kitchen_cabinet
+msgid "Cabinet types whose panel rows are arithmetic, and the runs and configured cabinets derived from them"
+msgstr "أنواع خزائن صفوفها معادلات حسابية، وصفوف المطابخ والخزائن المُعدّة المشتقة منها"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__cabinet_ids
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_list
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Cabinets"
+msgstr "الخزائن"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__carcass_board_id
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__board_role__carcass
+msgid "Carcass board"
+msgstr "لوح الهيكل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__category
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__code
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__code
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__code
+msgid "Code"
+msgstr "الرمز"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__company_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__company_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__company_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__company_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Configure"
+msgstr "إعداد"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Configure All"
+msgstr "إعداد الكل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet__state__configured
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_run__state__configured
+msgid "Configured"
+msgstr "مُعدّ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet
+msgid "Configured cabinet"
+msgstr "خزانة مُعدّة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet__state__confirmed
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_run__state__confirmed
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__standard_id
+msgid "Construction Standard"
+msgstr "معيار التصنيع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__standard_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__standard_id
+msgid "Construction standard"
+msgstr "معيار التصنيع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__corner
+msgid "Corner unit"
+msgstr "خزانة زاوية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__cost_total
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__cost_total
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Cost and price"
+msgstr "التكلفة والسعر"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__create_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__create_uid
+msgid "Created by"
+msgstr "أنشأها"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__create_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type__product_tmpl_id
+msgid "Created with the type. A quotation line and a manufacturing order both need a product; this is it, one per type."
+msgstr "يُنشأ مع النوع. سطر عرض السعر وأمر التصنيع كلاهما يحتاج منتجاً؛ هذا هو، واحد لكل نوع."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__currency_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__currency_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__currency_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__currency_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__partner_id
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_search
+msgid "Customer"
+msgstr "العميل"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Default"
+msgstr "الافتراضي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__default_depth
+msgid "Default Depth"
+msgstr "العمق الافتراضي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__default_height
+msgid "Default Height"
+msgstr "الارتفاع الافتراضي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__default_value
+msgid "Default Value"
+msgstr "القيمة الافتراضية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__default_width
+msgid "Default Width"
+msgstr "العرض الافتراضي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__depth
+msgid "Depth (mm)"
+msgstr "العمق (مم)"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.actions.act_window,help:pc_kitchen_cabinet.action_kitchen_cabinet_type
+msgid "Describe a kind of cabinet once"
+msgstr "صِف نوع الخزانة مرة واحدة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Dimensions (mm)"
+msgstr "الأبعاد (مم)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__door
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__door
+msgid "Door"
+msgstr "باب"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet__state__draft
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_run__state__draft
+msgid "Draft"
+msgstr "مسوّدة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__drawer_bank
+msgid "Drawer bank"
+msgstr "وحدة أدراج"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__drawer_box
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__drawer_box
+msgid "Drawer box"
+msgstr "صندوق درج"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__drawer_front
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__drawer_front
+msgid "Drawer front"
+msgstr "واجهة درج"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__drilling_pattern
+msgid "Drilling"
+msgstr "التخريم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__drilling_pattern
+msgid "Drilling Pattern"
+msgstr "نمط التخريم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_band_id
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Edge band"
+msgstr "شريط الحرف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_length_m
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_m
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__edge_length_m
+msgid "Edge band (m)"
+msgstr "شريط الحرف (م)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__edge_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__edge_cost
+msgid "Edge band cost"
+msgstr "تكلفة أشرطة الحرف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_rate_per_m
+msgid "Edge rate / m"
+msgstr "سعر الشريط / م"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__filler
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__filler
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__filler
+msgid "Filler"
+msgstr "حشوة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Finish"
+msgstr "التشطيب"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__length_expr
+msgid "Finished length in millimetres, as an expression."
+msgstr "الطول النهائي بالمليمتر، كمعادلة."
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Finished size (mm)"
+msgstr "المقاس النهائي (مم)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__width_expr
+msgid "Finished width in millimetres, as an expression."
+msgstr "العرض النهائي بالمليمتر، كمعادلة."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__front_board_id
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__board_role__front
+msgid "Front board"
+msgstr "لوح الواجهة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_l1_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_l1_id
+msgid "Front edge"
+msgstr "الحرف الأمامي"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__grain
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__grain
+msgid "Grain"
+msgstr "اتجاه العرق"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__hardware_ids
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__hardware_template_ids
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__product_id
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Hardware"
+msgstr "الإكسسوارات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__hardware_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__hardware_cost
+msgid "Hardware cost"
+msgstr "تكلفة الإكسسوارات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__has_message
+msgid "Has Message"
+msgstr "يحتوي رسائل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__height
+msgid "Height (mm)"
+msgstr "الارتفاع (مم)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__qty_expr
+msgid "How many of this panel. May use W, H, D, T, std and opt. Zero is allowed: a panel that does not occur at this configuration is not an error."
+msgstr "عدد هذا البانل. يمكن استخدام W و H و D و T و std و opt. الصفر مسموح: البانل الذي لا يظهر في هذا الإعداد ليس خطأً."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__qty_expr
+msgid "How many per cabinet, as an expression: (2 if H <= 900 else 3) * opt.doors."
+msgstr "العدد لكل خزانة، كمعادلة: (2 if H <= 900 else 3) * opt.doors."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Identity"
+msgstr "التعريف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا حُدّد، فهناك رسائل جديدة تحتاج انتباهك."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__message_has_error
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا حُدّد، فبعض الرسائل فيها خطأ تسليم."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__image_1920
+msgid "Image 1920"
+msgstr "صورة 1920"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__product_id
+msgid "Item"
+msgstr "البند"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_type
+msgid "Kitchen Cabinet Type"
+msgstr "نوع خزانة مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_type_hardware
+msgid "Kitchen Cabinet Type Hardware"
+msgstr "إكسسوارات نوع خزانة مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_type_option
+msgid "Kitchen Cabinet Type Option"
+msgstr "خيار نوع خزانة مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_cabinet_type_part
+msgid "Kitchen Cabinet Type Panel"
+msgstr "بانل نوع خزانة مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.module.module,shortdesc:base.module_pc_kitchen_cabinet
+msgid "Kitchen Cabinets (خزائن المطابخ)"
+msgstr "خزائن المطابخ"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Kitchen Run"
+msgstr "صف مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.actions.act_window,name:pc_kitchen_cabinet.action_kitchen_run
+#: model:ir.ui.menu,name:pc_kitchen_cabinet.menu_kitchen_run
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_list
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_search
+msgid "Kitchen Runs"
+msgstr "صفوف المطابخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model,name:pc_kitchen_cabinet.model_kitchen_run
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__run_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__run_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__run_id
+msgid "Kitchen run"
+msgstr "صف مطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.actions.report,name:pc_kitchen_cabinet.action_report_kitchen_spec_sheet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Kitchen specification"
+msgstr "مواصفات المطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__label_code
+msgid "Label"
+msgstr "التسمية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__labour_minutes
+msgid "Labour (minutes)"
+msgstr "العمل (دقائق)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__labour_minutes_expr
+msgid "Labour Minutes"
+msgstr "دقائق العمل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__labour_cost
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__labour_cost
+msgid "Labour cost"
+msgstr "تكلفة العمل"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "Labour on %(cabinet)s"
+msgstr "العمل في %(cabinet)s"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__labour_rate_snapshot
+msgid "Labour rate"
+msgstr "أجر العمل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__write_uid
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__write_date
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__condition_expr
+msgid "Leave empty for a panel that is always there. Otherwise an expression: opt.shelves > 0, opt.has_back."
+msgstr "اتركه فارغاً للبانل الموجود دائماً. وإلا فمعادلة: opt.shelves > 0 أو opt.has_back."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_w1_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_w1_id
+msgid "Left edge"
+msgstr "الحرف الأيسر"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__length_expr
+msgid "Length"
+msgstr "الطول"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__length_mm
+msgid "Length (mm)"
+msgstr "الطول (مم)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__margin_pct
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__margin_pct
+msgid "Margin %"
+msgstr "نسبة الهامش"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Materials"
+msgstr "المواد"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__max_value
+msgid "Max Value"
+msgstr "أقصى قيمة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Maximum"
+msgstr "الأقصى"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__max_depth
+msgid "Maximum Depth"
+msgstr "أقصى عمق"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__max_height
+msgid "Maximum Height"
+msgstr "أقصى ارتفاع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__max_width
+msgid "Maximum Width"
+msgstr "أقصى عرض"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__min_value
+msgid "Min Value"
+msgstr "أدنى قيمة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Minimum"
+msgstr "الأدنى"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__min_depth
+msgid "Minimum Depth"
+msgstr "أدنى عمق"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__min_height
+msgid "Minimum Height"
+msgstr "أدنى ارتفاع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__min_width
+msgid "Minimum Width"
+msgstr "أدنى عرض"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type__labour_minutes_expr
+msgid "Minutes to build one of these, as an expression. It may use W, H, D, T, std and opt, so cutting time can scale with size."
+msgstr "دقائق تصنيع الواحدة، كمعادلة. يمكن استخدام W و H و D و T و std و opt، فيتغير زمن القطع مع المقاس."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__name
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__drilling_pattern
+msgid "Named pattern the router's own software applies. Coordinates are not held here."
+msgstr "نمط مُسمّى يطبقه برنامج ماكينة الراوتر. الإحداثيات لا تُحفظ هنا."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "No cabinets have been added to this kitchen yet."
+msgstr "لم تُضف أي خزانة إلى هذا المطبخ بعد."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__grain__none
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__grain__none
+msgid "No grain"
+msgstr "بلا عرق"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_search
+msgid "Not yet produced"
+msgstr "لم يُنتج بعد"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_option__value_type__integer
+msgid "Number"
+msgstr "رقم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تحتاج إجراءً"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل الفاشلة التسليم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__condition_expr
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__condition_expr
+msgid "Only When"
+msgstr "فقط عندما"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "Only a confirmed cabinet that has not already been revised can be revised. %(cabinet)s is %(state)s."
+msgstr "لا تُراجع إلا خزانة مؤكدة لم تُراجع من قبل. و%(cabinet)s حالتها %(state)s."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__board_id
+msgid "Only when the role above is a particular board."
+msgstr "فقط عندما يكون الدور أعلاه لوحاً محدداً."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__open
+msgid "Open shelf unit"
+msgstr "وحدة رفوف مفتوحة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__option_id
+msgid "Option"
+msgstr "خيار"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__option_summary
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__option_value_ids
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__option_ids
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Options"
+msgstr "الخيارات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__overhead_amount
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__overhead_amount
+msgid "Overhead"
+msgstr "المصاريف غير المباشرة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__overhead_pct_snapshot
+msgid "Overhead %"
+msgstr "النفقات غير المباشرة ٪"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__panel_area_m2
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__panel_area_m2
+msgid "Panel area (m²)"
+msgstr "مساحة البانلات (م٢)"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__part_ids
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__part_template_ids
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Panels"
+msgstr "البانلات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__position_label
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Position"
+msgstr "الموقف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__price_subtotal
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Price"
+msgstr "السعر"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "Pricing"
+msgstr "التسعير"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet__state__produced
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_run__state__produced
+msgid "Produced"
+msgstr "منتَج"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type__product_tmpl_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__project_id
+msgid "Project"
+msgstr "المشروع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__quantity
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "Quantities"
+msgstr "الكميات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__qty
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__qty
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__qty_expr
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__qty_expr
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__rail
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__rail
+msgid "Rail"
+msgstr "رباط"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__reference
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.report_kitchen_spec_sheet
+msgid "Rev"
+msgstr "مراجعة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_form
+msgid "Revise"
+msgstr "مراجعة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__revision
+msgid "Revision"
+msgstr "المراجعة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__edge_w2_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__edge_w2_id
+msgid "Right edge"
+msgstr "الحرف الأيمن"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__role
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__sequence
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__shelf
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__shelf
+msgid "Shelf"
+msgstr "رف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type__code
+msgid "Short identifier used in a panel's label and in the run's position references."
+msgstr "رمز قصير يُستخدم في ملصق البانل وفي مراجع المواقع داخل الصف."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__side
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__side
+msgid "Side"
+msgstr "جنب"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.actions.act_window,help:pc_kitchen_cabinet.action_kitchen_run
+msgid "Start a kitchen"
+msgstr "ابدأ مطبخاً"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__state
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet__state__superseded
+msgid "Superseded"
+msgstr "مُستبدل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__superseded_by_id
+msgid "Superseded by"
+msgstr "استُبدل بـ"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__supersedes_id
+msgid "Supersedes"
+msgstr "يستبدل"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__tall
+msgid "Tall unit"
+msgstr "خزانة عمودية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.constraint,message:pc_kitchen_cabinet.constraint_kitchen_cabinet_type_code_unique
+msgid "That cabinet type code is already in use. A code appears on every panel label, so two types cannot share one."
+msgstr "رمز نوع الخزانة هذا مستخدم بالفعل. والرمز يظهر على ملصق كل بانل، فلا يمكن أن يتشارك نوعان رمزاً واحداً."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.constraint,message:pc_kitchen_cabinet.constraint_kitchen_cabinet_type_option_code_unique_per_type
+msgid "That option code is already on this cabinet type. An expression resolves opt.<code> to one value, so a code appears once."
+msgstr "رمز الخيار هذا موجود بالفعل على نوع الخزانة. والمعادلة تحوّل opt.<code> إلى قيمة واحدة، فالرمز يظهر مرة واحدة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "The %(dimension)s is %(value)s mm, and %(type)s is built between %(low)s and %(high)s mm. Change the %(dimension)s, or pick a type that goes that far."
+msgstr "%(dimension)s يساوي %(value)s مم، و%(type)s يُصنع بين %(low)s و%(high)s مم. عدّل %(dimension)s، أو اختر نوعاً يبلغ هذا الحد."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__reference
+msgid "The code every cut panel's label carries."
+msgstr "الرمز الذي يحمله ملصق كل بانل مقطوع."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__standard_id
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__standard_id
+msgid "The house rules every cabinet in this run is built to."
+msgstr "القواعد المعتمدة التي تُبنى عليها كل خزانة في هذا الصف."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__code
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__code
+msgid "The name an expression uses: a row writing opt.shelves needs an option whose code is shelves."
+msgstr "الاسم الذي تستخدمه المعادلة: الصف الذي يكتب opt.shelves يحتاج خياراً رمزه shelves."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__option_summary
+msgid "The options in words, as they read on the customer's specification."
+msgstr "الخيارات بالكلمات، كما تُقرأ في مواصفات العميل."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__overhead_pct_snapshot
+msgid "The standard's overhead as it stood when this cabinet was configured. Frozen with the rates, for the same reason."
+msgstr "نسبة النفقات غير المباشرة كما كانت عند إعداد هذه الخزانة. مُثبّتة مع الأسعار، للسبب نفسه."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__labour_rate_snapshot
+msgid "The standard's rate as it stood when this cabinet was configured."
+msgstr "أجر المعيار كما كان عند إعداد هذه الخزانة."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/run.py:0
+msgid "There are no cabinets in this run yet. Add them on the Cabinets tab first."
+msgstr "لا توجد خزائن في هذا الصف بعد. أضفها في تبويب الخزائن أولاً."
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "This run has no active construction standard. Set one on the run before configuring: every panel size is measured from it."
+msgstr "لا يوجد لهذا الصف معيار تصنيع نشط. اضبط معياراً على الصف قبل الإعداد: فكل مقاس بانل يُقاس منه."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__toe_kick
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__toe_kick
+msgid "Toe kick"
+msgstr "قاعدة سفلية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_part__role__top
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_part__role__top
+msgid "Top"
+msgstr "سطح"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__price_total
+msgid "Total price"
+msgstr "إجمالي السعر"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_hardware__type_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__type_id
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__type_id
+msgid "Type"
+msgstr "النوع"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_hardware__unit_cost
+msgid "Unit cost"
+msgstr "تكلفة الوحدة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__price_unit
+msgid "Unit price"
+msgstr "سعر الوحدة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_option_value__value_type
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_option__value_type
+msgid "Value Type"
+msgstr "نوع القيمة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type__category__wall
+msgid "Wall unit"
+msgstr "خزانة علوية"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__name
+msgid "What the shop calls this kitchen, e.g. the flat or the room."
+msgstr "ما يسمي المصنع به هذا المطبخ، مثل الشقة أو الغرفة."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet__position_label
+msgid "Where it goes on the wall, as the fitters read it: B1, W3."
+msgstr "موقعها على الجدار كما يقرأه الفنيون: B1، W3."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_run__project_id
+msgid "Where this kitchen's hours and costs are collected."
+msgstr "المشروع الذي تُجمع فيه ساعات هذا المطبخ وتكاليفه."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,help:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__board_role
+msgid "Which of the cabinet's chosen boards this panel is cut from, so one type serves every material combination."
+msgstr "من أي لوح من ألواح الخزانة المختارة يُقطع هذا البانل، فيخدم النوع الواحد كل تركيبات المواد."
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__blocker_html
+msgid "Why this cannot be configured yet"
+msgstr "ما يمنع إعداد هذه الخزانة"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_run__blocker_html
+msgid "Why this run cannot be confirmed yet"
+msgstr "ما يمنع تأكيد هذا الصف"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_type_part__width_expr
+msgid "Width"
+msgstr "العرض"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet__width
+#: model:ir.model.fields,field_description:pc_kitchen_cabinet.field_kitchen_cabinet_part__width_mm
+msgid "Width (mm)"
+msgstr "العرض (مم)"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: pc_kitchen_cabinet
+#: model:ir.model.fields.selection,name:pc_kitchen_cabinet.selection__kitchen_cabinet_type_option__value_type__boolean
+msgid "Yes / No"
+msgstr "نعم / لا"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "and the grain has to run along the panel, so it cannot be turned"
+msgstr "واتجاه العرق يجب أن يسير بطول البانل، فلا يمكن تدويره"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "back"
+msgstr "الظهر"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "back board"
+msgstr "لوح الظهر"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "carcass board"
+msgstr "لوح الهيكل"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid "depth"
+msgstr "العمق"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "e.g. 45 + opt.doors * 10"
+msgstr "مثال: 45 + opt.doors * 10"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "e.g. Base Unit, 1 Door"
+msgstr "مثال: خزانة سفلية، باب واحد"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_run_form
+msgid "e.g. Flat 3, kitchen"
+msgstr "مثال: شقة ٣، المطبخ"
+
+#. module: pc_kitchen_cabinet
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_cabinet.view_kitchen_cabinet_type_form
+msgid "e.g. base_1door"
+msgstr "مثال: base_1door"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "either way up"
+msgstr "بأي من الاتجاهين"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "front"
+msgstr "الواجهة"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+msgid "front board"
+msgstr "لوح الواجهة"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+msgid "height"
+msgstr "الارتفاع"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "length"
+msgstr "الطول"
+
+#. module: pc_kitchen_cabinet
+#. odoo-python
+#: code:addons/pc_kitchen_cabinet/models/cabinet.py:0
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type.py:0
+#: code:addons/pc_kitchen_cabinet/models/cabinet_type_part.py:0
+msgid "width"
+msgstr "العرض"
+

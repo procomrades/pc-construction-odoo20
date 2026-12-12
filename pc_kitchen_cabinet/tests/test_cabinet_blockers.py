@@ -16,14 +16,19 @@ class TestCabinetBlockers(KitchenCabinetCommon):
 
     def test_configuring_without_an_active_standard_is_refused(self):
         self.env.ref('pc_kitchen_catalog.standard_house_18mm').active = False
+        cabinet = self._cabinet(self.base_1door)
         with self.assertRaises(UserError) as caught:
-            self._cabinet(self.base_1door).action_configure()
+            # In English on purpose: this system runs in ar_001, and once the
+            # catalogues are built the refusal comes out in Arabic. A test
+            # that reads the displayed sentence has to say which language it
+            # is reading, or it passes only until the translation lands.
+            cabinet.with_context(lang='en_US').action_configure()
         self.assertIn('construction standard', str(caught.exception).lower())
 
     def test_a_width_outside_the_types_bounds_is_refused(self):
         cab = self._cabinet(self.base_1door, width=2000)
-        self.assertTrue(
-            any('width' in s.lower() for s in cab._configure_blockers()))
+        blockers = cab.with_context(lang='en_US')._configure_blockers()
+        self.assertTrue(any('width' in s.lower() for s in blockers))
 
     def test_a_missing_carcass_board_is_refused(self):
         self.assertTrue(self._cabinet(

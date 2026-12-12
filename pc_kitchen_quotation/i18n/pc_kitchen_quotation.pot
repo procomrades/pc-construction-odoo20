@@ -1,0 +1,98 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pc_kitchen_quotation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261021\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 18:50+0000\n"
+"PO-Revision-Date: 2026-12-12 18:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: pc_kitchen_quotation
+#. odoo-python
+#: code:addons/pc_kitchen_quotation/models/kitchen_run.py:0
+msgid ""
+"%(run)s is not on a quotation yet. Choose one in the Quotation field first."
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__kitchen_cabinet_id
+msgid "Cabinet"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_kitchen_run__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_kitchen_run__id
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order__id
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.module.module,shortdesc:base.module_pc_kitchen_quotation
+msgid "Kitchen Quotations (عروض أسعار المطابخ)"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model,name:pc_kitchen_quotation.model_kitchen_run
+msgid "Kitchen run"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order__kitchen_run_ids
+msgid "Kitchen runs"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_sale_order__kitchen_run_count
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_quotation.view_order_form_kitchen
+msgid "Kitchens"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_quotation.view_kitchen_run_form_quotation
+msgid "Push to Quotation"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,field_description:pc_kitchen_quotation.field_kitchen_run__order_id
+msgid "Quotation"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.module.module,summary:base.module_pc_kitchen_quotation
+msgid "Quote a configured kitchen run on a sale order, one line per cabinet"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model,name:pc_kitchen_quotation.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model,name:pc_kitchen_quotation.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,help:pc_kitchen_quotation.field_sale_order_line__kitchen_cabinet_id
+msgid "The configured cabinet this line was priced from."
+msgstr ""
+
+#. module: pc_kitchen_quotation
+#: model:ir.model.fields,help:pc_kitchen_quotation.field_kitchen_run__order_id
+msgid "The quotation this kitchen is priced on."
+msgstr ""

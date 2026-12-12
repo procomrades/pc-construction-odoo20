@@ -1,0 +1,103 @@
+# Arabic (ar_001) for pc_kitchen_billing_link.
+# Built by setup/i18n/build_ar.py from ar_terms.py and ar_descriptions.py -
+# edit those, not this file.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid "%(item)s already has %(certified)s certified to the customer, so its rate is fixed. Raise a variation for the change instead of repricing the item the customer has already been billed at."
+msgstr "%(item)s معتمد منه %(certified)s للعميل، فسعره ثابت. ارفع أمر تغيير للتعديل بدلاً من إعادة تسعير بند سبق أن فُوتر للعميل عليه."
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid "%(run)s has %(count)s cabinet(s) that are still drafts, so it has no price yet. Press Configure All first."
+msgstr "%(run)s فيه %(count)s خزانة ما زالت مسودة، فلا سعر له بعد. اضغط إعداد الكل أولاً."
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid "%(run)s is not on a BoQ item yet. Choose one in the BoQ item field first."
+msgstr "%(run)s ليس على بند جدول كميات بعد. اختر بنداً في حقل بند جدول الكميات أولاً."
+
+#. module: pc_kitchen_billing_link
+#. odoo-python
+#: code:addons/pc_kitchen_billing_link/models/kitchen_run.py:0
+msgid "%(run)s is priced on quotation %(order)s and on BoQ item %(item)s. A kitchen is quoted once, on one document: a run on both is invoiced twice, once by the order and once by the payment certificate, and each document is correct on its own terms so nothing downstream notices. Clear one of them first."
+msgstr "%(run)s مُسعّر على عرض السعر %(order)s وعلى بند جدول الكميات %(item)s. المطبخ يُسعّر مرة واحدة على مستند واحد: والصف الموجود على الاثنين يُفوتر مرتين، مرة بأمر البيع ومرة بشهادة الدفع، وكل مستند صحيح بمعاييره فلا ينتبه أحد لاحقاً. امسح أحدهما أولاً."
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__boq_line_id
+msgid "BoQ item"
+msgstr "بند جدول الكميات"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model,name:pc_kitchen_billing_link.model_construction_contract
+msgid "Construction Contract"
+msgstr "عقد مقاولة"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__contract_id
+msgid "Contract"
+msgstr "العقد"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__display_name
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__id
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_kitchen_run__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.module.module,shortdesc:base.module_pc_kitchen_billing_link
+msgid "Kitchen Runs on a Contract BoQ (المطابخ على جدول الكميات)"
+msgstr "المطابخ على جدول الكميات"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model,name:pc_kitchen_billing_link.model_kitchen_run
+msgid "Kitchen run"
+msgstr "صف مطبخ"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__kitchen_run_ids
+msgid "Kitchen runs"
+msgstr "صفوف المطابخ"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,field_description:pc_kitchen_billing_link.field_construction_contract__kitchen_run_count
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_billing_link.view_construction_contract_form_kitchen
+msgid "Kitchens"
+msgstr "المطابخ"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.module.module,summary:base.module_pc_kitchen_billing_link
+msgid "Price a configured kitchen run as a construction contract BoQ item, and refuse a run attached to two documents"
+msgstr "تسعير صف مطبخ مُعدّ كبند في جدول كميات عقد إنشائي، ورفض صف مرتبط بمستندين"
+
+#. module: pc_kitchen_billing_link
+#: model_terms:ir.ui.view,arch_db:pc_kitchen_billing_link.view_kitchen_run_form_boq
+msgid "Push to BoQ"
+msgstr "ترحيل إلى جدول الكميات"
+
+#. module: pc_kitchen_billing_link
+#: model:ir.model.fields,help:pc_kitchen_billing_link.field_kitchen_run__boq_line_id
+msgid "The contract item this kitchen is priced against."
+msgstr "بند العقد الذي سُعّر عليه هذا المطبخ."
+
