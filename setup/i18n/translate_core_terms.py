@@ -59,9 +59,28 @@ OURS = ('pc_', 'tk_construction_management')
 
 
 def is_arabic(text):
+    """Does this read as Arabic rather than as English.
+
+    A majority test, for deciding whether a *source* term needs translating
+    at all. Not for deciding whether a translation has been written - see
+    ``has_arabic``.
+    """
     arabic = sum('؀' <= ch <= 'ۿ' for ch in text or '')
     latin = sum(ch.isascii() and ch.isalpha() for ch in text or '')
     return arabic > latin
+
+
+def has_arabic(text):
+    """Has a translation been written here.
+
+    Any Arabic character is enough, and the majority test is wrong for this:
+    `ملف PDF` and `رمز BIC/SWIFT` are finished translations that keep an
+    acronym, so they hold more Latin letters than Arabic ones. Judging them
+    by majority marked them untranslated and rewrote the same 32 records on
+    every run - the script never settled, and the run's own report said 32
+    terms "now Arabic" each time.
+    """
+    return any('؀' <= ch <= 'ۿ' for ch in text or '')
 
 
 def _unquote(raw):
@@ -157,7 +176,17 @@ def run(env):
         ('ir.actions.act_window', 'name', ar_core_terms.ACTIONS, 'action'),
         ('ir.model', 'name', ar_core_terms.MODELS, 'model'),
         ('ir.model.fields', 'field_description', ar_core_terms.FIELDS, 'field'),
+        # A selection value is the most visible layer of the three: it is what
+        # a person picks in a dropdown, not something they only read.
+        ('ir.model.fields.selection', 'name', ar_core_terms.SELECTION,
+         'selection'),
+        ('ir.actions.server', 'name', ar_core_terms.SERVER_ACTIONS, 'servact'),
+        ('ir.actions.report', 'name', ar_core_terms.REPORTS, 'report'),
     )
+
+    mine = {}
+    for _model, _field, _dict, _label in targets:
+        mine.update(_dict)
 
     total = {}
     for model, field, fallback, label in targets:
@@ -167,7 +196,7 @@ def run(env):
         env.cr.execute(
             f"""SELECT id,
                        {field} ->> 'en_US',
-                       coalesce({field} ->> 'ar_001', {field} ->> 'en_US')
+                       {field} ->> 'ar_001'
                   FROM {table}
                  WHERE coalesce({field} ->> 'ar_001', {field} ->> 'en_US') ~ '[A-Za-z]'"""
         )
@@ -176,8 +205,15 @@ def run(env):
 
         done = ours_count = deliberate = 0
         unknown = {}
-        for rec_id, source, shown in rows:
-            if is_arabic(shown or ''):
+        for rec_id, source, arabic_value in rows:
+            # Already translated, acronym or not. Read the ar_001 column
+            # itself rather than what the record displays: coalescing to
+            # en_US cannot tell "no translation" from "translated to a term
+            # that keeps a Latin acronym".
+            if has_arabic(arabic_value):
+                continue
+            # Source already in Arabic, which ours are: nothing to do.
+            if arabic_value is None and is_arabic(source or ''):
                 continue
             if (owner.get(rec_id) or '').startswith(OURS):
                 ours_count += 1
@@ -185,10 +221,15 @@ def run(env):
             source = (source or '').strip()
             if not source:
                 continue
-            if source in ar_core_terms.SKIP:
+            if ar_core_terms.skips(source):
                 deliberate += 1
                 continue
-            arabic = upstream.get(source) or ours.get(source) or fallback.get(source)
+            # The target's own dict first, then every other one: a term is the
+            # same word whatever record carries it. "Salary Increase" is an
+            # action title and a selection value, and translating it twice is
+            # how the two drift apart.
+            arabic = (upstream.get(source) or ours.get(source)
+                      or fallback.get(source) or mine.get(source))
             if not arabic:
                 unknown[source] = unknown.get(source, 0) + 1
                 continue

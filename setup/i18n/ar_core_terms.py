@@ -1389,3 +1389,378 @@ FIELDS["Wip Move"] = "حركة الإنتاج تحت التشغيل"
 FIELDS["Workorder Properties"] = "خصائص أمر العمل"
 
 SKIP |= {'employee_cost'}  # export artifact, not a label
+
+
+# ---------------------------------------------------------------------------
+# Identifiers matched by shape rather than listed one by one.
+#
+# A selection value is often not a phrase at all: an IANA timezone, an EU VAT
+# exemption code, a paper size with its dimensions, a day-count convention, a
+# country's own tax-identifier scheme, a technical model or field-type name.
+# Translating these does not make the system more Arabic, it breaks it -
+# `Africa/Abidjan` is the value timezone selection matches on, and there are
+# 585 of them in one dropdown.
+#
+# `skips(term)` is the one place that decides. It answers "is this an
+# identifier rather than something a person reads as words".
+# ---------------------------------------------------------------------------
+
+import re as _re
+
+SKIP_PATTERNS = (
+    # IANA timezones: the stored value, not a label. 585 of them.
+    r'^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Brazil|Canada'
+    r'|Chile|Etc|Europe|Indian|Mexico|Pacific|US)/',
+    r'^(GMT|UTC|UCT|Zulu|CET|EET|MET|WET|EST|MST|HST|CST6CDT|EST5EDT'
+    r'|MST7MDT|PST8PDT|NZ|GB|Eire|Iceland|Israel|Japan|Cuba|Egypt|Hongkong'
+    r'|Iran|Jamaica|Kwajalein|Libya|Navajo|Poland|Portugal|PRC|ROC|ROK'
+    r'|Singapore|Turkey|W-SU|Universal|Greenwich)',
+    # EU and French VAT exemption reason codes, verbatim from the standard.
+    r'^VATEX-',
+    # Paper formats carry their own dimensions: "A4  0   210 x 297 mm".
+    r'[\d.]+ x [\d.]+ mm',
+    # Day-count conventions: 30E/360, A/365F, A/A ISDA.
+    r'^\d*[A-Z]?/\d+[A-Z]?( (ISDA|AFB))?$',
+    r'^A/A( (ISDA|AFB))?$',
+    # PEPPOL party-identifier schemes: "Belgian VAT", "Swiss VAT".
+    r'^[A-Z][A-Za-z ]* VAT$',
+    # Technical model and field-type names used as selection values.
+    r'^(ir|res|mail|stock|account|product)\.[a-z_.]+$',
+    r'^[a-z][a-z0-9_]*$',
+    r'^[a-z][a-z0-9_]*\.[a-z0-9_]+$',
+)
+
+# Named identifiers: schemes, standards, formats, institutions and products.
+# Each is somebody's registered name, so it is written as that name.
+SKIP |= {
+    # e-invoicing profiles and party-identifier schemes
+    'AS2 exchange', 'Australia (BIS Billing 3.0 A-NZ)', 'Australia ABN',
+    'Austria UID', 'Austria VOKZ', 'Belgian Company Registry',
+    'Business Registers Network', 'CLABE', 'Codice Fiscale',
+    'Codice Univoco Unit\u00e0 Organizzativa iPA', 'DUNS Number',
+    'Denmark CVR', 'Denmark P', 'Denmark SE',
+    'Directorates of the European Commission', 'EAN Location Code',
+    'EU Standard (Peppol Bis 3.0)', 'Estonia Company code',
+    'European (RF83INV202400001)', 'Finland LY-tunnus', 'Finland OVT code',
+    'France (FacturX)', 'France FRCTC Electronic Address',
+    'France Register of legal persons', 'France SIRENE', 'France SIRET',
+    'German Electronic Business Address', 'Germany (XRechnung)',
+    'Germany Leitweg-ID', 'GS1 identification keys', 'Iceland Kennitala',
+    'Indirizzo di Posta Elettronica Certificata', 'Italia FTI',
+    'Italia Partita IVA', 'Japan IIN', 'Japan SST',
+    'Kennziffer des Unternehmensregisters',
+    'Latvia Unified registration number', 'Lithuania JAK',
+    'Netherlands (NLCIUS)', 'Netherlands KvK', 'Netherlands OIN',
+    'Nigeria Tax Identification', 'Norway Org.nr.',
+    'O.F.T.P. (ODETTE File Transfer Protocol)',
+    'SECETI Object Identifiers', 'SIA Object Identifiers',
+    'SK Tax identification number (DI\u010c)', 'S.W.I.F.T',
+    'Singapore (BIS Billing 3.0 SG)', 'Singapore UEN', 'Sweden Org.nr.',
+    'Swiss UIDB', 'UBL.BE party identifier', 'USA EIN',
+    # barcode and index types
+    'B-tree', 'B-tree, excluding nulls', 'Barcode 1D', 'EAN-13', 'EAN-8',
+    'GS1-128', 'Trigram', 'UPC-A',
+    # products, services and fonts
+    'Dymo', 'Gmail', 'Mercado Pago', 'Outlook', 'PayPal', 'Razorpay',
+    'Stripe', 'Whatsapp', 'xe.com', 'Lato', 'Noto Sans Mono', 'Open Sans',
+    'Oswald', 'Raleway', 'Roboto', 'Tajawal', 'Trapez',
+    # Odoo's own easter egg, in French, about a pancake flying to Toronto.
+    'La r\u00e9ponse D',
+    "Qu'est-ce qu'il fout ce maudit pancake, tabernacle ?",
+    "Qu'il n'est pas arriv\u00e9 \u00e0 Toronto",
+    "Qu'il \u00e9tait suppos\u00e9 arriver \u00e0 Toronto",
+    # shift patterns and units written as figures
+    '2 x 7', '4 x 12', '4 x 7', 'kW',
+}
+
+
+def skips(term):
+    """True when the term is an identifier, not words a person reads.
+
+    An explicit translation always wins over a pattern. `^[A-Z][A-Za-z ]* VAT$`
+    is meant for the PEPPOL schemes ("Belgian VAT") and it also matches the
+    real field label "Not Subject to VAT", so the dicts are consulted first:
+    a term somebody has deliberately translated is not an identifier.
+    """
+    if term in SKIP:
+        return True
+    if term in ACTIONS or term in MODELS or term in FIELDS:
+        return False
+    if term in SELECTION or term in SERVER_ACTIONS or term in REPORTS:
+        return False
+    return any(_re.search(pattern, term) for pattern in SKIP_PATTERNS)
+
+# Uppercase technology and standard names the lowercase pattern misses.
+SKIP |= {
+    'HTML', 'MCP', 'PDF', 'PDF (Wkhtmltopdf)', 'QR Code', 'QWeb', 'RPC',
+    'ZPL', 'Writer', 'Legal Entity Identifier (LEI)',
+}
+
+
+# ---------------------------------------------------------------------------
+# Selection values, server actions and report titles.
+#
+# A selection value is what a person picks in a dropdown, so it
+# is the most visible layer of all - and the one most mixed up
+# with identifiers, which `skips()` filters out by shape.
+# ---------------------------------------------------------------------------
+
+SELECTION = {
+    "Advanced Edit": "تحرير متقدم",
+    "All Activities": "كل الأنشطة",
+    "All the events": "كل الأحداث",
+    "Always Present": "حاضر دائمًا",
+    "Always in rotation": "في التناوب دائمًا",
+    "Assistant": "المساعد",
+    "At Home": "في المنزل",
+    "At Office": "في المكتب",
+    "At Other": "في مكان آخر",
+    "At Sales price": "بسعر البيع",
+    "Billed not received": "مفوتر غير مستلم",
+    "Boolean": "منطقي",
+    "Bubble": "فقاعي",
+    "By Days": "حسب الأيام",
+    "By Duration": "حسب المدة",
+    "By Full Months": "حسب الأشهر الكاملة",
+    "By HR Responsible": "حسب مسؤول الموارد البشرية",
+    "By HR Responsible and Time Off Approver":
+        "حسب مسؤول الموارد البشرية ومعتمد الإجازات",
+    "By Months": "حسب الأشهر",
+    "By Rate": "حسب المعدل",
+    "By Time Off Approver": "حسب معتمد الإجازات",
+    "CNG": "غاز طبيعي مضغوط",
+    "Calendar Days": "أيام تقويمية",
+    "Calendar Members Only": "أعضاء التقويم فقط",
+    "Capped Wage": "الأجر بعد السقف",
+    "Compact": "مُدمج",
+    "Computed in current payslip": "يُحسب في قسيمة الراتب الحالية",
+    "Contract End": "نهاية العقد",
+    "Contract Start": "بداية العقد",
+    "Convert & Merge with Opportunities": "التحويل والدمج مع الفرص",
+    "Create, Delete": "إنشاء، حذف",
+    "Create, Read": "إنشاء، قراءة",
+    "Create, Read, Delete": "إنشاء، قراءة، حذف",
+    "Create, Read, Update": "إنشاء، قراءة، تعديل",
+    "Create, Read, Update, Delete": "إنشاء، قراءة، تعديل، حذف",
+    "Create, Update": "إنشاء، تعديل",
+    "Create, Update, Delete": "إنشاء، تعديل، حذف",
+    "Custom Demand": "طلب مخصص",
+    "Custom Hours": "ساعات مخصصة",
+    "Database non active": "قاعدة البيانات غير نشطة",
+    "Dirty": "يحتاج إعادة حساب",
+    "Done transcribing": "انتهى التحويل إلى نص",
+    "Dynamic User": "مستخدم ديناميكي",
+    "Electronic mail": "بريد إلكتروني",
+    "Employee (Through a Payslip)": "الموظف (عبر قسيمة راتب)",
+    "Employee (Through a Purchase Receipt)": "الموظف (عبر إيصال شراء)",
+    "End of the Month": "نهاية الشهر",
+    "End of the Quarter": "نهاية الربع",
+    "End of the Year": "نهاية السنة",
+    "Error, could not transcribe": "خطأ، تعذّر التحويل إلى نص",
+    "Exceed": "تجاوز",
+    "Expiring Contract": "عقد قارب على الانتهاء",
+    "Expiring Work Permit": "إذن عمل قارب على الانتهاء",
+    "File Transfer Protocol": "بروتوكول نقل الملفات",
+    "From Quotation": "من عرض السعر",
+    "Full Wage": "الأجر الكامل",
+    "Generate images inside the media manager": "توليد الصور داخل مدير الوسائط",
+    "Group Chat": "محادثة جماعية",
+    "If Result is not zero": "إذا كانت النتيجة غير صفرية",
+    "In amount": "بالمبلغ",
+    "In percentage": "بالنسبة المئوية",
+    "In rotation, with a limit": "في التناوب، بحد أقصى",
+    "Indian Grouping": "التجميع الهندي",
+    "Input Value": "القيمة المدخلة",
+    "Invisible": "مخفي",
+    "Invoiced not delivered": "مفوتر غير مسلّم",
+    "Invoices to be issued": "فواتير بانتظار الإصدار",
+    "Less than": "أقل من",
+    "Lost (Reset)": "خسارة (إعادة تعيين)",
+    "Manual Only": "يدوي فقط",
+    "Matching rule": "قاعدة المطابقة",
+    "Message Post Source": "مصدر نشر الرسالة",
+    "Messaging": "المراسلة",
+    "Newest first": "الأحدث أولًا",
+    "Next Payslip": "قسيمة الراتب التالية",
+    "No depreciation": "بلا إهلاك",
+    "Non Technical": "غير تقني",
+    "None (Paid by Company)": "لا شيء (تدفعه الشركة)",
+    "Not Applicable": "غير منطبق",
+    "Occurrences": "التكرارات",
+    "Oldest first": "الأقدم أولًا",
+    "On Order Confirmation": "عند تأكيد الأمر",
+    "On a periodic basis": "على أساس دوري",
+    "On invoice validation": "عند تصديق الفاتورة",
+    "Out of rotation": "خارج التناوب",
+    "Own Activities": "أنشطتي",
+    "PDF generation error": "خطأ في توليد PDF",
+    "Payroll Start Date": "تاريخ بداية الرواتب",
+    "Payslip to be corrected": "قسيمة راتب بانتظار التصحيح",
+    "Percentage of transaction": "نسبة من الحركة",
+    "Periodic (at closing)": "دوري (عند الإغلاق)",
+    "Perpetual (at invoicing)": "مستمر (عند الفوترة)",
+    "Read, Delete": "قراءة، حذف",
+    "Read, Update": "قراءة، تعديل",
+    "Read, Update, Delete": "قراءة، تعديل، حذف",
+    "Reference Schedule": "الجدول المرجعي",
+    "Reminder Responsible": "مسؤول التذكير",
+    "Restriction": "تقييد",
+    "Reviewed, Submitted": "مُراجع، مُقدَّم",
+    "Reviewed, Submitted, Paid": "مُراجع، مُقدَّم، مدفوع",
+    "Semi-Automatic": "نصف تلقائي",
+    "Shared Calendar Members Only": "أعضاء التقويم المشترك فقط",
+    "Specific": "محدد",
+    "Specific Role": "دور محدد",
+    "Subcontracting RFQ": "طلب عرض سعر للتعاقد من الباطن",
+    "Team members and invited portal users":
+        "أعضاء الفريق ومستخدمو البوابة المدعوون",
+    "Team members only": "أعضاء الفريق فقط",
+    "To compute in next payslip": "يُحسب في قسيمة الراتب التالية",
+    "Update, Delete": "تعديل، حذف",
+    "Waiting for Answer": "بانتظار الإجابة",
+    "Waiting for Child Session": "بانتظار الجلسة الفرعية",
+    "Waiting for Client Result": "بانتظار نتيجة العميل",
+    "Waiting for Confirmation": "بانتظار التأكيد",
+    "Waiting for External Result": "بانتظار نتيجة خارجية",
+    "Waiting for Model": "بانتظار النموذج",
+    "When reaching this stage": "عند الوصول إلى هذه المرحلة",
+    "X.400 address for mail text": "عنوان X.400 لنص البريد",
+    "Z - Zero rated goods": "Z - سلع بنسبة صفر",
+    "[BG] Bulgaria National Bank": "[BG] البنك الوطني البلغاري",
+    "[BH] Central Bank of Bahrain": "[BH] مصرف البحرين المركزي",
+    "[BR] Central Bank of Brazil": "[BR] البنك المركزي البرازيلي",
+    "[CA] Bank of Canada": "[CA] بنك كندا",
+    "[CH] Federal Tax Administration of Switzerland":
+        "[CH] الإدارة الضريبية الفيدرالية السويسرية",
+    "[CL] Central Bank of Chile via mindicador.cl":
+        "[CL] البنك المركزي التشيلي عبر mindicador.cl",
+    "[CO] Bank of the Republic": "[CO] بنك الجمهورية",
+    "[CZ] Czech National Bank": "[CZ] البنك الوطني التشيكي",
+    "[GT] Bank of Guatemala": "[GT] بنك غواتيمالا",
+    "[HU] Magyar Nemzeti Bank": "[HU] البنك الوطني المجري",
+    "[ID] Bank Indonesia": "[ID] بنك إندونيسيا",
+    "[IT] Bank of Italy": "[IT] بنك إيطاليا",
+    "[MX] Bank of Mexico": "[MX] بنك المكسيك",
+    "[MY] Bank Negara Malaysia": "[MY] البنك المركزي الماليزي",
+    "[PE] SUNAT (replaces Bank of Peru)": "[PE] هيئة SUNAT (بدلًا من بنك بيرو)",
+    "[PL] National Bank of Poland": "[PL] البنك الوطني البولندي",
+    "[RO] National Bank of Romania": "[RO] البنك الوطني الروماني",
+    "[RS] National Bank of Serbia": "[RS] البنك الوطني الصربي",
+    "[SA] Saudi Central Bank (SAMA)": "[SA] البنك المركزي السعودي (ساما)",
+    "[SE] Sveriges Riksbank": "[SE] البنك المركزي السويدي",
+    "[SI] Bank of Slovenia": "[SI] بنك سلوفينيا",
+    "[TH] Bank of Thailand": "[TH] بنك تايلاند",
+    "[TR] Central Bank of the Republic of Türkiye":
+        "[TR] البنك المركزي لجمهورية تركيا",
+    "[UK] HM Revenue & Customs": "[UK] هيئة الإيرادات والجمارك البريطانية",
+    "[UY] Uruguayan Central Bank": "[UY] البنك المركزي الأوروغوايي",
+    "a new batch transfer": "تحويل مجمّع جديد",
+    "an existing batch transfer": "تحويل مجمّع قائم",
+    "per day": "في اليوم",
+    "the daily schedule": "الجدول اليومي",
+    "the weekly schedule": "الجدول الأسبوعي",
+}
+
+SERVER_ACTIONS = {
+    "(Un)Group lines by tax": "تجميع البنود حسب الضريبة أو إلغاء التجميع",
+    "AI Embedding: Create records embedding":
+        "التضمين الذكي: إنشاء تضمين السجلات",
+    "AI Embedding: Update deprecated embedding models":
+        "التضمين الذكي: تحديث نماذج التضمين المهجورة",
+    "AI Tool: Continue Session": "أداة ذكية: متابعة الجلسة",
+    "AI Tool: Create Audit Working File": "أداة ذكية: إنشاء ملف عمل التدقيق",
+    "AI Tool: Create Livechat Lead":
+        "أداة ذكية: إنشاء عميل محتمل من المحادثة المباشرة",
+    "AI Tool: Describe Accounting Report": "أداة ذكية: وصف التقرير المحاسبي",
+    "AI Tool: Expand Accounting Report Line":
+        "أداة ذكية: توسيع بند التقرير المحاسبي",
+    "AI Tool: Get Accounting Report Values":
+        "أداة ذكية: قراءة قيم التقرير المحاسبي",
+    "AI Tool: Get Audit Check Action Detail":
+        "أداة ذكية: تفاصيل إجراء فحص التدقيق",
+    "AI Tool: Get Livechat Lead creation parameters":
+        "أداة ذكية: معايير إنشاء عميل محتمل من المحادثة المباشرة",
+    "AI Tool: List Accounting Reports": "أداة ذكية: سرد التقارير المحاسبية",
+    "AI Tool: MCP Retrieve initial context":
+        "أداة ذكية: جلب السياق الابتدائي عبر MCP",
+    "AI Tool: Open Accounting Report": "أداة ذكية: فتح التقرير المحاسبي",
+    "AI Tool: Read Audit Checks": "أداة ذكية: قراءة فحوص التدقيق",
+    "AI Tool: Read Binary Content": "أداة ذكية: قراءة المحتوى الثنائي",
+    "AI Tool: Save Audit Cycle Findings": "أداة ذكية: حفظ ملاحظات دورة التدقيق",
+    "AI Tool: Select Accounting Report Identity":
+        "أداة ذكية: اختيار هوية التقرير المحاسبي",
+    "AI Tool: Set Working Audit File": "أداة ذكية: تعيين ملف التدقيق الجاري",
+    "AI Tool: Start Session": "أداة ذكية: بدء الجلسة",
+    "AI Web Scraper: Run Batches": "مستخرج الويب الذكي: تشغيل الدفعات",
+    "AI: Ask User Question": "الذكاء الاصطناعي: سؤال المستخدم",
+    "Account: Inventory Valuation Closing": "المحاسبة: إغلاق تقييم المخزون",
+    "Add Payslip Adjustments": "إضافة تسويات قسيمة الراتب",
+    "Add a Payment Method": "إضافة طريقة دفع",
+    "Audit Custom Target": "هدف تدقيق مخصص",
+    "Company Form": "نموذج الشركة",
+    "Create Payslip Adjustment": "إنشاء تسوية قسيمة راتب",
+    "Discuss: sync channel last interest":
+        "المحادثات: مزامنة آخر اهتمام بالقناة",
+    "Download Attachments": "تنزيل المرفقات",
+    "Edit in Spreadsheet": "التحرير في الجدول الحسابي",
+    "End of Collaboration": "نهاية التعاون",
+    "Explain Analyze": "شرح خطة التنفيذ",
+    "Generate Meal Vouchers Report": "توليد تقرير بدل الوجبات",
+    "Generate PDF": "توليد PDF",
+    "HR: Apply employee departures": "الموارد البشرية: تطبيق مغادرات الموظفين",
+    "Location Barcode (PDF)": "باركود الموقع (PDF)",
+    "Location Barcode (ZPL)": "باركود الموقع (ZPL)",
+    "Mail: End polls": "البريد: إنهاء الاستطلاعات",
+    "Mark as Confirmed": "تعليم كمؤكد",
+    "Payment: Run Post-processing": "الدفع: تشغيل المعالجة اللاحقة",
+    "Payment: Run Processing": "الدفع: تشغيل المعالجة",
+    "Payroll: Generate payrun for employee types with auto post":
+        "الرواتب: توليد دورة الرواتب لأنواع الموظفين ذوي النشر التلقائي",
+    "Payroll: Warning Email Alert": "الرواتب: تنبيه بالبريد",
+    "Process Automatic Reminders": "معالجة التذكيرات التلقائية",
+    "Resource: Clean up calendar attendances": "الموارد: تنظيف حضور التقويم",
+    "Skills: Add an activity to employees with missing or expiring certifications":
+        "المهارات: إضافة نشاط للموظفين الذين تنقصهم شهادات أو قاربت على الانتهاء",
+    "Start Pay Run": "بدء دورة الرواتب",
+    "Time Off: Generate Public Holidays": "الإجازات: توليد العطل الرسمية",
+    "Time Off: Process daily time rules": "الإجازات: معالجة قواعد الوقت اليومية",
+    "Time Off: Process weekly time rules":
+        "الإجازات: معالجة قواعد الوقت الأسبوعية",
+    "Time off Analysis by Employee and Time Type":
+        "تحليل الإجازات حسب الموظف ونوع الوقت",
+    "Try to reconcile automatically your transactions":
+        "محاولة تسوية حركاتك تلقائيًا",
+    "Unmatch": "إلغاء المطابقة",
+}
+
+REPORTS = {
+    "Print Reminder Letter": "طباعة خطاب التذكير",
+    "Product Labels (Dymo)": "ملصقات المنتجات (Dymo)",
+    "Product Labels (PDF)": "ملصقات المنتجات (PDF)",
+}
+
+# Found on the second pass, once selection values were being written.
+SELECTION.update({
+    "CSV File": "ملف CSV",
+    "EAN-13 to UPC-A": "من EAN-13 إلى UPC-A",
+    "UPC-A to EAN-13": "من UPC-A إلى EAN-13",
+    "Gmail OAuth Authentication": "مصادقة Gmail عبر OAuth",
+    "Outlook OAuth Authentication": "مصادقة Outlook عبر OAuth",
+    "IMAP Server": "خادم IMAP",
+    "TLS (STARTTLS), encryption only": "TLS (STARTTLS)، تشفير فقط",
+})
+SERVER_ACTIONS["Download (vCard)"] = "تنزيل (vCard)"
+
+# A software licence name and an e-invoicing profile: both are names.
+SKIP |= {'Affero GPL-3', 'Germany (ZUGFeRD)'}
+
+# Manufacturing again: present only on the aluminium and kitchens companies.
+SELECTION.update({
+    "Summarize timesheet suggestions": "تلخيص اقتراحات الجدول الزمني",
+    "Theoretical time": "الوقت النظري",
+})
+SERVER_ACTIONS.update({
+    "Compare BoMs": "مقارنة قوائم المواد",
+    "Plan at Date": "التخطيط بتاريخ",
+    "Work Orders Planning Kanban": "كانبان تخطيط أوامر العمل",
+})
