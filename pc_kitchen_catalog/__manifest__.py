@@ -5,13 +5,15 @@
     'author': 'Pro Comrades',
     'website': 'https://www.procomrades.com',
     'category': 'Manufacturing',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'depends': ['pc_kw_base', 'stock'],
     'data': [
         'security/kitchen_groups.xml',
         'security/ir.access.csv',
         'data/construction_standard.xml',
+        'data/materials.xml',
         'views/construction_standard_views.xml',
+        'views/product_views.xml',
         # last: a menu can only point at an action that is already loaded.
         'views/menus.xml',
     ],
