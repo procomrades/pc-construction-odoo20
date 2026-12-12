@@ -10,10 +10,18 @@
                     <button name="action_configure_all" type="object"
                             string="Configure All" class="btn-primary"
                             invisible="state not in ('draft', 'configured')"/>
+                    <button name="action_confirm" type="object"
+                            string="Confirm" class="btn-primary"
+                            invisible="state != 'configured'"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,configured,confirmed,produced"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not blocker_html">
+                        <field name="blocker_html" widget="html" readonly="1"
+                               nolabel="1"/>
+                    </div>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="e.g. Flat 3, kitchen"/></h1>

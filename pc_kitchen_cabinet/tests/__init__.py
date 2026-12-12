@@ -1,3 +1,5 @@
 from . import test_expression
 from . import test_cabinet_type
 from . import test_cabinet_configure
+from . import test_cabinet_blockers
+from . import test_cabinet_revision

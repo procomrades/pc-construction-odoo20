@@ -10,11 +10,35 @@
                     <button name="action_configure" type="object"
                             string="Configure" class="btn-primary"
                             invisible="state not in ('draft', 'configured')"/>
+                    <button name="action_revise" type="object"
+                            string="Revise" class="btn-secondary"
+                            invisible="state != 'confirmed' or superseded_by_id"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_superseding_revision"
+                                type="object" class="oe_stat_button"
+                                icon="fa-arrow-right"
+                                invisible="not superseded_by_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Revision</span>
+                                <span class="o_stat_value">
+                                    <field name="superseded_by_id"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not blocker_html">
+                        <field name="blocker_html" widget="html" readonly="1"
+                               nolabel="1"/>
+                    </div>
                     <group>
                         <group name="cabinet_identity" string="Cabinet">
+                            <field name="revision"/>
+                            <field name="supersedes_id"
+                                   invisible="not supersedes_id"/>
                             <field name="run_id"/>
                             <field name="type_id"
                                    readonly="state in ('confirmed', 'produced', 'superseded')"/>

@@ -1,5 +1,4 @@
-from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo import fields, models
 
 
 class KitchenCabinetOptionValue(models.Model):
@@ -27,13 +26,3 @@ class KitchenCabinetOptionValue(models.Model):
     _one_value_per_option = models.UniqueIndex(
         "(cabinet_id, option_id)",
         "An option can only be set once on a cabinet.")
-
-    @api.constrains('value')
-    def _check_within_bounds(self):
-        for row in self:
-            option = row.option_id
-            if not option.min_value <= row.value <= option.max_value:
-                raise ValidationError(_(
-                    "%(option)s must be between %(low)s and %(high)s.",
-                    option=option.name, low=option.min_value,
-                    high=option.max_value))

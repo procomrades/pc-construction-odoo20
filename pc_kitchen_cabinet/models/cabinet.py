@@ -1,5 +1,7 @@
+from markupsafe import Markup, escape
+
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 from .expression import build_namespace, evaluate
 
@@ -63,6 +65,16 @@ class KitchenCabinet(models.Model):
     labour_cost = fields.Monetary(string="Labour cost", readonly=True)
     price_unit = fields.Monetary(string="Unit price", readonly=True)
 
+    revision = fields.Integer(default=1, readonly=True, copy=False)
+    supersedes_id = fields.Many2one(
+        'kitchen.cabinet', string="Supersedes", readonly=True, copy=False)
+    superseded_by_id = fields.Many2one(
+        'kitchen.cabinet', string="Superseded by", readonly=True, copy=False)
+
+    blocker_html = fields.Html(
+        string="Why this cannot be configured yet", compute='_compute_blocker_html',
+        sanitize=False)
+
     state = fields.Selection(
         [('draft', "Draft"), ('configured', "Configured"),
          ('confirmed', "Confirmed"), ('produced', "Produced"),
@@ -77,6 +89,80 @@ class KitchenCabinet(models.Model):
             label = cabinet.position_label or cabinet.type_id.code or ''
             cabinet.display_name = (
                 f"{label} {cabinet.type_id.name} {size}".strip())
+
+    def _compute_blocker_html(self):
+        """The banner above the sheet, rendering exactly what the button would
+        raise.
+
+        Not stored, and on a method of its own: a non-stored compute sharing
+        its method with stored ones makes reading it rewrite them.
+        """
+        for cabinet in self:
+            blockers = (cabinet._reconfigure_blockers()
+                        or cabinet._configure_blockers())
+            if blockers:
+                items = ''.join(f'<li>{escape(sentence)}</li>'
+                                for sentence in blockers)
+                cabinet.blocker_html = Markup(f'<ul>{items}</ul>')
+            else:
+                cabinet.blocker_html = False
+
+    def _reconfigure_blockers(self):
+        """Why this cabinet may not be configured again at all."""
+        self.ensure_one()
+        if self.state in ('draft', 'configured'):
+            return []
+        return [_(
+            "%(cabinet)s has been %(state)s, so its panels are the document "
+            "it was priced from. Press Revise to change it: that keeps this "
+            "one and starts a new revision.",
+            cabinet=self.display_name,
+            state=dict(self._fields['state'].selection)[self.state])]
+
+    def _configure_blockers(self):
+        """Plain sentences saying what is missing, in the order to fix it."""
+        self.ensure_one()
+        blockers = []
+        standard = self.standard_id
+        if not standard or not standard.active:
+            blockers.append(_(
+                "This run has no active construction standard. Set one on "
+                "the run before configuring: every panel size is measured "
+                "from it."))
+        cab_type = self.type_id
+        for label, value, low, high in (
+                (_("width"), self.width, cab_type.min_width,
+                 cab_type.max_width),
+                (_("height"), self.height, cab_type.min_height,
+                 cab_type.max_height),
+                (_("depth"), self.depth, cab_type.min_depth,
+                 cab_type.max_depth)):
+            if value < low or value > high:
+                blockers.append(_(
+                    "The %(dimension)s is %(value)s mm, and %(type)s is "
+                    "built between %(low)s and %(high)s mm. Change the "
+                    "%(dimension)s, or pick a type that goes that far.",
+                    dimension=label, value=int(value), type=cab_type.name,
+                    low=int(low), high=int(high)))
+        roles_used = set(cab_type.part_template_ids.mapped('board_role'))
+        for role, field_name, title in (
+                ('carcass', 'carcass_board_id', _("carcass board")),
+                ('front', 'front_board_id', _("front board")),
+                ('back', 'back_board_id', _("back board"))):
+            if role in roles_used and not self[field_name]:
+                blockers.append(_(
+                    "%(type)s has panels cut from the %(board)s, and none is "
+                    "chosen. Pick one before configuring.",
+                    type=cab_type.name, board=title))
+        for row in self.option_value_ids:
+            option = row.option_id
+            if not option.min_value <= row.value <= option.max_value:
+                blockers.append(_(
+                    "%(option)s is set to %(value)s, and %(type)s allows "
+                    "%(low)s to %(high)s. Change it before configuring.",
+                    option=option.name, value=row.value, type=cab_type.name,
+                    low=option.min_value, high=option.max_value))
+        return blockers
 
     def _option_values(self):
         """option code -> value, the type's defaults with this cabinet's
@@ -122,20 +208,50 @@ class KitchenCabinet(models.Model):
         """Turn the type's expressions into panels and hardware.
 
         Re-running on a draft replaces what was there: the designer changes
-        a width and presses again. A cabinet past draft is refused, because
-        its parts are the document a price was quoted from.
+        a width and presses again. Anything past configured is refused and
+        pointed at Revise, because its parts are the document a price was
+        quoted from.
         """
         for cabinet in self:
-            if cabinet.state not in ('draft', 'configured'):
-                raise ValidationError(_(
-                    "%(cabinet)s is %(state)s. A cabinet is only configured "
-                    "while it is still a draft; change it by raising a "
-                    "revision of the run instead.",
-                    cabinet=cabinet.display_name,
-                    state=dict(
-                        cabinet._fields['state'].selection)[cabinet.state]))
+            blockers = (cabinet._reconfigure_blockers()
+                        or cabinet._configure_blockers())
+            if blockers:
+                raise UserError('\n'.join(blockers))
             cabinet._configure_one()
         return True
+
+    def action_revise(self):
+        """Keep this cabinet exactly as it is, and start a new revision.
+
+        Spec 9.3: a change after signature supersedes rather than edits. The
+        original keeps its panels and the rates it was priced at.
+        """
+        self.ensure_one()
+        if self.state != 'confirmed' or self.superseded_by_id:
+            raise UserError(_(
+                "Only a confirmed cabinet that has not already been revised "
+                "can be revised. %(cabinet)s is %(state)s.",
+                cabinet=self.display_name,
+                state=dict(self._fields['state'].selection)[self.state]))
+        revision = self.copy({
+            'revision': self.revision + 1,
+            'supersedes_id': self.id,
+            'state': 'draft',
+        })
+        revision.part_ids.unlink()
+        revision.hardware_ids.unlink()
+        revision.write({
+            'labour_rate_snapshot': 0.0,
+            'labour_minutes': 0.0,
+            'material_cost': 0.0,
+            'labour_cost': 0.0,
+            'price_unit': 0.0,
+        })
+        self.write({
+            'state': 'superseded',
+            'superseded_by_id': revision.id,
+        })
+        return revision
 
     def _configure_one(self):
         self.ensure_one()
@@ -218,3 +334,13 @@ class KitchenCabinet(models.Model):
         self.ensure_one()
         reference = self.run_id.reference or str(self.run_id.id)
         return f"{reference}-{self.sequence:03d}-{part_sequence:03d}"
+
+    def action_open_superseding_revision(self):
+        """Open the revision that replaced this cabinet."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'kitchen.cabinet',
+            'res_id': self.superseded_by_id.id,
+            'view_mode': 'form',
+        }

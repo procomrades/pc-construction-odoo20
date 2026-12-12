@@ -1,4 +1,7 @@
+from markupsafe import Markup, escape
+
 from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class KitchenRun(models.Model):
@@ -47,6 +50,10 @@ class KitchenRun(models.Model):
         'res.company', required=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id')
 
+    blocker_html = fields.Html(
+        string="Why this run cannot be confirmed yet",
+        compute='_compute_blocker_html', sanitize=False)
+
     # Task 7 computes these from the parts' snapshots. They are plain stored
     # columns here so the run's screens can show them from the first version
     # without a compute that would have to be rewritten.
@@ -67,6 +74,63 @@ class KitchenRun(models.Model):
         for run in self:
             run.display_name = (
                 f"{run.reference} {run.name}" if run.reference else run.name)
+
+    def _compute_blocker_html(self):
+        """The banner above the run's sheet. Non-stored, own method."""
+        for run in self:
+            blockers = run._confirm_blockers()
+            if blockers:
+                items = ''.join(f'<li>{escape(sentence)}</li>'
+                                for sentence in blockers)
+                run.blocker_html = Markup(f'<ul>{items}</ul>')
+            else:
+                run.blocker_html = False
+
+    def _confirm_blockers(self):
+        """Plain sentences saying why this run is not ready to be confirmed."""
+        self.ensure_one()
+        if self.state not in ('draft', 'configured'):
+            return [_(
+                "%(run)s has already been confirmed. Revise the cabinet that "
+                "has to change; that keeps what was signed.", run=self.name)]
+        blockers = []
+        if not self.cabinet_ids:
+            blockers.append(_(
+                "There are no cabinets in this run yet. Add them on the "
+                "Cabinets tab first."))
+        unconfigured = self.cabinet_ids.filtered(
+            lambda cabinet: cabinet.state == 'draft')
+        if unconfigured:
+            blockers.append(_(
+                "%(count)s cabinet(s) are still drafts: %(names)s. Press "
+                "Configure All so every panel is sized before the price is "
+                "committed.",
+                count=len(unconfigured),
+                names=", ".join(unconfigured.mapped('display_name'))))
+        return blockers
+
+    def action_confirm(self):
+        """Commit the run: its cabinets freeze, and it gets its project.
+
+        Spec 9.8 - every kitchen gets a project, because the hours and the
+        bought-in material have to land somewhere a manager can read them
+        against one kitchen rather than against the whole shop.
+        """
+        for run in self:
+            blockers = run._confirm_blockers()
+            if blockers:
+                raise UserError('\n'.join(blockers))
+            if not run.project_id:
+                run.project_id = self.env['project.project'].create({
+                    'name': run.display_name,
+                    'partner_id': run.partner_id.id,
+                    'company_id': run.company_id.id,
+                })
+            run.cabinet_ids.filtered(
+                lambda cabinet: cabinet.state == 'configured'
+            ).state = 'confirmed'
+            run.state = 'confirmed'
+        return True
 
     def action_configure_all(self):
         """Configure every cabinet in the run that is still a draft.
