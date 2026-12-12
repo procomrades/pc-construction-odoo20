@@ -27,6 +27,7 @@ Odoo's own ar_001, then setup/i18n/ar_terms.py. Only what neither covers
 is in VENDOR_AR below — 224 construction labels.
 """
 import os
+import re
 import sys
 
 # __file__ does not exist in a script piped into `odoo shell`, and an
@@ -476,6 +477,37 @@ VENDOR_AR = {
     "sub_total": "الإجمالي الفرعي",
     "total_cost": "إجمالي التكلفة",
     "total_price": "إجمالي السعر",
+
+    # Surfaced only once the view pass began walking INSIDE markup. Each of
+    # these sits beside a tag - <b>Address</b>, a <span> inside a report
+    # sentence - and the earlier pass skipped any term containing '<'
+    # wholesale, which is why they stayed English on screen however much
+    # else was translated.
+    #
+    # The last four are sentence FRAGMENTS, not sentences: the vendor's work
+    # completion certificate interleaves text and <span> fields, so "The Work
+    # is completed on", "work ." and "succesfully." (their spelling, and the
+    # key must match it) are the largest units a catalogue can address.
+    # Translated as fragments that still read in order right-to-left.
+    "Are you sure you want to cancel internal transfer ?":
+        "هل أنت متأكد من إلغاء التحويل الداخلي؟",
+    "Budget:": "الموازنة:",
+    "Please Complete Subcontract to print work completion certificate.":
+        "يجب إكمال عقد الباطن أولاً لطباعة شهادة إنجاز الأعمال.",
+    "Project States": "حالات المشروع",
+    "Remaining Budget:": "الموازنة المتبقية:",
+    "Thanking you and assuring you for our best always":
+        "ولكم جزيل الشكر، ونؤكد لكم دوام حسن التعاون",
+    "The Work is completed on": "أُنجزت الأعمال بتاريخ",
+    "Work Period": "فترة العمل",
+    "Work orders default to forecasted quantities for materials, equipment, "
+    "labor, and overhead. Please specify desired quantities to create work "
+    "order.":
+        "تأخذ أوامر العمل الكميات المتوقعة للمواد والمعدات والعمالة "
+        "والتكاليف غير المباشرة افتراضياً. حدِّد الكميات المطلوبة لإنشاء "
+        "أمر العمل.",
+    "succesfully.": "بنجاح.",
+    "work .": "الأعمال.",
 }
 
 
@@ -584,17 +616,42 @@ def run(env):
         pairs = {}
 
         def collect(term, _pairs=pairs):
-            # Markup fragments and sentences split across tags are left
-            # alone on purpose: translating half a sentence gives Arabic in
-            # English word order, and rewriting a fragment that carries its
-            # own markup risks the view itself.
-            if '<' in term or '\n' in term or len(term) > 45:
+            # A term can carry its own markup - <b>Address</b> is one whole
+            # term, not the word "Address" - so skipping anything with a
+            # '<' in it left real labels English. Instead the text between
+            # the tags is translated chunk by chunk and every tag is kept
+            # exactly as it was.
+            #
+            # Only an exact dictionary hit on a whole chunk is replaced.
+            # That is what keeps a sentence split across tags safe: its
+            # fragments are not labels, so nothing matches and nothing is
+            # rewritten into English word order.
+            if '<' in term:
+                chunks = re.split(r'(<[^>]*>)', term)
+                out, changed = [], False
+                for chunk in chunks:
+                    if chunk.startswith('<'):
+                        out.append(chunk)
+                        continue
+                    stripped = chunk.strip()
+                    arabic = lookup(stripped, harvested) if stripped else None
+                    if arabic:
+                        out.append(chunk.replace(stripped, arabic))
+                        changed = True
+                    else:
+                        if stripped and has_latin(stripped):
+                            unknown[stripped] = unknown.get(stripped, 0) + 1
+                        out.append(chunk)
+                if changed:
+                    _pairs[term] = ''.join(out)
                 return term
-            arabic = lookup(term, harvested)
+
+            collapsed = ' '.join(term.split())
+            arabic = lookup(collapsed, harvested)
             if arabic:
                 _pairs[term] = arabic
             elif has_latin(term):
-                unknown[term] = unknown.get(term, 0) + 1
+                unknown[collapsed] = unknown.get(collapsed, 0) + 1
             return term
 
         xml_translate(collect, english)

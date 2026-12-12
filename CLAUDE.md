@@ -492,6 +492,29 @@ odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
   parsed, and silently yields nothing. `vendor_code_ar.py` builds every
   entry from the module's own `.pot` so the markers carry through.
 
+  **A term the extractor cannot see has no translatable form at all.** The
+  vendor dashboard sets its twenty breadcrumb titles as bare literals —
+  `info['name'] = 'Total Project'` — so the term is in no `.pot`, and
+  nothing a catalogue can do will reach it. The fix is at the source:
+  `setup/vendor-patches/mark_dashboard_names_translatable.py` wraps them in
+  `_t()`, and the template must then be **re-exported** before the
+  catalogue is rebuilt. Order matters — rebuilding first just writes the
+  same file again.
+
+  **Translate inside markup, do not skip it.** A view term is often
+  `<b>Address</b>` or a report sentence interleaved with `<span>` fields.
+  Skipping every term containing `<` left those English while reporting
+  full coverage. `translate_vendor_module.py` splits on tags, translates
+  only whole text chunks and reassembles, so every tag survives byte for
+  byte; the vendor's certificate sentence is then reachable as the
+  fragments between its fields, which is the largest unit there is.
+
+  **`get_web_translations` returns `{'messages': (frozendict, ...)}`.**
+  `dict(web['messages'])` does not raise: it reads each mapping's *keys* as
+  one pair and returns `{'id': 'string'}`, length 1. That reported "1 web
+  term" for a catalogue holding 37. Build it with
+  `{m['id']: m['string'] for m in web['messages']}`.
+
 Both prefer Odoo's own `ar_001` and then `ar_terms.py` over anything they
 carry themselves, so a term reads the same word everywhere it appears.
 
