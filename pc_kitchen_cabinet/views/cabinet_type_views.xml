@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_kitchen_cabinet_type_form" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.type.form</field>
+        <field name="model">kitchen.cabinet.type</field>
+        <field name="arch" type="xml">
+            <form string="Cabinet Type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Base Unit, 1 Door"/></h1>
+                    </div>
+                    <group>
+                        <group name="type_identity" string="Identity">
+                            <field name="code" placeholder="e.g. base_1door"/>
+                            <field name="category"/>
+                            <field name="standard_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="active" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group name="type_commercial" string="Pricing">
+                            <field name="labour_minutes_expr"
+                                   placeholder="e.g. 45 + opt.doors * 10"/>
+                            <field name="margin_pct"/>
+                        </group>
+                    </group>
+                    <group name="type_dimensions" string="Dimensions (mm)">
+                        <group name="type_dimensions_default" string="Default">
+                            <field name="default_width"/>
+                            <field name="default_height"/>
+                            <field name="default_depth"/>
+                        </group>
+                        <group name="type_dimensions_min" string="Minimum">
+                            <field name="min_width"/>
+                            <field name="min_height"/>
+                            <field name="min_depth"/>
+                        </group>
+                        <group name="type_dimensions_max" string="Maximum">
+                            <field name="max_width"/>
+                            <field name="max_height"/>
+                            <field name="max_depth"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="panels" string="Panels">
+                            <field name="part_template_ids" limit="200">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="role"/>
+                                    <field name="board_role"/>
+                                    <field name="board_id"
+                                           column_invisible="False"
+                                           optional="hide"/>
+                                    <field name="qty_expr"/>
+                                    <field name="length_expr"/>
+                                    <field name="width_expr"/>
+                                    <field name="condition_expr"/>
+                                    <field name="grain"/>
+                                    <field name="edge_l1_id" optional="show"/>
+                                    <field name="edge_l2_id" optional="hide"/>
+                                    <field name="edge_w1_id" optional="show"/>
+                                    <field name="edge_w2_id" optional="hide"/>
+                                    <field name="drilling_pattern" optional="hide"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mt-2">
+                                An expression may use <b>W</b>, <b>H</b>, <b>D</b> (the
+                                cabinet's width, height and depth in millimetres),
+                                <b>T</b> (board thickness), <b>std</b> (the construction
+                                standard) and <b>opt</b> (this type's options). Every row
+                                is checked against the minimum, default and maximum
+                                dimensions above when you save it.
+                            </div>
+                        </page>
+                        <page name="hardware" string="Hardware">
+                            <field name="hardware_template_ids" limit="200">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="qty_expr"/>
+                                    <field name="condition_expr"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="options" string="Options">
+                            <field name="option_ids" limit="200">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="value_type"/>
+                                    <field name="default_value"/>
+                                    <field name="min_value"/>
+                                    <field name="max_value"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mt-2">
+                                A panel row writing <b>opt.shelves</b> needs an option
+                                whose code is <b>shelves</b>. Declare it here first.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_kitchen_cabinet_type_list" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.type.list</field>
+        <field name="model">kitchen.cabinet.type</field>
+        <field name="arch" type="xml">
+            <list string="Cabinet Types">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="default_width"/>
+                <field name="default_height"/>
+                <field name="default_depth"/>
+                <field name="margin_pct" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kitchen_cabinet_type_search" model="ir.ui.view">
+        <field name="name">kitchen.cabinet.type.search</field>
+        <field name="model">kitchen.cabinet.type</field>
+        <field name="arch" type="xml">
+            <search string="Cabinet Types">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category"
+                            context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_kitchen_cabinet_type" model="ir.actions.act_window">
+        <field name="name">Cabinet Types</field>
+        <field name="res_model">kitchen.cabinet.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Describe a kind of cabinet once</p>
+            <p>A type's panels are expressions, not fixed sizes, so one base unit
+               serves every width the shop builds. You can add a type here without
+               a developer.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_kitchen_cabinet_type" name="Cabinet Types"
+              parent="pc_kitchen_catalog.menu_kitchen_configuration" sequence="20"
+              action="action_kitchen_cabinet_type"/>
+
+</odoo>

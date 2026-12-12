@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+acc_type_designer,Cabinet type read by a designer,kitchen.cabinet.type,pc_kitchen_catalog.group_kitchen_designer,r,
+acc_type_production,Cabinet type read by production,kitchen.cabinet.type,pc_kitchen_catalog.group_kitchen_production,r,
+acc_type_manager,Cabinet type managed,kitchen.cabinet.type,pc_kitchen_catalog.group_kitchen_manager,crud,
+acc_type_option_designer,Cabinet type option read by a designer,kitchen.cabinet.type.option,pc_kitchen_catalog.group_kitchen_designer,r,
+acc_type_option_production,Cabinet type option read by production,kitchen.cabinet.type.option,pc_kitchen_catalog.group_kitchen_production,r,
+acc_type_option_manager,Cabinet type option managed,kitchen.cabinet.type.option,pc_kitchen_catalog.group_kitchen_manager,crud,
+acc_type_part_designer,Cabinet type panel read by a designer,kitchen.cabinet.type.part,pc_kitchen_catalog.group_kitchen_designer,r,
+acc_type_part_production,Cabinet type panel read by production,kitchen.cabinet.type.part,pc_kitchen_catalog.group_kitchen_production,r,
+acc_type_part_manager,Cabinet type panel managed,kitchen.cabinet.type.part,pc_kitchen_catalog.group_kitchen_manager,crud,
+acc_type_hw_designer,Cabinet type hardware read by a designer,kitchen.cabinet.type.hardware,pc_kitchen_catalog.group_kitchen_designer,r,
+acc_type_hw_production,Cabinet type hardware read by production,kitchen.cabinet.type.hardware,pc_kitchen_catalog.group_kitchen_production,r,
+acc_type_hw_manager,Cabinet type hardware managed,kitchen.cabinet.type.hardware,pc_kitchen_catalog.group_kitchen_manager,crud,
