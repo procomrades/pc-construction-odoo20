@@ -447,20 +447,50 @@ containing a real newline is printed escaped by `--missing`, so keying a
 term off that output gives a literal backslash-n that never matches.
 
 
-### The two things the catalogues cannot reach
+### The three things the catalogues cannot reach
 
-`setup/i18n/build_ar.py` covers our 34 modules. Two layers sit outside it,
-and both are written onto the **records** rather than shipped in a module,
+`setup/i18n/build_ar.py` covers our 34 modules. Three layers sit outside it,
+and all are written onto the **records** rather than shipped in a module,
 because a translation for somebody else's records is not ours to package:
 
 ```
 odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_menus.py
+odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_core_terms.py
 odoo shell -c conf/odoo-dev.conf -d <db> < setup/i18n/translate_vendor_module.py
 ```
 
 - **Core Odoo menus** whose own `ar_001` lacks the label. Re-run after
   installing an app: `pc_kw_payroll` brought in 17 English `hr_payroll` and
   `hr_holidays` menus that way.
+- **Core action titles, model names and field labels.** Upstream ships the
+  entry and leaves the `msgstr` empty, so a Kuwaiti foreman opening a payslip
+  read "Worked Paid Days". `translate_core_terms.py` writes 1,274 terms
+  (65 action titles, 116 model names, 1,093 field labels) from
+  `ar_core_terms.py`, and resolves each term from three sources in order:
+  Odoo's own `ar*.po` across every addons path, then `ar_terms.py`, then
+  `ar_core_terms.py`. That order is why upstream's wording wins where it
+  exists - 53,195 Arabic terms Odoo already ships, of which 574 reached a
+  term upstream translated in one module but not in another.
+
+  **A field label is served from an ormcache, not from the record.**
+  `Field._description_string` reads `ir.model.fields.get_field_string()`,
+  which sits behind `@api.ormcache(cache='stable')`. Writing the record and
+  committing is not enough; the old English goes on showing until a restart.
+  There is no `Registry.clear_cache` in v20 - it is
+  `env.transaction.invalidate_ormcache('stable')`.
+
+  `SKIP` holds 35 terms that stay Latin on purpose, and they are of two
+  kinds. E-invoicing standards and technology names (`UBL 2.1`,
+  `Factur-x/ZUGFeRD CII 2.2.0`, `SSL/TLS`, `Qweb`) are identifiers, not
+  phrases - an acronym kept inside an Arabic sentence is how an acronym is
+  written. The rest are export artifacts (`__default__`, `shipping_weight`,
+  `stock.putaway.rule`): a raw field name no code path shows as a label, the
+  same class as the `manager_uid` leftovers above.
+
+  Run it again after installing an app. The aluminium and kitchens companies
+  carry manufacturing and quality, which contracting does not, and those
+  brought 63 terms the first pass never saw.
+
 - **`tk_construction_management`**, which ships no Arabic at all. Two
   passes, because the module has two kinds of string:
 
@@ -527,6 +557,21 @@ letters:
 ```sql
 select count(*) from ir_ui_menu
  where coalesce(name->>'ar_001', name->>'en_US') ~ '[A-Za-z]';
+```
+
+A Latin-letter test on the *displayed* text answers "does this read as
+English", which is the right question for a menu label but the wrong one for
+counting what is left to do: a finished Arabic translation that keeps an
+acronym - `رمز BIC/SWIFT`, `متاح في MCP` - still contains Latin and still
+matches. Measuring that way reported 354 terms outstanding when 63 were.
+What is actually untranslated is an `ar_001` holding **no Arabic character
+at all**:
+
+```sql
+select count(*) from ir_model_fields
+ where coalesce(field_description->>'en_US', field_description->>'ar_001') ~ '[A-Za-z]'
+   and (field_description->>'ar_001' is null
+        or field_description->>'ar_001' !~ '[\u0600-\u06FF]');
 ```
 
 Seven menus stay Latin for good: `عملاء OAuth`, `جلسات RTC`, `خوادم ICE`,
